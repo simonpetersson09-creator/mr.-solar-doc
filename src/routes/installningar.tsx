@@ -206,7 +206,7 @@ function SettingsPage() {
   return (
     <div className="surface-sun flex h-dvh max-h-dvh flex-col overflow-hidden">
       <main
-        className="scrollbar-hidden mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+        className="scrollbar-hidden mx-auto flex w-full max-w-2xl flex-1 flex-col gap-3.5 overflow-y-auto overscroll-contain px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
         style={{ paddingTop: "max(var(--safe-top-min), calc(0.25rem + env(safe-area-inset-top)))" }}
       >
         <header className="flex items-center gap-3 pt-1">
@@ -217,20 +217,20 @@ function SettingsPage() {
               void haptic("light");
               void navigate({ to: "/" });
             }}
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-black text-brand-yellow shadow-lg shadow-brand-black/25 transition-transform active:scale-90"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-black text-brand-yellow shadow-lg shadow-brand-black/25 transition-transform active:scale-90"
           >
             <ArrowLeft className="size-4" />
           </button>
-          <h1 className="text-2xl font-black tracking-tight text-brand-black">
+          <h1 className="text-xl font-black tracking-tight text-brand-black">
             {t("settings.title")}
           </h1>
         </header>
 
         {/* 1. Language — a plain row, not a highlighted card */}
         <RowGroup>
-          <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-h-11 items-center justify-between gap-3 px-3.5 py-2">
             <div className="min-w-0">
-              <h2 className="text-base font-semibold text-brand-black">{t("settings.language")}</h2>
+              <h2 className="text-sm font-semibold text-brand-black">{t("settings.language")}</h2>
               <p className="mt-0.5 text-sm leading-snug text-brand-black/65">{t("settings.languageHint")}</p>
             </div>
             <div className="shrink-0">
@@ -242,12 +242,12 @@ function SettingsPage() {
         {/* 2. Premium — the only highlighted card */}
         <section className="flex flex-col gap-2">
           <GroupLabel>{t("settings.plansTitle")}</GroupLabel>
-          <div className="glass-primary relative overflow-hidden rounded-2xl p-5 ring-2 ring-brand-black/15">
+          <div className="glass-primary relative overflow-hidden rounded-2xl p-4 ring-2 ring-brand-black/15">
             <div className="relative z-10 flex flex-col gap-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2">
                   <Crown className="size-5 shrink-0 text-brand-black" />
-                  <h2 className="truncate text-xl font-black leading-none text-brand-black">
+                  <h2 className="truncate text-lg font-black leading-none text-brand-black">
                     {t("paywall.premium.title")}
                   </h2>
                 </div>
@@ -256,7 +256,7 @@ function SettingsPage() {
                     <span className="text-[10px] font-bold uppercase tracking-widest text-brand-black/60">
                       {t("settings.popular")}
                     </span>
-                    <span className="whitespace-nowrap text-base font-black tabular-nums text-brand-black">
+                    <span className="whitespace-nowrap text-sm font-black tabular-nums text-brand-black">
                       {premiumPrice
                         ? t("paywall.premium.price", { price: premiumPrice })
                         : priceFallback}
@@ -284,7 +284,7 @@ function SettingsPage() {
                 <Button
                   disabled={buying || !canBuyPremium}
                   onClick={() => void handleBuyPremium()}
-                  className="h-12 w-full text-base font-semibold"
+                  className="h-10 w-full text-sm font-semibold"
                 >
                   {buying ? (
                     <>
@@ -341,12 +341,12 @@ function SettingsPage() {
 
           {/* 3. One-off unlock — toned down, no inactive button */}
           <RowGroup>
-            <div className="flex flex-col gap-1 px-4 py-3.5">
+            <div className="flex flex-col gap-1 px-4 py-2.5">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="min-w-0 truncate text-base font-semibold text-brand-black">
+                <h2 className="min-w-0 truncate text-sm font-semibold text-brand-black">
                   {t("paywall.single.title")}
                 </h2>
-                <span className="shrink-0 whitespace-nowrap text-base font-bold tabular-nums text-brand-black">
+                <span className="shrink-0 whitespace-nowrap text-sm font-bold tabular-nums text-brand-black">
                   {unlockPrice ?? priceFallback}
                 </span>
               </div>
@@ -399,7 +399,7 @@ function SettingsPage() {
         </section>
 
         {/* 6. Start over and delete — last, set apart */}
-        <section className="mt-4 flex flex-col gap-2 border-t border-brand-black/10 pt-6">
+        <section className="mt-2 flex flex-col gap-2 border-t border-brand-black/10 pt-4">
           <RowGroup>
             <SettingsRow
               icon={<RotateCcw className="size-4" />}
@@ -462,16 +462,16 @@ type SettingsRowProps = {
 function SettingsRow({ icon, label, tone = "default", disabled, onClick, href, onLinkClick }: SettingsRowProps) {
   const color = tone === "danger" ? "text-destructive" : "text-brand-black";
   const className =
-    "flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-brand-black/5 disabled:opacity-60";
+    "flex min-h-11 w-full items-center justify-between gap-3 px-3.5 py-2 text-left transition-colors active:bg-brand-black/5 disabled:opacity-60";
   const content = (
     <>
       <span className="flex min-w-0 items-center gap-3">
         <span className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-black/8 ${color}`}>
           {icon}
         </span>
-        <span className={`text-base font-semibold ${color}`}>{label}</span>
+        <span className={`text-sm font-semibold ${color}`}>{label}</span>
       </span>
-      <ChevronRight className="size-5 shrink-0 text-brand-black/35" />
+      <ChevronRight className="size-4 shrink-0 text-brand-black/35" />
     </>
   );
   if (href) {
@@ -519,17 +519,17 @@ function DeleteDataButton() {
         <button
           type="button"
           disabled={busy}
-          className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-left transition-transform active:scale-[0.98]"
+          className="flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-3.5 py-2 text-left transition-transform active:scale-[0.98]"
         >
           <span className="flex items-center gap-3">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
             </span>
-            <span className="text-base font-semibold text-destructive">
+            <span className="text-sm font-semibold text-destructive">
               {t("settings.deleteData")}
             </span>
           </span>
-          <ChevronRight className="size-5 shrink-0 text-destructive/50" />
+          <ChevronRight className="size-4 shrink-0 text-destructive/50" />
         </button>
       </AlertDialogTrigger>
       <AlertDialogContent>

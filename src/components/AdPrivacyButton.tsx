@@ -69,9 +69,9 @@ export function AdPrivacyButton() {
 
   return (
     <section className="overflow-hidden rounded-2xl border border-brand-black/10 bg-background/70">
-      <Button variant="ghost" aria-expanded={expanded} aria-controls="saved-ad-choices" className="h-auto min-h-14 w-full justify-start gap-3 rounded-none px-4 py-3 text-left" onClick={() => { setExpanded((open) => !open); void refresh(); }}>
+      <Button variant="ghost" aria-expanded={expanded} aria-controls="saved-ad-choices" className="h-auto min-h-11 w-full justify-start gap-3 rounded-none px-3.5 py-2 text-left" onClick={() => { setExpanded((open) => !open); void refresh(); }}>
         <ShieldCheck className="size-4 shrink-0" />
-        <span className="flex-1 whitespace-normal text-base font-semibold">{t("settings.adsPrivacyTitle")}</span>
+        <span className="flex-1 whitespace-normal text-sm font-semibold">{t("settings.adsPrivacyTitle")}</span>
         <ChevronRight className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${expanded ? "rotate-90" : ""}`} />
       </Button>
       {expanded && <div id="saved-ad-choices" className="border-t border-brand-black/10">
