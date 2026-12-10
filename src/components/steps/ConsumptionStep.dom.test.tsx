@@ -19,7 +19,7 @@ function next() { fireEvent.click(screen.getByRole("button", { name: "common.nex
 describe("consumption origin through navigation and persistence", () => {
   it("keeps generated values and origin on revisit, toggle, Next and reload", () => {
     let view = open();
-    fireEvent.click(screen.getByRole("switch")); fireEvent.click(screen.getByRole("switch")); next();
+    fireEvent.click(document.getElementById("monthly-toggle")!); fireEvent.click(document.getElementById("monthly-toggle")!); next();
     expect(useWizardStore.getState().consumptionInputType).toBe("annual-profile");
     expect(useWizardStore.getState().monthlyConsumptionKwh).toEqual(months);
     expect(useWizardStore.getState().annualConsumptionKwh).toBe(8469);
@@ -67,7 +67,7 @@ describe("consumption origin through navigation and persistence", () => {
   });
   it("a new complete manual series is actual, but empty months block Next", () => {
     useWizardStore.setState({ monthlyConsumptionKwh: null, consumptionInputType: "annual-only" });
-    open(); fireEvent.click(screen.getByRole("switch"));
+    open(); fireEvent.click(document.getElementById("monthly-toggle")!);
     expect((screen.getByRole("button", { name: "common.next" }) as HTMLButtonElement).disabled).toBe(true);
     screen.getAllByRole("textbox").forEach(el => fireEvent.change(el, { target: { value: "800" } })); next();
     expect(useWizardStore.getState().consumptionInputType).toBe("monthly-manual");
