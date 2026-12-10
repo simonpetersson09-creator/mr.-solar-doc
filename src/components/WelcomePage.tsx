@@ -1,27 +1,9 @@
-import { ArrowRight, BarChart3, FileText, Sun, Timer } from "lucide-react";
+import { ArrowRight, BarChart3, Clock, FileText, Sun } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Fragment, type ReactNode } from "react";
 import { haptic } from "@/services/native-service";
 import { useStorePrices } from "@/hooks/use-store-prices";
 import brandIcon from "@/assets/mr-solar-doc-icon.png";
-
-/**
- * Renders a translated string where a `[[...]]`-wrapped fragment should be
- * underlined. Used for the "efter önskad återbetalningstid" phrase on point 3.
- */
-function renderWithUnderline(text: string): ReactNode {
-  const parts = text.split(/\[\[|\]\]/);
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <span key={i} className="underline decoration-2 underline-offset-2">
-        {part}
-      </span>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    ),
-  );
-}
 
 interface WelcomePageProps {
   onStart: () => void;
@@ -31,163 +13,161 @@ interface PointDef {
   icon: LucideIcon;
   titleKey: string;
   bodyKey: string;
-  /** Highlight as the core promise — distinct visual weight. */
-  highlight?: boolean;
 }
 
 const POINTS: PointDef[] = [
-  { icon: Sun, titleKey: "welcome.point1Title", bodyKey: "welcome.point1Body" },
-  { icon: BarChart3, titleKey: "welcome.point2Title", bodyKey: "welcome.point2Body" },
-  {
-    icon: Timer,
-    titleKey: "welcome.point3Title",
-    bodyKey: "welcome.point3Body",
-    highlight: true,
-  },
-  { icon: FileText, titleKey: "welcome.point4Title", bodyKey: "welcome.point4Body" },
+  { icon: Sun, titleKey: "welcome.card1Title", bodyKey: "welcome.card1Body" },
+  { icon: BarChart3, titleKey: "welcome.card2Title", bodyKey: "welcome.card2Body" },
+  { icon: FileText, titleKey: "welcome.card3Title", bodyKey: "welcome.card3Body" },
+];
+
+const PREVIEW_BARS = [
+  { height: 5, opacity: 0.4 },
+  { height: 8, opacity: 0.55 },
+  { height: 12, opacity: 0.75 },
+  { height: 16, opacity: 1 },
+  { height: 14, opacity: 0.85 },
+  { height: 9, opacity: 0.6 },
+  { height: 6, opacity: 0.45 },
 ];
 
 /**
- * First-run onboarding screen. Full-bleed brand-yellow surface with dark ink
- * text. Point 3 (the payback-time promise) is elevated to a bordered card so
- * the app's differentiator reads within seconds. Layout is logical-direction
- * based (ps/pe, text-start) so it mirrors correctly in RTL.
+ * First-run onboarding screen. Warm daylight surface matching the rest of the
+ * app, using brand yellow as the single focal accent on the report preview card
+ * and a dark ink primary CTA. Layout uses logical directions for RTL support.
  */
 export function WelcomePage({ onStart }: WelcomePageProps) {
   const { t } = useTranslation();
-  // Prices come from the App Store / Google Play, localised for the user's
-  // storefront. On the web there is no store, so the line stays hidden.
   const store = useStorePrices();
-  // Dev-preview fallback: the web preview has no store, so show the Swedish
-  // storefront prices so the card is reviewable there. Never used in builds.
   const DEV = import.meta.env.DEV;
   const unlockPrice = store.unlock ?? (DEV ? "49 kr" : null);
   const premiumPrice = store.premium ?? (DEV ? "199 kr" : null);
-  // Prominent price card rows, so the cost is visible before the wizard — not
-  // first on the paywall. Reuses existing paywall strings (already translated).
-  const priceRows = [
-    unlockPrice
-      ? {
-          title: t("paywall.single.title"),
-          desc: t("paywall.oneTime"),
-          price: unlockPrice,
-          key: "unlock",
-        }
-      : null,
-    premiumPrice
-      ? {
-          title: t("paywall.premium.title"),
-          desc: t("paywall.premium.body"),
-          price: t("paywall.premium.price", { price: premiumPrice }),
-          key: "premium",
-        }
-      : null,
-  ].filter(Boolean) as { title: string; desc: string; price: string; key: string }[];
-
+  const priceParts = [
+    unlockPrice ? t("welcome.priceSummarySingle", { price: unlockPrice }) : null,
+    premiumPrice ? t("welcome.priceSummaryPremium", { price: premiumPrice }) : null,
+  ].filter(Boolean) as string[];
 
   return (
-    <div
-      className="flex h-dvh max-h-dvh flex-col overflow-hidden bg-brand-yellow text-brand-black"
-      style={{ backgroundImage: "var(--yellow-sheen)" }}
-    >
-      <main className="scrollbar-hidden mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-        <div className="flex justify-center pt-4">
-          <img
-            src={brandIcon}
-            alt=""
-            aria-hidden="true"
-            className="w-32 select-none drop-shadow-sm sm:w-36"
-            draggable={false}
-          />
-        </div>
-
-        <section className="mt-4 text-center">
-          <h1 className="font-display text-lg font-bold leading-tight tracking-tight">
-            {t("welcome.title")}
-          </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-snug">
-            {t("welcome.subtitle")}
-          </p>
-          <span className="mx-auto mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-black/30 bg-brand-black/5 px-3 py-1 text-[11px] font-bold tracking-tight">
-            <Sun className="size-3 shrink-0 opacity-70" strokeWidth={2} aria-hidden="true" />
-            {t("welcome.capacityNote")}
+    <div className="surface-sun flex h-dvh max-h-dvh flex-col overflow-hidden text-foreground">
+      <main className="scrollbar-hidden pt-safe pb-safe mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-5">
+        <header className="flex items-center justify-between pt-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-brand-black/10 bg-brand-yellow p-1 shadow-xs">
+              <img
+                src={brandIcon}
+                alt=""
+                aria-hidden="true"
+                className="size-full select-none object-contain"
+                draggable={false}
+              />
+            </div>
+            <span className="font-display text-base font-bold tracking-tight text-foreground">
+              {t("welcome.title")}
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-2xs">
+            <Clock className="size-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+            {t("welcome.timeEstimate")}
           </span>
+        </header>
+
+        <section className="mt-5 text-start">
+          <h1 className="font-display text-[1.9rem] font-extrabold leading-[1.08] tracking-tight text-foreground">
+            {t("welcome.headline")}
+          </h1>
+          <p className="mt-2.5 text-sm font-medium leading-relaxed text-muted-foreground">
+            {t("welcome.lead")}
+          </p>
         </section>
 
-        <ul className="mt-6 space-y-4">
-          {POINTS.map(({ icon: Icon, titleKey, bodyKey, highlight }) => (
-            <li
-              key={titleKey}
-              className={
-                highlight
-                  ? "rounded-2xl border-2 border-brand-black/80 bg-brand-black/5 p-4"
-                  : "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 px-1 text-start"
-              }
-            >
-              {highlight ? (
-                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 text-start">
-                  <Icon className="mt-0.5 size-5 shrink-0 opacity-80" strokeWidth={1.75} aria-hidden="true" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold leading-tight">
-                      {renderWithUnderline(t(titleKey))}
-                    </p>
-                    <p className="mt-1 text-xs font-medium leading-snug opacity-80">
-                      {t(bodyKey)}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <Icon className="mt-0.5 size-5 shrink-0 opacity-80" strokeWidth={1.75} aria-hidden="true" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold leading-tight">
-                      {t(titleKey)}
-                    </p>
-                    <p className="mt-0.5 text-xs font-medium leading-snug opacity-80">
-                      {t(bodyKey)}
-                    </p>
-                  </div>
-                </>
-              )}
+        <section
+          aria-label={t("welcome.previewEyebrow")}
+          className="glass-primary relative mt-5 overflow-hidden rounded-[22px] p-4"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-10 -end-8 size-32 rounded-full bg-surface-cream/35"
+          />
+          <p className="relative text-[10.5px] font-bold uppercase tracking-[0.08em] text-brand-black/65">
+            {t("welcome.previewEyebrow")}
+          </p>
+          <div className="relative mt-2.5 grid grid-cols-[1.15fr_1fr] gap-2.5">
+            <div className="rounded-2xl border border-brand-black/10 bg-surface-cream/75 px-3 py-2.5 text-start">
+              <p className="text-[11px] font-semibold text-brand-black/65">
+                {t("welcome.previewMaxLabel")}
+              </p>
+              <p className="font-display mt-0.5 text-[1.35rem] font-extrabold leading-tight tracking-tight text-brand-black">
+                {t("welcome.previewMaxValue")}
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium text-brand-black/60">
+                {t("welcome.previewMaxSub")}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-brand-black/10 bg-surface-cream/75 px-3 py-2.5 text-start">
+              <p className="text-[11px] font-semibold text-brand-black/65">
+                {t("welcome.previewSizeLabel")}
+              </p>
+              <p className="font-display mt-0.5 text-[1.35rem] font-extrabold leading-tight tracking-tight text-brand-black">
+                {t("welcome.previewSizeValue")}
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium text-brand-black/60">
+                {t("welcome.previewSizeSub")}
+              </p>
+            </div>
+          </div>
+          <div className="relative mt-3 flex items-center justify-between gap-2 text-xs font-semibold text-brand-black/80">
+            <span>{t("welcome.previewFoot")}</span>
+            <div className="flex h-4 items-end gap-[3px]" aria-hidden="true">
+              {PREVIEW_BARS.map((bar, i) => (
+                <span
+                  key={i}
+                  className="w-1 rounded-xs bg-brand-black"
+                  style={{ height: `${bar.height}px`, opacity: bar.opacity }}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <ul className="card-elevated mt-4 divide-y divide-border/70 px-4 py-1">
+          {POINTS.map(({ icon: Icon, titleKey, bodyKey }) => (
+            <li key={titleKey} className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-3 py-3 text-start">
+              <span className="flex size-9 items-center justify-center rounded-xl border border-brand-yellow-cta/45 bg-brand-yellow/25 text-brand-black">
+                <Icon className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold leading-tight text-foreground">{t(titleKey)}</p>
+                <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{t(bodyKey)}</p>
+              </div>
             </li>
           ))}
         </ul>
 
-        <div className="min-h-6 flex-1" />
+        <div className="min-h-4 flex-1" />
 
-        {priceRows.length > 0 && (
-          <div className="mt-4 rounded-2xl border-2 border-brand-black/80 bg-brand-black/5 p-4">
-            <div className={priceRows.length > 1 ? "divide-y divide-brand-black/20" : undefined}>
-              {priceRows.map((row) => (
-                <div
-                  key={row.key}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-1.5 first:pt-0 last:pb-0"
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold leading-tight">{row.title}</p>
-                    <p className="mt-0.5 text-[11px] font-medium leading-snug opacity-80">{row.desc}</p>
-                  </div>
-                  <p className="text-right text-sm font-bold whitespace-nowrap">{row.price}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        <button
-          type="button"
-          onClick={() => {
-            void haptic("light");
-            onStart();
-          }}
-          className="cta-primary mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[24px] text-base font-bold shadow-cta transition-transform active:translate-y-px"
-        >
-          {t("welcome.cta")}
-          <ArrowRight className="size-4 rtl:-scale-x-100" />
-        </button>
-        <p className="mt-2 text-center text-[11px] leading-snug opacity-60">
-          {t("welcome.disclaimer")}
-        </p>
-
+        <div className="pt-3">
+          {priceParts.length > 0 && (
+            <p className="mb-2.5 text-center text-xs font-semibold text-muted-foreground">
+              {priceParts.join(" · ")}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              void haptic("light");
+              onStart();
+            }}
+            className="font-display flex h-[54px] w-full items-center justify-center gap-2.5 rounded-[18px] bg-primary text-base font-bold tracking-tight text-primary-foreground shadow-lg transition-transform active:translate-y-px"
+          >
+            <span>{t("welcome.cta")}</span>
+            <span className="inline-flex size-6 items-center justify-center rounded-full bg-brand-yellow text-brand-black">
+              <ArrowRight className="size-3.5 rtl:-scale-x-100" strokeWidth={2.5} />
+            </span>
+          </button>
+          <p className="mt-2 text-center text-[11px] leading-snug text-muted-foreground/80">
+            {t("welcome.disclaimer")}
+          </p>
+        </div>
       </main>
     </div>
   );
