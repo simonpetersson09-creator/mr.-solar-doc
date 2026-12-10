@@ -4,7 +4,6 @@ import { ArrowRight, BarChart3, Building2, CheckCircle2, ChevronDown, ChevronRig
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { StepShell } from "@/components/StepShell";
 import { ConsumptionShapePicker } from "@/components/ConsumptionShapePicker";
 import { MonthlyChart } from "@/components/MonthlyChart";
@@ -481,26 +480,30 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
 
       {/* ── Monthly entry ── */}
       <div className="surface-light card-elevated space-y-3 rounded-3xl px-3.5 py-3">
-        <div className="flex items-center gap-3">
+        <button
+          type="button"
+          id="monthly-toggle"
+          aria-expanded={useMonthly}
+          onClick={() => {
+            void haptic("light");
+            setUseMonthly(!useMonthly);
+          }}
+          className="flex w-full items-center gap-3 text-left"
+        >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
             <BarChart3 className="size-[18px]" />
           </span>
-          <Label htmlFor="monthly-toggle" className="min-w-0 flex-1 cursor-pointer">
+          <span className="min-w-0 flex-1">
             <span className="block text-sm font-bold text-foreground">{t("consumption.manual.monthlyRowTitle")}</span>
-            <span className="block text-xs leading-snug font-normal text-muted-foreground">
+            <span className="block text-xs leading-snug text-muted-foreground">
               {t("consumption.manual.monthlyRowHint")}
             </span>
-          </Label>
-          <Switch
-            id="monthly-toggle"
-            checked={useMonthly}
-            onCheckedChange={(checked) => {
-              void haptic("light");
-              setUseMonthly(checked);
-            }}
-            className="shrink-0 data-[state=checked]:bg-primary data-[state=unchecked]:bg-muted-foreground/30"
-          />
-        </div>
+          </span>
+          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            {t("consumption.optional")}
+          </span>
+          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${useMonthly ? "rotate-180" : ""}`} />
+        </button>
         {useMonthly ? (
           <div className="space-y-2.5 border-t border-white/15 pt-3">
             <div className="flex items-baseline justify-between gap-2">
