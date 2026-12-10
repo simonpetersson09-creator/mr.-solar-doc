@@ -139,7 +139,6 @@ export const uk = {
   },
   consumption: {
     optional: "Необов'язково",
-    or: "або",
     subtitleShort: "Вказано в рахунку. Не впевнені? Виберіть найближче.",
     presets: { apartment: "Квартира", house: "Будинок", electricHeating: "Будинок + електроопалення" },
     validation: {

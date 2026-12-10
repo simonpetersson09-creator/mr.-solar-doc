@@ -135,7 +135,6 @@ export const pl = {
   },
   consumption: {
     optional: "Opcjonalnie",
-    or: "lub",
     subtitleShort: "Jest na rachunku. Nie wiesz? Wybierz najbardziej podobny dom.",
     presets: { apartment: "Mieszkanie", house: "Dom", electricHeating: "Dom + ogrzewanie elektryczne" },
     validation: {

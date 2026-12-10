@@ -146,7 +146,6 @@ export const hi = {
   },
   consumption: {
     optional: "वैकल्पिक",
-    or: "या",
     subtitleShort: "यह बिल पर होता है। पक्का नहीं? अपने घर जैसा चुनें।",
     presets: { apartment: "फ़्लैट", house: "मकान", electricHeating: "मकान + बिजली हीटिंग" },
     validation: {

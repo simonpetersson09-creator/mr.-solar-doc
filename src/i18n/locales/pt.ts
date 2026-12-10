@@ -147,7 +147,6 @@ export const pt = {
   },
   consumption: {
     optional: "Opcional",
-    or: "ou",
     subtitleShort: "Está na fatura. Não sabe? Escolha o mais parecido.",
     presets: { apartment: "Apartamento", house: "Moradia", electricHeating: "Moradia + aquecimento elétrico" },
     validation: {

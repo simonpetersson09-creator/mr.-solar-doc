@@ -132,7 +132,6 @@ export const da = {
   },
   consumption: {
     optional: "Valgfrit",
-    or: "eller",
     subtitleShort: "Står på elregningen. Usikker? Vælg det, der ligner dit hjem.",
     presets: { apartment: "Lejlighed", house: "Villa", electricHeating: "Villa + elvarme" },
     validation: {

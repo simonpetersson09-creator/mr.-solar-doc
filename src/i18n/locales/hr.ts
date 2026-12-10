@@ -147,7 +147,6 @@ export const hr = {
   },
   consumption: {
     optional: "Neobavezno",
-    or: "ili",
     subtitleShort: "Piše na računu. Niste sigurni? Odaberite najsličnije.",
     presets: { apartment: "Stan", house: "Kuća", electricHeating: "Kuća + električno grijanje" },
     validation: {

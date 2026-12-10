@@ -142,7 +142,6 @@ export const he = {
   },
   consumption: {
     optional: "אופציונלי",
-    or: "או",
     subtitleShort: "מופיע בחשבון. לא בטוחים? בחרו את הדומה לביתכם.",
     presets: { apartment: "דירה", house: "בית פרטי", electricHeating: "בית + חימום חשמלי" },
     validation: {

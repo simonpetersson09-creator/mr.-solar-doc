@@ -133,7 +133,6 @@ export const et = {
   },
   consumption: {
     optional: "Valikuline",
-    or: "või",
     subtitleShort: "See on arvel. Pole kindel? Vali kõige sarnasem.",
     presets: { apartment: "Korter", house: "Eramu", electricHeating: "Eramu + elektriküte" },
     validation: {

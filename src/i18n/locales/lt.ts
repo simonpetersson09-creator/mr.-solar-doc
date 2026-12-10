@@ -134,7 +134,6 @@ export const lt = {
   },
   consumption: {
     optional: "Neprivaloma",
-    or: "arba",
     subtitleShort: "Nurodyta sąskaitoje. Nežinote? Pasirinkite panašiausią.",
     presets: { apartment: "Butas", house: "Namas", electricHeating: "Namas + elektrinis šildymas" },
     validation: {

@@ -146,7 +146,6 @@ export const tr = {
   },
   consumption: {
     optional: "İsteğe bağlı",
-    or: "veya",
     subtitleShort: "Faturanızda yazar. Emin değil misiniz? En yakın olanı seçin.",
     presets: { apartment: "Daire", house: "Müstakil ev", electricHeating: "Ev + elektrikli ısıtma" },
     validation: {

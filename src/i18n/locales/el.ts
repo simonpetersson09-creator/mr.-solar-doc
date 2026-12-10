@@ -149,7 +149,6 @@ export const el = {
   },
   consumption: {
     optional: "Προαιρετικό",
-    or: "ή",
     subtitleShort: "Αναγράφεται στον λογαριασμό. Δεν ξέρετε; Επιλέξτε το πιο κοντινό.",
     presets: { apartment: "Διαμέρισμα", house: "Μονοκατοικία", electricHeating: "Σπίτι + ηλεκτρική θέρμανση" },
     validation: {

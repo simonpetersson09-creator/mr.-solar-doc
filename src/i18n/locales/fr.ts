@@ -136,7 +136,6 @@ export const fr = {
   },
   consumption: {
     optional: "Facultatif",
-    or: "ou",
     subtitleShort: "C'est sur votre facture. Pas sûr ? Choisissez le cas le plus proche.",
     presets: { apartment: "Appartement", house: "Maison", electricHeating: "Maison + chauffage électrique" },
     validation: {

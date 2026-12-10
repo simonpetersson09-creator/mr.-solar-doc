@@ -139,7 +139,6 @@ export const id = {
   },
   consumption: {
     optional: "Opsional",
-    or: "atau",
     subtitleShort: "Tertera di tagihan. Ragu? Pilih yang paling mirip.",
     presets: { apartment: "Apartemen", house: "Rumah", electricHeating: "Rumah + pemanas listrik" },
     validation: {

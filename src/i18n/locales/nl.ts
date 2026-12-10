@@ -148,7 +148,6 @@ export const nl = {
   },
   consumption: {
     optional: "Optioneel",
-    or: "of",
     subtitleShort: "Staat op je rekening. Twijfel? Kies wat op je woning lijkt.",
     presets: { apartment: "Appartement", house: "Woning", electricHeating: "Woning + elektrische verwarming" },
     validation: {

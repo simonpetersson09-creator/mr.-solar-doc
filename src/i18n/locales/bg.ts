@@ -146,7 +146,6 @@ export const bg = {
   },
   consumption: {
     optional: "По избор",
-    or: "или",
     subtitleShort: "Посочено е в сметката. Не сте сигурни? Изберете най-близкото.",
     presets: { apartment: "Апартамент", house: "Къща", electricHeating: "Къща + ел. отопление" },
     validation: {

@@ -146,7 +146,6 @@ export const hu = {
   },
   consumption: {
     optional: "Nem kötelező",
-    or: "vagy",
     subtitleShort: "A számlán szerepel. Nem biztos? Válassza a leghasonlóbbat.",
     presets: { apartment: "Lakás", house: "Családi ház", electricHeating: "Ház + elektromos fűtés" },
     validation: {

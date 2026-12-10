@@ -132,7 +132,6 @@ export const sk = {
   },
   consumption: {
     optional: "Voliteľné",
-    or: "alebo",
     subtitleShort: "Nájdete na faktúre. Neviete? Vyberte najpodobnejšie.",
     presets: { apartment: "Byt", house: "Rodinný dom", electricHeating: "Dom + elektrické kúrenie" },
     validation: {

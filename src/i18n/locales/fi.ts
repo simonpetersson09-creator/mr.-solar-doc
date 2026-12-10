@@ -131,7 +131,6 @@ export const fi = {
   },
   consumption: {
     optional: "Valinnainen",
-    or: "tai",
     subtitleShort: "Löytyy sähkölaskusta. Epävarma? Valitse kotiasi lähin.",
     presets: { apartment: "Kerrostalo", house: "Omakotitalo", electricHeating: "Omakotitalo + sähkölämmitys" },
     validation: {

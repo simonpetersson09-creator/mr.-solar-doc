@@ -130,7 +130,6 @@ export const sl = {
   },
   consumption: {
     optional: "Neobvezno",
-    or: "ali",
     subtitleShort: "Piše na računu. Niste prepričani? Izberite najbolj podobno.",
     presets: { apartment: "Stanovanje", house: "Hiša", electricHeating: "Hiša + električno ogrevanje" },
     validation: {

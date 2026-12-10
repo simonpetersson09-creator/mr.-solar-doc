@@ -135,7 +135,6 @@ export const de = {
   },
   consumption: {
     optional: "Optional",
-    or: "oder",
     subtitleShort: "Steht auf der Stromrechnung. Unsicher? Wähle, was passt.",
     presets: { apartment: "Wohnung", house: "Haus", electricHeating: "Haus + Elektroheizung" },
     validation: {

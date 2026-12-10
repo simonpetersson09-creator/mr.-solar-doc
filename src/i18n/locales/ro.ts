@@ -147,7 +147,6 @@ export const ro = {
   },
   consumption: {
     optional: "Opțional",
-    or: "sau",
     subtitleShort: "Apare pe factură. Nu știi? Alege varianta cea mai apropiată.",
     presets: { apartment: "Apartament", house: "Casă", electricHeating: "Casă + încălzire electrică" },
     validation: {

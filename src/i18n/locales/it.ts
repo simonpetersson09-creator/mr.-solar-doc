@@ -134,7 +134,6 @@ export const it = {
   },
   consumption: {
     optional: "Facoltativo",
-    or: "oppure",
     subtitleShort: "È in bolletta. Non sei sicuro? Scegli l'opzione più simile.",
     presets: { apartment: "Appartamento", house: "Casa", electricHeating: "Casa + riscaldamento elettrico" },
     validation: {

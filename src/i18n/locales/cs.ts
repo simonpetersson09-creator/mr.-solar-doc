@@ -132,7 +132,6 @@ export const cs = {
   },
   consumption: {
     optional: "Volitelné",
-    or: "nebo",
     subtitleShort: "Najdete na faktuře. Nevíte? Vyberte nejpodobnější.",
     presets: { apartment: "Byt", house: "Rodinný dům", electricHeating: "Dům + elektrické topení" },
     validation: {

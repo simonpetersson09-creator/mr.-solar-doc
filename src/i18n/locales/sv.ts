@@ -146,7 +146,6 @@ export const sv = {
   },
   consumption: {
     optional: "Valfritt",
-    or: "eller",
     subtitleShort: "Står på elräkningen. Osäker? Välj det som liknar ditt hem.",
     presets: { apartment: "Lägenhet", house: "Villa", electricHeating: "Villa + elvärme" },
     validation: {

@@ -132,7 +132,6 @@ export const lv = {
   },
   consumption: {
     optional: "Neobligāti",
-    or: "vai",
     subtitleShort: "Tas ir rēķinā. Neesat drošs? Izvēlieties līdzīgāko.",
     presets: { apartment: "Dzīvoklis", house: "Māja", electricHeating: "Māja + elektriskā apkure" },
     validation: {

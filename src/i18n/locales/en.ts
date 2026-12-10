@@ -146,7 +146,6 @@ export const en = {
   },
   consumption: {
     optional: "Optional",
-    or: "or",
     subtitleShort: "It's on your bill. Not sure? Pick what's closest to your home.",
     presets: { apartment: "Apartment", house: "House", electricHeating: "House + electric heating" },
     validation: {

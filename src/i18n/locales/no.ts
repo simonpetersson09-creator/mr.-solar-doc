@@ -146,7 +146,6 @@ export const no = {
   },
   consumption: {
     optional: "Valgfritt",
-    or: "eller",
     subtitleShort: "Står på strømregningen. Usikker? Velg det som ligner ditt hjem.",
     presets: { apartment: "Leilighet", house: "Enebolig", electricHeating: "Enebolig + elvarme" },
     validation: {
