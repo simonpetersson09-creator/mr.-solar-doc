@@ -145,6 +145,7 @@ export const sr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Stan", house: "Kuća", electricHeating: "Kuća + električno grejanje" },
     validation: {
       required: "Унесите своју потрошњу струје да бисте наставили прорачун.",
       tooLow: "То изгледа превише ниско. Унесите најмање {{min}} kWh годишње.",
@@ -210,6 +211,8 @@ export const sr = {
     subtitle: "Проверите свој рачун за струју или уговор.",
     or: "или",
     manual: {
+      eyebrow: "Vaša godišnja potrošnja",
+      presetsHint: "Upišite sa računa ili izaberite najsličniju opciju",
       sectionTitle: "Унесите ручно",
       sectionHint: "Унесите годишњу потрошњу — проверите свој рачун за струју или уговор.",
     },

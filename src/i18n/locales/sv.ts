@@ -145,6 +145,7 @@ export const sv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Lägenhet", house: "Villa", electricHeating: "Villa + elvärme" },
     validation: {
       required: "Ange din elförbrukning för att kunna räkna vidare.",
       tooLow: "Förbrukningen verkar för låg. Ange minst {{min}} kWh per år.",
@@ -210,6 +211,8 @@ export const sv = {
     subtitle: "Titta på din elräkning eller ditt elavtal.",
     or: "eller",
     manual: {
+      eyebrow: "Din årsförbrukning",
+      presetsHint: "Skriv in från elräkningen eller välj det som liknar ditt hem",
       sectionTitle: "Fyll i själv",
       sectionHint: "Ange din årsförbrukning – titta på din elräkning eller ditt elavtal.",
     },

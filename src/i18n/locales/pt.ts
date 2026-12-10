@@ -146,6 +146,7 @@ export const pt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Apartamento", house: "Moradia", electricHeating: "Moradia + aquecimento elétrico" },
     validation: {
       required: "Introduza o seu consumo elétrico para continuar o cálculo.",
       tooLow: "Esse valor parece demasiado baixo. Introduza pelo menos {{min}} kWh por ano.",
@@ -213,6 +214,8 @@ export const pt = {
     subtitle: "Verifique a sua fatura ou contrato de eletricidade.",
     or: "ou",
     manual: {
+      eyebrow: "O seu consumo anual",
+      presetsHint: "Introduza a partir da fatura ou escolha o mais parecido com a sua casa",
       sectionTitle: "Introduzir manualmente",
       sectionHint:
         "Introduza o seu consumo anual — verifique a sua fatura ou contrato de eletricidade.",

@@ -133,6 +133,7 @@ export const lt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Butas", house: "Namas", electricHeating: "Namas + elektrinis šildymas" },
     validation: {
       required: "Įveskite savo elektros suvartojimą, kad skaičiavimas galėtų tęstis.",
       tooLow: "Suvartojimas atrodo per mažas. Įveskite bent {{min}} kWh per metus.",
@@ -205,6 +206,8 @@ export const lt = {
     invalid: "Įveskite metinį suvartojimą nuo 100 iki 200 000 kWh.",
     or: "arba",
     manual: {
+      eyebrow: "Jūsų metinis suvartojimas",
+      presetsHint: "Įveskite iš sąskaitos arba pasirinkite panašiausią",
       sectionTitle: "Įvesti rankiniu būdu",
       sectionHint: "Įveskite metinį suvartojimą — patikrinkite elektros sąskaitą ar sutartį.",
     },

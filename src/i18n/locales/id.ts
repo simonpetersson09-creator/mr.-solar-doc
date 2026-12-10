@@ -138,6 +138,7 @@ export const id = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Apartemen", house: "Rumah", electricHeating: "Rumah + pemanas listrik" },
     validation: {
       required: "Masukkan pemakaian listrik Anda untuk melanjutkan perhitungan.",
       tooLow: "Sepertinya terlalu rendah. Masukkan minimal {{min}} kWh per tahun.",
@@ -203,6 +204,8 @@ export const id = {
     subtitle: "Periksa tagihan atau kontrak listrik Anda.",
     or: "atau",
     manual: {
+      eyebrow: "Pemakaian tahunan Anda",
+      presetsHint: "Isi dari tagihan atau pilih yang paling mirip rumah Anda",
       sectionTitle: "Masukkan secara manual",
       sectionHint: "Masukkan konsumsi tahunan Anda — periksa tagihan atau kontrak listrik Anda.",
     },

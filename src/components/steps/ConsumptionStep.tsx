@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, CheckCircle2, FileUp, Loader2, Minus, X } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, ChevronRight, FileUp, Home, HousePlug, Loader2, Minus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,6 +29,12 @@ interface ConsumptionStepProps {
 }
 
 const MIN_ANNUAL_KWH = 100;
+/** Rough typical yearly use, for people without their bill at hand. */
+const CONSUMPTION_PRESETS = [
+  { key: "apartment", kwh: 3000, Icon: Building2 },
+  { key: "house", kwh: 15000, Icon: Home },
+  { key: "electricHeating", kwh: 20000, Icon: HousePlug },
+] as const;
 /** Same upper bound as the calculation engine, so a valid import is never silently rejected. */
 const MAX_ANNUAL_KWH = MAX_PLAUSIBLE_ANNUAL_CONSUMPTION_KWH;
 
@@ -193,8 +199,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
       onBack={onBack}
       footer={
         <Button
-className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
-          variant="cta"
+className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bold text-primary-foreground shadow-lg hover:bg-primary/90"
           size="lg"
           disabled={!valid}
           onClick={() => {
@@ -225,22 +230,170 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
         </Button>
       }
     >
-      {/* ── Upload card ── separate from manual entry ── */}
-      <div className="glass-primary relative space-y-3 rounded-[28px] px-4 py-4">
-        <div className="flex items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-accent">
-            <FileUp className="size-4" />
-          </span>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-white">
-              {t("consumption.upload.sectionTitle")}
+      {/* ── Manual entry card ── */}
+      <div className="surface-light card-elevated space-y-3 rounded-[28px] px-4 pt-4 pb-3">
+        <div className="text-center">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-accent-foreground/70 uppercase">
+            {t("consumption.manual.eyebrow")}
+          </p>
+          {!useMonthly ? (
+            <label className="mt-1 flex items-baseline justify-center gap-1.5">
+              <input
+                id="annual"
+                type="text"
+                inputMode="decimal"
+                aria-label={t("consumption.annual")}
+                value={annual}
+                placeholder="0"
+                onChange={(event) => setAnnual(sanitizeNumericInput(event.target.value))}
+                style={{ width: `${Math.max(1, annual.length) * 0.9}ch` }}
+                className="font-display max-w-[70%] bg-transparent text-center text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums text-foreground caret-accent outline-hidden placeholder:text-muted-foreground/40"
+              />
+              <span className="text-sm font-bold text-muted-foreground">{t("units.kwhPerYear")}</span>
+            </label>
+          ) : (
+            <p className="font-display mt-1 text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums">
+              {formatNumber(monthlyTotal, locale)}{" "}
+              <span className="font-sans text-sm font-bold text-muted-foreground">{t("units.kwhPerYear")}</span>
             </p>
-            <p className="text-xs leading-snug text-white/70">
-              {t("consumption.upload.sectionHint")}
-            </p>
-          </div>
+          )}
+          <p className="mt-1.5 text-xs text-muted-foreground">{t("consumption.manual.presetsHint")}</p>
         </div>
 
+        {!useMonthly ? (
+          <div className="grid grid-cols-3 gap-1.5">
+            {CONSUMPTION_PRESETS.map(({ key, kwh, Icon }) => {
+              const on = parseLocaleNumber(annual, locale) === kwh;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    void haptic("light");
+                    setAnnual(String(kwh));
+                  }}
+                  className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-center transition-all active:scale-[0.97] ${
+                    on ? "bg-primary text-primary-foreground shadow-lg" : "bg-muted text-foreground"
+                  }`}
+                >
+                  <Icon className={`size-5 ${on ? "text-accent" : ""}`} />
+                  <span className="text-[11.5px] leading-tight font-semibold">{t(`consumption.presets.${key}`)}</span>
+                  <span className={`font-display text-[13px] font-extrabold tabular-nums ${on ? "text-accent" : ""}`}>
+                    ≈ {formatNumber(kwh, locale)}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {validationKey ? (
+          <p
+            role="alert"
+            className={monthShapeUneven ? "text-xs text-amber-200" : "text-xs text-red-200"}
+          >
+            {t(validationKey, { min: MIN_ANNUAL_KWH, max: MAX_ANNUAL_KWH })}
+          </p>
+        ) : null}
+
+
+        <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-2.5">
+          <div className="flex items-center gap-2">
+            <span
+              className={`flex size-5 shrink-0 items-center justify-center rounded-full transition-colors ${
+                useMonthly
+                  ? "bg-[var(--brand-black)] text-accent"
+                  : "bg-white/15 text-white/50"
+              }`}
+            >
+              {useMonthly ? <CheckCircle2 className="size-3.5" /> : <Minus className="size-3.5" />}
+            </span>
+            <Label htmlFor="monthly-toggle" className="text-xs leading-snug text-white/85">
+              {t("consumption.useMonthly")}
+            </Label>
+          </div>
+          <Switch
+            id="monthly-toggle"
+            checked={useMonthly}
+            onCheckedChange={(checked) => {
+              void haptic("light");
+              setUseMonthly(checked);
+            }}
+            className="data-[state=checked]:bg-[var(--brand-black)] data-[state=unchecked]:bg-black/30"
+          />
+        </div>
+
+        {useMonthly ? (
+          <div className="space-y-2.5 border-t border-white/15 pt-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-xs font-medium text-white">{t("consumption.monthlyTitle")}</p>
+              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/70">
+                {shortMonths[0]}–{shortMonths[11]}
+              </span>
+            </div>
+            <p className="text-[11px] leading-snug text-white/60">{t("consumption.monthlyHint")}</p>
+            {isEstimatedConsumption(origin) ? (
+              <p className="rounded-xl bg-surface-cream/90 px-2.5 py-1.5 text-[11px] leading-snug text-brand-black">
+                {t("result.monthlyOriginEstimatedNote")}
+              </p>
+            ) : null}
+            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+              {monthly.map((value, index) => (
+                <div key={monthLabels[index]}>
+                  <Label className="text-[10px] text-white/60">
+                    {monthLabels[index]}
+                  </Label>
+                  <Input
+                    type="text"
+                    inputMode="decimal"
+                    value={value}
+                    onChange={(event) => {
+                      const next = [...monthly];
+                      next[index] = sanitizeNumericInput(event.target.value);
+                      setMonthly(next);
+                      setMonthlyEdited(true);
+                      setOrigin(editedConsumptionOrigin(origin));
+                    }}
+                    className="mt-0.5 h-8 rounded-lg border-white/25 bg-white/15 px-1.5 text-[13px] text-white placeholder:text-white/50"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="flex items-baseline justify-between rounded-xl bg-white/10 px-3 py-2">
+              <p className="text-xs text-white/60">
+                {monthlyComplete
+                  ? t("consumption.total")
+                  : t("consumption.upload.partialSum", { count: monthlyFilledCount })}
+              </p>
+              <p className="text-base font-bold text-white">
+                {formatNumber(monthlyTotal, locale)}{" "}
+                <span className="text-[11px] font-normal text-white/60">{t("units.kwhPerYear")}</span>
+              </p>
+            </div>
+          </div>
+        ) : null}
+
+      </div>
+
+
+      {/* ── Upload card ── separate from manual entry ── */}
+      <div className="surface-light card-elevated relative flex flex-col gap-3 rounded-3xl px-3.5 py-3">
+        <button
+          type="button"
+          onClick={openFilePicker}
+          disabled={parsing}
+          className="flex w-full items-center gap-3 text-left"
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-sm">
+            <FileUp className="size-[18px]" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-foreground">{t("consumption.upload.sectionTitle")}</span>
+            <span className="block text-xs leading-snug text-muted-foreground">{t("consumption.upload.fileTypes")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+        </button>
 
         {parsing ? (
           <div className="flex items-center gap-2.5 rounded-2xl border border-white/25 bg-white/15 p-3">
@@ -293,21 +446,7 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
               {t("consumption.upload.retry")}
             </Button>
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={openFilePicker}
-            className="flex w-full flex-col items-center gap-1 rounded-2xl border border-dashed border-white/35 bg-white/10 px-4 py-5 text-center transition-colors hover:bg-white/20"
-          >
-            <FileUp className="size-5 text-accent" />
-            <span className="text-sm font-semibold text-white">
-              {t("consumption.upload.button")}
-            </span>
-            <span className="text-[11px] leading-tight text-white/60">
-              {t("consumption.upload.fileTypes")}
-            </span>
-          </button>
-        )}
+        ) : null}
 
         {/* ── Several years in the file: the user picks, we never mix them ── */}
         {importYears.length > 1 ? (
@@ -396,127 +535,6 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
             if (file) void handleFile(file);
           }}
         />
-      </div>
-
-      {/* ── Divider ── */}
-      <div className="flex items-center gap-3 py-0.5">
-        <div className="h-px flex-1 bg-border" />
-        <span className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-          {t("consumption.or")}
-        </span>
-        <div className="h-px flex-1 bg-border" />
-      </div>
-
-      {/* ── Manual entry card ── */}
-      <div className="glass-primary space-y-3 rounded-[28px] px-4 py-4">
-        <div>
-          <p className="text-sm font-semibold text-white">{t("consumption.manual.sectionTitle")}</p>
-          <p className="text-xs leading-snug text-white/70">{t("consumption.manual.sectionHint")}</p>
-        </div>
-
-        {!useMonthly ? (
-          <div className="flex items-end gap-2">
-            <div className="flex-1">
-              <Input
-                id="annual"
-                type="text"
-                inputMode="decimal"
-                value={annual}
-                placeholder={t("consumption.annualPlaceholder")}
-                onChange={(event) => setAnnual(sanitizeNumericInput(event.target.value))}
-                className="h-9 rounded-full border-white/25 bg-white/15 text-sm text-white placeholder:text-white/50"
-              />
-            </div>
-            <span className="pb-2 text-[11px] text-white/70">{t("units.kwhPerYear")}</span>
-          </div>
-        ) : null}
-
-        {validationKey ? (
-          <p
-            role="alert"
-            className={monthShapeUneven ? "text-xs text-amber-200" : "text-xs text-red-200"}
-          >
-            {t(validationKey, { min: MIN_ANNUAL_KWH, max: MAX_ANNUAL_KWH })}
-          </p>
-        ) : null}
-
-
-        <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-3">
-          <div className="flex items-center gap-2">
-            <span
-              className={`flex size-5 shrink-0 items-center justify-center rounded-full transition-colors ${
-                useMonthly
-                  ? "bg-[var(--brand-black)] text-accent"
-                  : "bg-white/15 text-white/50"
-              }`}
-            >
-              {useMonthly ? <CheckCircle2 className="size-3.5" /> : <Minus className="size-3.5" />}
-            </span>
-            <Label htmlFor="monthly-toggle" className="text-xs leading-snug text-white/85">
-              {t("consumption.useMonthly")}
-            </Label>
-          </div>
-          <Switch
-            id="monthly-toggle"
-            checked={useMonthly}
-            onCheckedChange={(checked) => {
-              void haptic("light");
-              setUseMonthly(checked);
-            }}
-            className="data-[state=checked]:bg-[var(--brand-black)] data-[state=unchecked]:bg-black/30"
-          />
-        </div>
-
-        {useMonthly ? (
-          <div className="space-y-2.5 border-t border-white/15 pt-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-xs font-medium text-white">{t("consumption.monthlyTitle")}</p>
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/70">
-                {shortMonths[0]}–{shortMonths[11]}
-              </span>
-            </div>
-            <p className="text-[11px] leading-snug text-white/60">{t("consumption.monthlyHint")}</p>
-            {isEstimatedConsumption(origin) ? (
-              <p className="rounded-xl bg-surface-cream/90 px-2.5 py-1.5 text-[11px] leading-snug text-brand-black">
-                {t("result.monthlyOriginEstimatedNote")}
-              </p>
-            ) : null}
-            <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
-              {monthly.map((value, index) => (
-                <div key={monthLabels[index]}>
-                  <Label className="text-[10px] text-white/60">
-                    {monthLabels[index]}
-                  </Label>
-                  <Input
-                    type="text"
-                    inputMode="decimal"
-                    value={value}
-                    onChange={(event) => {
-                      const next = [...monthly];
-                      next[index] = sanitizeNumericInput(event.target.value);
-                      setMonthly(next);
-                      setMonthlyEdited(true);
-                      setOrigin(editedConsumptionOrigin(origin));
-                    }}
-                    className="mt-0.5 h-8 rounded-lg border-white/25 bg-white/15 px-1.5 text-[13px] text-white placeholder:text-white/50"
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="flex items-baseline justify-between rounded-xl bg-white/10 px-3 py-2">
-              <p className="text-xs text-white/60">
-                {monthlyComplete
-                  ? t("consumption.total")
-                  : t("consumption.upload.partialSum", { count: monthlyFilledCount })}
-              </p>
-              <p className="text-base font-bold text-white">
-                {formatNumber(monthlyTotal, locale)}{" "}
-                <span className="text-[11px] font-normal text-white/60">{t("units.kwhPerYear")}</span>
-              </p>
-            </div>
-          </div>
-        ) : null}
-
       </div>
 
       {showEstimatedProfile && estimatedMonthly ? (

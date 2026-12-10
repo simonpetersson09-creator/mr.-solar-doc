@@ -145,6 +145,7 @@ export const en = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Apartment", house: "House", electricHeating: "House + electric heating" },
     validation: {
       required: "Enter your electricity use to continue the calculation.",
       tooLow: "That looks too low. Enter at least {{min}} kWh per year.",
@@ -210,6 +211,8 @@ export const en = {
     subtitle: "Check your electricity bill or contract.",
     or: "or",
     manual: {
+      eyebrow: "Your yearly use",
+      presetsHint: "Enter it from your bill or pick what's closest to your home",
       sectionTitle: "Enter manually",
       sectionHint: "Enter your annual consumption — check your electricity bill or contract.",
     },

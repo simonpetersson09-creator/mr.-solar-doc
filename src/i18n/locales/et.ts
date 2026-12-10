@@ -132,6 +132,7 @@ export const et = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Korter", house: "Eramu", electricHeating: "Eramu + elektriküte" },
     validation: {
       required: "Sisestage oma elektritarbimine, et arvutust jätkata.",
       tooLow: "Tarbimine tundub liiga väike. Sisestage vähemalt {{min}} kWh aastas.",
@@ -203,6 +204,8 @@ export const et = {
     invalid: "Sisesta aastatarbimine vahemikus 100 kuni 200 000 kWh.",
     or: "või",
     manual: {
+      eyebrow: "Sinu aastane tarbimine",
+      presetsHint: "Sisesta arvelt või vali kõige sarnasem",
       sectionTitle: "Sisesta käsitsi",
       sectionHint: "Sisestage oma aastane tarbimine — vaadake elektriarvet või lepingut.",
     },

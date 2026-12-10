@@ -145,6 +145,7 @@ export const no = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Leilighet", house: "Enebolig", electricHeating: "Enebolig + elvarme" },
     validation: {
       required: "Angi strømforbruket ditt for å fortsette beregningen.",
       tooLow: "Det ser for lavt ut. Angi minst {{min}} kWh per år.",
@@ -210,6 +211,8 @@ export const no = {
     subtitle: "Sjekk strømregningen eller avtalen din.",
     or: "eller",
     manual: {
+      eyebrow: "Ditt årsforbruk",
+      presetsHint: "Skriv inn fra strømregningen eller velg det som ligner ditt hjem",
       sectionTitle: "Angi manuelt",
       sectionHint: "Angi årsforbruket ditt — sjekk strømregningen eller avtalen din.",
     },

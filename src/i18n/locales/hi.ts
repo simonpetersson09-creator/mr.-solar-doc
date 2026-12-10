@@ -145,6 +145,7 @@ export const hi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "फ़्लैट", house: "मकान", electricHeating: "मकान + बिजली हीटिंग" },
     validation: {
       required: "गणना जारी रखने के लिए अपनी बिजली खपत दर्ज करें।",
       tooLow: "यह बहुत कम लग रहा है। कम से कम {{min}} kWh प्रति वर्ष दर्ज करें।",
@@ -209,6 +210,8 @@ export const hi = {
     subtitle: "अपना बिजली बिल या अनुबंध देखें।",
     or: "या",
     manual: {
+      eyebrow: "आपकी सालाना खपत",
+      presetsHint: "बिल से दर्ज करें या अपने घर जैसा विकल्प चुनें",
       sectionTitle: "मैन्युअल रूप से दर्ज करें",
       sectionHint: "अपनी वार्षिक खपत दर्ज करें — अपना बिजली बिल या अनुबंध देखें।",
     },

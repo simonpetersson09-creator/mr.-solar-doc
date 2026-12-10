@@ -131,6 +131,7 @@ export const cs = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Byt", house: "Rodinný dům", electricHeating: "Dům + elektrické topení" },
     validation: {
       required: "Zadejte svou spotřebu elektřiny, aby výpočet mohl pokračovat.",
       tooLow: "Spotřeba vypadá příliš nízká. Zadejte alespoň {{min}} kWh za rok.",
@@ -202,6 +203,8 @@ export const cs = {
     invalid: "Zadejte roční spotřebu mezi 100 a 200 000 kWh.",
     or: "nebo",
     manual: {
+      eyebrow: "Vaše roční spotřeba",
+      presetsHint: "Zadejte z faktury nebo vyberte nejpodobnější možnost",
       sectionTitle: "Zadat ručně",
       sectionHint: "Zadejte svou roční spotřebu — zkontrolujte fakturu za elektřinu nebo smlouvu.",
     },

@@ -145,6 +145,7 @@ export const tr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Daire", house: "Müstakil ev", electricHeating: "Ev + elektrikli ısıtma" },
     validation: {
       required: "Hesaplamaya devam etmek için elektrik kullanımınızı girin.",
       tooLow: "Bu çok düşük görünüyor. Yılda en az {{min}} kWh girin.",
@@ -210,6 +211,8 @@ export const tr = {
     subtitle: "Elektrik faturanızı veya sözleşmenizi kontrol edin.",
     or: "veya",
     manual: {
+      eyebrow: "Yıllık tüketiminiz",
+      presetsHint: "Faturanızdan girin veya evinize en yakın olanı seçin",
       sectionTitle: "Manuel olarak girin",
       sectionHint:
         "Yıllık tüketiminizi girin — elektrik faturanızı veya sözleşmenizi kontrol edin.",

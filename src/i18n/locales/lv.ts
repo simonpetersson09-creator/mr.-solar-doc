@@ -131,6 +131,7 @@ export const lv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Dzīvoklis", house: "Māja", electricHeating: "Māja + elektriskā apkure" },
     validation: {
       required: "Ievadiet savu elektroenerģijas patēriņu, lai turpinātu aprēķinu.",
       tooLow: "Patēriņš šķiet pārāk mazs. Ievadiet vismaz {{min}} kWh gadā.",
@@ -203,6 +204,8 @@ export const lv = {
     invalid: "Ievadiet gada patēriņu no 100 līdz 200 000 kWh.",
     or: "vai",
     manual: {
+      eyebrow: "Jūsu gada patēriņš",
+      presetsHint: "Ievadiet no rēķina vai izvēlieties līdzīgāko",
       sectionTitle: "Ievadīt manuāli",
       sectionHint: "Ievadiet savu gada patēriņu — pārbaudiet elektrības rēķinu vai līgumu.",
     },

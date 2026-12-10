@@ -146,6 +146,7 @@ export const ro = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Apartament", house: "Casă", electricHeating: "Casă + încălzire electrică" },
     validation: {
       required: "Introdu consumul tău de energie pentru a continua calculul.",
       tooLow: "Pare prea mic. Introdu cel puțin {{min}} kWh pe an.",
@@ -211,6 +212,8 @@ export const ro = {
     subtitle: "Verifică factura sau contractul de energie.",
     or: "sau",
     manual: {
+      eyebrow: "Consumul tău anual",
+      presetsHint: "Introdu-l din factură sau alege varianta cea mai apropiată",
       sectionTitle: "Introdu manual",
       sectionHint: "Introdu consumul tău anual — verifică factura sau contractul de energie.",
     },

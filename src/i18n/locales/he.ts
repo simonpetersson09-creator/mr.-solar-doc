@@ -141,6 +141,7 @@ export const he = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "דירה", house: "בית פרטי", electricHeating: "בית + חימום חשמלי" },
     validation: {
       required: "הזינו את צריכת החשמל שלכם כדי להמשיך בחישוב.",
       tooLow: "זה נראה נמוך מדי. הזינו לפחות {{min}} kWh בשנה.",
@@ -206,6 +207,8 @@ export const he = {
     subtitle: "בדקו את חשבון החשמל או החוזה שלכם.",
     or: "או",
     manual: {
+      eyebrow: "הצריכה השנתית שלך",
+      presetsHint: "הזינו מהחשבון או בחרו את האפשרות הדומה לביתכם",
       sectionTitle: "הזנה ידנית",
       sectionHint: "הזינו את הצריכה השנתית שלכם — בדקו בחשבון החשמל או בחוזה.",
     },

@@ -131,6 +131,7 @@ export const da = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Lejlighed", house: "Villa", electricHeating: "Villa + elvarme" },
     validation: {
       required: "Angiv dit elforbrug for at fortsætte beregningen.",
       tooLow: "Forbruget ser for lavt ud. Angiv mindst {{min}} kWh om året.",
@@ -202,6 +203,8 @@ export const da = {
     invalid: "Angiv et årsforbrug mellem 100 og 200.000 kWh.",
     or: "eller",
     manual: {
+      eyebrow: "Dit årsforbrug",
+      presetsHint: "Indtast fra elregningen eller vælg det, der ligner dit hjem",
       sectionTitle: "Indtast manuelt",
       sectionHint: "Angiv dit årlige forbrug — tjek din elregning eller kontrakt.",
     },

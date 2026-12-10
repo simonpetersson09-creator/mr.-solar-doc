@@ -133,6 +133,7 @@ export const it = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Appartamento", house: "Casa", electricHeating: "Casa + riscaldamento elettrico" },
     validation: {
       required: "Inserisci il tuo consumo di elettricità per proseguire il calcolo.",
       tooLow: "Il consumo sembra troppo basso. Inserisci almeno {{min}} kWh all'anno.",
@@ -205,6 +206,8 @@ export const it = {
     invalid: "Inserisci un consumo annuo tra 100 e 200.000 kWh.",
     or: "oppure",
     manual: {
+      eyebrow: "Il tuo consumo annuo",
+      presetsHint: "Inseriscilo dalla bolletta o scegli l'opzione più simile",
       sectionTitle: "Inserisci manualmente",
       sectionHint:
         "Inserisci il tuo consumo annuo — controlla la bolletta o il contratto elettrico.",

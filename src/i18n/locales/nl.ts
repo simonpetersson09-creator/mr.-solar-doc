@@ -147,6 +147,7 @@ export const nl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Appartement", house: "Woning", electricHeating: "Woning + elektrische verwarming" },
     validation: {
       required: "Vul je stroomverbruik in om de berekening voort te zetten.",
       tooLow: "Dat lijkt te laag. Vul minstens {{min}} kWh per jaar in.",
@@ -213,6 +214,8 @@ export const nl = {
     subtitle: "Bekijk je energierekening of contract.",
     or: "of",
     manual: {
+      eyebrow: "Je jaarverbruik",
+      presetsHint: "Vul in vanaf je energierekening of kies wat op je woning lijkt",
       sectionTitle: "Handmatig invoeren",
       sectionHint: "Vul je jaarverbruik in — bekijk je energierekening of contract.",
     },

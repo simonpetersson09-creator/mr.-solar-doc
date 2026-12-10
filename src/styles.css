@@ -721,3 +721,22 @@ html[data-native="true"] {
     transform: rotate(180deg);
   }
 }
+
+/* Light card variant: same inner class vocabulary as glass-primary, mapped to
+   neutral surfaces so content can move between yellow and white cards. */
+.surface-light .text-white { color: var(--foreground); }
+.surface-light .text-white\/85,
+.surface-light .text-white\/80 { color: color-mix(in oklab, var(--foreground) 88%, transparent); }
+.surface-light .text-white\/70,
+.surface-light .text-white\/60,
+.surface-light .text-white\/50,
+.surface-light .text-white\/45 { color: var(--muted-foreground); }
+.surface-light .placeholder\:text-white\/50::placeholder { color: color-mix(in oklab, var(--muted-foreground) 70%, transparent); }
+.surface-light .bg-white\/5,
+.surface-light .bg-white\/10,
+.surface-light .bg-white\/15,
+.surface-light .bg-white\/20,
+.surface-light .bg-white\/25 { background-color: var(--muted); }
+.surface-light .hover\:bg-white\/20:hover,
+.surface-light .hover\:bg-white\/25:hover { background-color: color-mix(in oklab, var(--muted) 80%, var(--foreground) 6%); }
+.surface-light [class*="border-white/"] { border-color: var(--border); }

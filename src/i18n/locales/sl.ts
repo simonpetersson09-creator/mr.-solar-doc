@@ -129,6 +129,7 @@ export const sl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Stanovanje", house: "Hiša", electricHeating: "Hiša + električno ogrevanje" },
     validation: {
       required: "Vnesite svojo porabo elektrike, da lahko izračun nadaljuje.",
       tooLow: "Poraba se zdi prenizka. Vnesite vsaj {{min}} kWh na leto.",
@@ -200,6 +201,8 @@ export const sl = {
     invalid: "Vnesite letno porabo med 100 in 200.000 kWh.",
     or: "ali",
     manual: {
+      eyebrow: "Vaša letna poraba",
+      presetsHint: "Vnesite z računa ali izberite najbolj podobno možnost",
       sectionTitle: "Vnesi ročno",
       sectionHint: "Vnesite svojo letno porabo — preverite račun za elektriko ali pogodbo.",
     },

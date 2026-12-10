@@ -145,6 +145,7 @@ export const hu = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Lakás", house: "Családi ház", electricHeating: "Ház + elektromos fűtés" },
     validation: {
       required: "Adja meg villamosenergia-fogyasztását a számítás folytatásához.",
       tooLow: "Ez túl alacsonynak tűnik. Adjon meg legalább {{min}} kWh-t évente.",
@@ -211,6 +212,8 @@ export const hu = {
     subtitle: "Nézze meg a villanyszámláját vagy szerződését.",
     or: "vagy",
     manual: {
+      eyebrow: "Éves fogyasztása",
+      presetsHint: "Írja be a számláról, vagy válassza a leghasonlóbbat",
       sectionTitle: "Kézi megadás",
       sectionHint: "Adja meg éves fogyasztását – nézze meg villanyszámláját vagy szerződését.",
     },

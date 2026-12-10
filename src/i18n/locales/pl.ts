@@ -134,6 +134,7 @@ export const pl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Mieszkanie", house: "Dom", electricHeating: "Dom + ogrzewanie elektryczne" },
     validation: {
       required: "Podaj swoje zużycie energii, aby kontynuować obliczenia.",
       tooLow: "Zużycie wydaje się zbyt niskie. Podaj co najmniej {{min}} kWh rocznie.",
@@ -206,6 +207,8 @@ export const pl = {
     invalid: "Podaj roczne zużycie od 100 do 200 000 kWh.",
     or: "lub",
     manual: {
+      eyebrow: "Twoje roczne zużycie",
+      presetsHint: "Wpisz z rachunku lub wybierz najbardziej podobny dom",
       sectionTitle: "Wprowadź ręcznie",
       sectionHint: "Wprowadź swoje roczne zużycie — sprawdź rachunek za prąd lub umowę.",
     },

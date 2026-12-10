@@ -134,6 +134,7 @@ export const de = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Wohnung", house: "Haus", electricHeating: "Haus + Elektroheizung" },
     validation: {
       required: "Geben Sie Ihren Stromverbrauch ein, um die Berechnung fortzusetzen.",
       tooLow: "Der Verbrauch scheint zu niedrig. Geben Sie mindestens {{min}} kWh pro Jahr an.",
@@ -206,6 +207,8 @@ export const de = {
     invalid: "Geben Sie einen Jahresverbrauch zwischen 100 und 200.000 kWh ein.",
     or: "oder",
     manual: {
+      eyebrow: "Dein Jahresverbrauch",
+      presetsHint: "Von der Stromrechnung eintragen oder das Passende wählen",
       sectionTitle: "Manuell eingeben",
       sectionHint:
         "Gib deinen Jahresverbrauch ein — prüfe deine Stromrechnung oder deinen Vertrag.",

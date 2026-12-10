@@ -130,6 +130,7 @@ export const fi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    presets: { apartment: "Kerrostalo", house: "Omakotitalo", electricHeating: "Omakotitalo + sähkölämmitys" },
     validation: {
       required: "Anna sähkönkulutuksesi, jotta laskenta voi jatkua.",
       tooLow: "Kulutus vaikuttaa liian pieneltä. Anna vähintään {{min}} kWh vuodessa.",
@@ -201,6 +202,8 @@ export const fi = {
     invalid: "Anna vuosikulutus väliltä 100 – 200 000 kWh.",
     or: "tai",
     manual: {
+      eyebrow: "Vuosikulutuksesi",
+      presetsHint: "Syötä sähkölaskusta tai valitse kotiasi lähin vaihtoehto",
       sectionTitle: "Syötä manuaalisesti",
       sectionHint: "Syötä vuosikulutuksesi — tarkista sähkölaskustasi tai sopimuksestasi.",
     },
