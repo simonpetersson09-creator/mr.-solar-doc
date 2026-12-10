@@ -25,6 +25,7 @@ export type Database = {
           platform: string | null
           step: number | null
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           store: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string
           apple_environment?: string | null
@@ -131,6 +133,7 @@ export type Database = {
           store: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apple_environment?: string | null
           apple_original_transaction_id: string
