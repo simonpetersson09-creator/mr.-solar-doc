@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BarChart3, Building2, CheckCircle2, ChevronDown, ChevronRight, FileUp, Home, HousePlug, Loader2, X } from "lucide-react";
+import { ArrowRight, BarChart3, Building2, CalendarRange, CheckCircle2, ChevronDown, ChevronRight, FileUp, Home, HousePlug, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -564,7 +564,15 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
             onClick={() => setShapeOpen((open) => !open)}
             className="flex w-full items-center gap-3 text-left"
           >
-            <span className="min-w-0 flex-1 text-sm font-bold text-foreground">{t("consumption.shape.optionalTitle")}</span>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
+              <CalendarRange className="size-[18px]" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-foreground">{t("consumption.shape.optionalTitle")}</span>
+              <span className="block text-xs leading-snug text-muted-foreground">
+                {t(`consumption.shape.${shape}.title`)}
+              </span>
+            </span>
             <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
               {t("consumption.optional")}
             </span>
