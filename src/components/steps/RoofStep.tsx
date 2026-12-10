@@ -201,7 +201,7 @@ function TiltIcon({ degrees }: { degrees: number }) {
   const rise = 26 * Math.tan((d * Math.PI) / 180);
   const eaveY = 40;
   const ridgeY = eaveY - Math.max(rise, 2);
-  const panel = (f: number) => [14 + 26 * f, eaveY - (eaveY - ridgeY) * f] as const;
+  const panel = (f: number) => [66 - 26 * f, eaveY - (eaveY - ridgeY) * f] as const;
   const [p1x, p1y] = panel(0.18);
   const [p2x, p2y] = panel(0.85);
   return (
@@ -214,7 +214,7 @@ function TiltIcon({ degrees }: { degrees: number }) {
       <polygon points={`12,${eaveY} 40,${ridgeY} 68,${eaveY}`} fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="2" strokeLinejoin="round" />
       <line x1={p1x} y1={p1y - 1.5} x2={p2x} y2={p2y - 1.5} stroke="#2f4f86" strokeWidth="4" strokeLinecap="round" />
       <line x1={p1x} y1={p1y - 1.5} x2={p2x} y2={p2y - 1.5} stroke="#a8bde3" strokeWidth="0.8" strokeDasharray="3 2" />
-      <path d={`M 22 ${eaveY} A 10 10 0 0 0 ${12 + 10 * Math.cos((d * Math.PI) / 180)} ${eaveY - 10 * Math.sin((d * Math.PI) / 180)}`} fill="none" stroke="var(--accent)" strokeWidth="2" />
+      <path d={`M 58 ${eaveY} A 10 10 0 0 1 ${68 - 10 * Math.cos((d * Math.PI) / 180)} ${eaveY - 10 * Math.sin((d * Math.PI) / 180)}`} fill="none" stroke="var(--accent)" strokeWidth="2" />
     </svg>
   );
 }
