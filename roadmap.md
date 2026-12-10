@@ -1,5 +1,11 @@
 # Roadmap
 
+## Granskning efter designändringarna
+- [x] Kontrollera samtliga 29 språk, 795 registrerade text-/listposter och ersättningsvärden; inga saknade poster. Lägg till 58 bestående tester för tilläggstexter och listor.
+- [x] Hela testsviten: 1 610 tester godkända; ytterligare 58 språkregistreringstester och 16 native-patchtester godkända. Guide med riktig adress/PVGIS, 15 000 kWh, 20 A, resultat, detaljer, PDF och omladdning fungerar utan sidfel. Separat månadsprov: 12 × 1 000 = 12 000 kWh. 20 separata mobilvyer på engelska, tyska, franska och hebreiska samt datorvy kontrollerade.
+- [x] PDF genererad för alla 29 språk, åtta sidor per testfall utan tomma sidor; varje sida visuellt kontrollerad. Hindi/hebreiska PDF:er använder avsiktligt engelska. Sparad energisumma, ekonomisumma och PDF-värden stämmer i genomfört flöde.
+- [x] Redovisa begränsningar: användarvillkorens brödtext är bara svenska; integritetstext finns på svenska/engelska. Ingen professionell språkgranskning av alla översättningar eller fysisk telefon-/butiksköpsverifiering. Beräkningsregler och apptexter oförändrade; inget publicerat.
+
 ## Adress och köpförberedelse
 - [x] Rätta ändrad adress, misslyckad kartadress och samtidiga platsval; visa bekräftad plats och återförsök.
 - [x] Begränsa väntan på köpförberedelse och visa begripligt fel med Försök igen utan att tappa svar; släpp även väntskärmen vid fel.
