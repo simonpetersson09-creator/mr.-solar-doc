@@ -1,8 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ClientOnly, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, CircleAlert, Loader2, MapPin, Minus, Plus, Search, Settings, Sun } from "lucide-react";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ArrowRight, Info, Loader2, MapPin, Minus, Plus, Search, Settings } from "lucide-react";
 import type L from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -128,7 +127,7 @@ return (
         </div>
 
         {/* Soft scrim so the frosted UI stays legible over map labels */}
-        <div className="pointer-events-none absolute inset-0 z-[5] bg-foreground/15" />
+        <div className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-background/45 via-transparent to-background/55" />
 
         {/* Center reticle: hints where the marker lands until a location is picked */}
         {!location ? (
@@ -138,63 +137,73 @@ return (
                 data-map-anim
                 className="absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-accent/25"
               />
-              <MapPin
-                fill="currentColor"
-                strokeWidth={0}
-                className="relative size-12 text-accent drop-shadow-lg"
-              />
-              <div className="mt-1 h-1 w-3 rounded-full bg-foreground/20 blur-[2px]" />
+              <span className="relative flex size-9 -rotate-45 items-center justify-center rounded-full rounded-bl-none border-2 border-brand-black bg-brand-yellow shadow-md">
+                <span className="size-2.5 rounded-full bg-brand-black" />
+              </span>
+              <div className="mt-1.5 h-1 w-3 rounded-full bg-foreground/25 blur-[2px]" />
             </div>
           </div>
         ) : null}
 
-        {/* Floating glass sheet: progress + search */}
+        {/* Top frosted card: step progress, settings gear, title & search */}
         <div
-          className="relative z-20 mx-auto w-full max-w-2xl px-5"
+          className="relative z-20 mx-auto w-full max-w-2xl px-4"
           style={{ paddingTop: "max(var(--safe-top-min), calc(0.25rem + env(safe-area-inset-top)))" }}
         >
-          <div className="glass-primary rounded-[28px] p-4">
-            <div className="mb-3.5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="flex size-8 rotate-3 items-center justify-center rounded-xl bg-accent text-accent-foreground shadow-lg shadow-accent/40">
-                  <Sun className="size-4" />
+          <div className="rounded-[22px] border border-border/80 bg-card/95 p-3.5 shadow-lg backdrop-blur-md">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="text-[11.5px] font-bold tracking-wide text-muted-foreground">
+                  {t("steps.stepOf", { current: 1, total: totalSteps })}
                 </span>
-                <div className="flex gap-1.5" aria-hidden>
+                <div className="flex items-center gap-1" aria-hidden>
                   {Array.from({ length: totalSteps }, (_, index) => (
                     <div
                       key={index}
                       className={
                         index === 0
-                          ? "h-1.5 w-2.5 rounded-full bg-accent"
-                          : "size-1.5 rounded-full bg-white/25"
+                          ? "h-1 w-7 rounded-full border border-brand-black/20 bg-brand-yellow"
+                          : "h-1 w-4 rounded-full bg-foreground/12"
                       }
                     />
                   ))}
                 </div>
               </div>
-              <LanguageSwitcher className="h-8 w-auto gap-2 rounded-full border border-brand-black/22 bg-surface-cream px-3 text-xs font-bold text-brand-black shadow-sm" />
+              <button
+                type="button"
+                aria-label={t("premium.title")}
+                onClick={() => {
+                  void haptic("light");
+                  void navigate({ to: "/installningar" });
+                }}
+                className="flex size-8.5 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-secondary text-foreground transition-transform active:scale-95"
+              >
+                <Settings className="size-4" />
+              </button>
             </div>
 
-<div className="relative mb-4">
-              <h1 className="text-[22px] leading-[1.1] font-bold text-white">{t("address.title")}</h1>
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <h1 className="font-display text-[21px] leading-[1.1] font-extrabold tracking-tight text-foreground">
+                {t("address.title")}
+              </h1>
               <button
                 type="button"
                 onClick={() => setShowAddressInfo((open) => !open)}
                 aria-label={t("address.infoLabel")}
                 aria-expanded={showAddressInfo}
-                className="absolute top-0 right-0 flex size-6 items-center justify-center rounded-full text-white/80 transition-colors hover:text-white"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:text-foreground"
               >
-                <CircleAlert className="size-3.5" />
+                <Info className="size-3.5" />
               </button>
             </div>
             {showAddressInfo ? (
-              <p className="mb-4 rounded-xl border border-white/15 bg-white/10 p-2.5 text-[11px] leading-relaxed text-white/70">
+              <p className="mt-2.5 rounded-xl border border-border bg-secondary/70 p-2.5 text-xs leading-relaxed text-muted-foreground">
                 {t("address.info")}
               </p>
             ) : null}
 
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 z-10 size-4.5 -translate-y-1/2 text-accent" />
+            <div className="relative mt-2.5">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(event) => {
@@ -206,11 +215,11 @@ return (
                   setShowResults(true);
                 }}
                 placeholder={t("address.placeholder")}
-                className="h-12 rounded-[18px] border-white/40 bg-white/10 pl-11 pr-10 text-[15px] font-medium text-foreground shadow-sm placeholder:text-muted-foreground focus:border-accent focus:ring-4 focus:ring-accent/30 focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/30"
+                className="h-11 rounded-[14px] border-border bg-card pl-10 pr-9 text-sm font-medium text-foreground shadow-2xs placeholder:text-muted-foreground focus:border-brand-yellow-cta focus:ring-4 focus:ring-brand-yellow/25 focus-visible:border-brand-yellow-cta focus-visible:ring-4 focus-visible:ring-brand-yellow/25"
                 autoComplete="off"
               />
               {isFetching || resolvingPosition ? (
-                <Loader2 className="absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
+                <Loader2 className="absolute top-1/2 right-3.5 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
               ) : null}
 
               {showResults && suggestions && suggestions.length > 0 ? (
@@ -237,7 +246,7 @@ return (
                           setShowResults(false);
                         }}
                       >
-                        <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
+                        <MapPin className="mt-0.5 size-4 shrink-0 text-brand-yellow-pressed" />
                         <span className="text-sm">{suggestion.label}</span>
                       </button>
                     </li>
@@ -246,91 +255,106 @@ return (
               ) : null}
             </div>
 
-            {resolvingPosition ? <p role="status" className="mt-2 text-sm text-foreground">{t("address.searching")}</p> : null}
+            {resolvingPosition ? (
+              <p role="status" className="mt-2 text-xs font-medium text-muted-foreground">
+                {t("address.searching")}
+              </p>
+            ) : null}
             {positionError ? (
-              <div role="alert" className="mt-2 text-sm text-foreground">
+              <div role="alert" className="mt-2 rounded-xl border border-destructive/25 bg-destructive/5 p-2.5 text-xs text-foreground">
                 <p>{t("address.positionError")}</p>
                 <Button variant="secondary" size="sm" className="mt-2" onClick={() => {
                   const position = retryPosition.current;
                   if (position) void handlePositionChange(position.latitude, position.longitude);
                 }}>{t("common.retry")}</Button>
               </div>
-            ) : confirmedLocation ? (
-              <p className="mt-2 text-sm text-foreground">{t("address.selected")}: {location?.address}</p>
-            ) : query && !showResults ? (
-              <p className="mt-2 text-sm text-foreground">{t("address.selectResult")}</p>
             ) : null}
 
             {isError ? (
               <div className="mt-2">
-                <p className="text-sm font-semibold text-accent">{t("address.error")}</p>
+                <p className="text-xs font-semibold text-destructive">{t("address.error")}</p>
                 {nativeDiagnostic ? (
-                  <p className="mt-1 font-mono text-[10px] text-white/70">
+                  <p className="mt-1 font-mono text-[10px] text-muted-foreground">
                     {nativeDiagnostic}
                   </p>
                 ) : null}
               </div>
             ) : null}
             {showResults && !isFetching && debounced.length >= 3 && suggestions?.length === 0 ? (
-              <p className="mt-2 text-sm text-white/70">{t("address.noResults")}</p>
+              <p className="mt-2 text-xs text-muted-foreground">{t("address.noResults")}</p>
             ) : null}
           </div>
+
+          {!confirmedLocation && !showResults ? (
+            <div className="mt-2.5 flex justify-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/85 px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-md backdrop-blur-xs">
+                <span className="size-1.5 rounded-full bg-brand-yellow" aria-hidden="true" />
+                {t("address.mapHint")}
+              </span>
+            </div>
+          ) : null}
         </div>
 
-{/* Custom zoom controls pinned above the floating CTA */}
+        {/* Clean light zoom controls pinned above the bottom sheet */}
         {map ? (
           <div
-            className="absolute right-4 z-20 flex flex-col gap-2"
-            style={{ bottom: "calc(6.75rem + env(safe-area-inset-bottom))" }}
+            className="absolute right-4 z-20 flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-md backdrop-blur-md"
+            style={{ bottom: "calc(10.5rem + env(safe-area-inset-bottom))" }}
           >
             <button
               type="button"
               aria-label={t("address.zoomIn")}
-              className="flex size-12 items-center justify-center rounded-2xl border border-primary/50 bg-primary text-primary-foreground shadow-lg shadow-primary/40 transition-transform active:scale-90"
+              className="flex size-10 items-center justify-center text-foreground transition-colors hover:bg-secondary active:bg-secondary"
               onClick={() => {
                 void haptic("light");
                 map.zoomIn();
               }}
             >
-              <Plus className="size-5" />
+              <Plus className="size-4.5" />
             </button>
             <button
               type="button"
               aria-label={t("address.zoomOut")}
-              className="flex size-12 items-center justify-center rounded-2xl border border-primary/50 bg-primary text-primary-foreground shadow-lg shadow-primary/40 transition-transform active:scale-90"
+              className="flex size-10 items-center justify-center text-foreground transition-colors hover:bg-secondary active:bg-secondary"
               onClick={() => {
                 void haptic("light");
                 map.zoomOut();
               }}
             >
-              <Minus className="size-5" />
+              <Minus className="size-4.5" />
             </button>
           </div>
         ) : null}
 
-        {/* Floating CTA over the map — the map's bottom edge stays visible below it */}
+        {/* Bottom sheet: selected location + dark primary CTA */}
         <div
-          className="absolute inset-x-0 z-20 px-5"
-          style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
+          className="absolute inset-x-0 z-20 px-4"
+          style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}
         >
           {unsupportedMarket ? (
-            <p className="mx-auto mb-4 w-full max-w-2xl rounded-2xl border border-border bg-card/90 p-3 text-center text-xs text-foreground">
+            <p className="mx-auto mb-2.5 w-full max-w-2xl rounded-2xl border border-border bg-card/95 p-3 text-center text-xs text-foreground shadow-md">
               {t("address.marketUnsupported")}
             </p>
           ) : null}
-          <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
+          <div className="mx-auto w-full max-w-2xl rounded-[22px] border border-border/80 bg-card/95 p-3.5 shadow-xl backdrop-blur-md">
+            <div className="flex items-center gap-3 pb-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-brand-yellow-cta/50 bg-brand-yellow/25 text-brand-black">
+                <MapPin className="size-4.5" strokeWidth={2.1} aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1 text-start">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.05em] text-muted-foreground">
+                  {t("address.selected")}
+                </p>
+                <p className="truncate text-sm font-bold text-foreground">
+                  {confirmedLocation
+                    ? location?.address
+                    : query && !showResults
+                      ? t("address.selectResult")
+                      : t("address.subtitle")}
+                </p>
+              </div>
+            </div>
             <button
-              type="button"
-              aria-label={t("premium.title")}
-              onClick={() => {
-                void haptic("light");
-                void navigate({ to: "/installningar" });
-              }}
-              className="flex size-14 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary text-primary-foreground shadow-lg shadow-primary/40 transition-transform active:scale-90"
-            >
-              <Settings className="size-6" />
-            </button>
-            <Button
               type="button"
               aria-label={t("common.next")}
               disabled={!confirmedLocation || unsupportedMarket}
@@ -339,13 +363,13 @@ return (
                 void haptic("medium");
                 onNext();
               }}
-className="h-auto flex-1 rounded-[24px] py-4 text-base font-bold shadow-cta"
-              variant="cta"
-              size="lg"
+              className="font-display flex h-12 w-full items-center justify-center gap-2 rounded-[15px] bg-primary text-[15.5px] font-bold text-primary-foreground shadow-md transition-all active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {t("common.next")}
-              <ArrowRight className="size-4 text-accent" />
-            </Button>
+              <span>{t("common.next")}</span>
+              <span className="inline-flex size-5.5 items-center justify-center rounded-full bg-brand-yellow text-brand-black">
+                <ArrowRight className="size-3.5 rtl:-scale-x-100" strokeWidth={2.5} />
+              </span>
+            </button>
           </div>
         </div>
       </div>
