@@ -255,9 +255,7 @@ return (
                   if (position) void handlePositionChange(position.latitude, position.longitude);
                 }}>{t("common.retry")}</Button>
               </div>
-            ) : confirmedLocation ? (
-              <p className="mt-2 text-sm text-foreground">{t("address.selected")}: {location?.address}</p>
-            ) : query && !showResults ? (
+            ) : !confirmedLocation && query && !showResults ? (
               <p className="mt-2 text-sm text-foreground">{t("address.selectResult")}</p>
             ) : null}
 
@@ -280,8 +278,8 @@ return (
 {/* Custom zoom controls pinned above the floating CTA */}
         {map ? (
           <div
-            className="absolute right-4 z-20 flex flex-col gap-2"
-            style={{ bottom: "calc(6.75rem + env(safe-area-inset-bottom))" }}
+            className="absolute right-4 z-20 flex flex-col gap-2 transition-[bottom] duration-200"
+            style={{ bottom: `calc(${confirmedLocation ? "11rem" : "6.75rem"} + env(safe-area-inset-bottom))` }}
           >
             <button
               type="button"
@@ -317,6 +315,19 @@ return (
             <p className="mx-auto mb-4 w-full max-w-2xl rounded-2xl border border-border bg-card/90 p-3 text-center text-xs text-foreground">
               {t("address.marketUnsupported")}
             </p>
+          ) : null}
+          {confirmedLocation ? (
+            <div className="mx-auto mb-3 flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-border/80 bg-card/95 px-3 py-2.5 shadow-lg backdrop-blur-sm">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-foreground">
+                <MapPin className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+                  {t("address.selected")}
+                </p>
+                <p className="truncate text-sm font-semibold text-foreground">{location?.address}</p>
+              </div>
+            </div>
           ) : null}
           <div className="mx-auto flex w-full max-w-2xl items-center gap-3">
             <button
