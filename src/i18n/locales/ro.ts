@@ -108,6 +108,10 @@ export const ro = {
     restoreFailed: "Nu s-au putut restaura achizițiile acum.",
   },
   roof: {
+    headline: "Rotiți casa spre partea însorită a acoperișului",
+    tiltFlat: "Plat",
+    unitFriendly: "kWh per kW/an",
+    rating: { excellent: "Poziție excelentă", veryGood: "Poziție foarte bună", good: "Poziție bună", fair: "Poziție acceptabilă" },
     title: "Acoperișul tău",
     subtitle: "Nu ești sigur? Vom presupune o orientare optimă.",
     orientation: "Orientare",

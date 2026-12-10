@@ -93,6 +93,10 @@ export const lv = {
     zoomOut: "Tālināt",
   },
   roof: {
+    headline: "Pagrieziet māju pret jumta saulaino pusi",
+    tiltFlat: "Plakans",
+    unitFriendly: "kWh uz kW/gadā",
+    rating: { excellent: "Izcila vieta", veryGood: "Ļoti laba vieta", good: "Laba vieta", fair: "Pieņemama vieta" },
     title: "Jūsu jumts",
     subtitle: "Neesat pārliecināts? Tad mēs aprēķināsim ar optimālu izvietojumu.",
     orientation: "Debespuses",

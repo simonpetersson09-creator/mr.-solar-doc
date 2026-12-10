@@ -108,6 +108,10 @@ export const hu = {
     restoreFailed: "A vásárlások visszaállítása most nem sikerült.",
   },
   roof: {
+    headline: "Fordítsa a házat a tető napos oldala felé",
+    tiltFlat: "Lapos",
+    unitFriendly: "kWh/kW/év",
+    rating: { excellent: "Kiváló fekvés", veryGood: "Nagyon jó fekvés", good: "Jó fekvés", fair: "Átlagos fekvés" },
     title: "Az Ön teteje",
     subtitle: "Nem biztos benne? Optimális tájolást feltételezünk.",
     orientation: "Tájolás",

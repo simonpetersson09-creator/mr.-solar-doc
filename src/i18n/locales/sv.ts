@@ -108,6 +108,10 @@ export const sv = {
     restoreFailed: "Kunde inte återställa köp just nu.",
   },
   roof: {
+    headline: "Vrid huset mot takets solsida",
+    tiltFlat: "Platt",
+    unitFriendly: "kWh per kW/år",
+    rating: { excellent: "Utmärkt läge", veryGood: "Mycket bra läge", good: "Bra läge", fair: "Okej läge" },
     title: "Ditt tak",
     subtitle: "Vet du inte? Då räknar vi med en optimal placering.",
     orientation: "Väderstreck",

@@ -108,6 +108,10 @@ export const tr = {
     restoreFailed: "Satın alımlar şu anda geri yüklenemedi.",
   },
   roof: {
+    headline: "Evi çatının güneşli tarafına çevirin",
+    tiltFlat: "Düz",
+    unitFriendly: "kWh/kW/yıl",
+    rating: { excellent: "Mükemmel konum", veryGood: "Çok iyi konum", good: "İyi konum", fair: "Orta konum" },
     title: "Çatınız",
     subtitle: "Emin değil misiniz? En uygun yerleşimi varsayacağız.",
     orientation: "Yön",

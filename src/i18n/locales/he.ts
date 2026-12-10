@@ -105,6 +105,10 @@ export const he = {
     restoreFailed: "לא ניתן לשחזר את הרכישות כרגע.",
   },
   roof: {
+    headline: "סובבו את הבית לצד השמשי של הגג",
+    tiltFlat: "שטוח",
+    unitFriendly: "קוט״ש לקילוואט/שנה",
+    rating: { excellent: "מיקום מצוין", veryGood: "מיקום טוב מאוד", good: "מיקום טוב", fair: "מיקום סביר" },
     title: "הגג שלכם",
     subtitle: "לא בטוחים? נניח מיקום אופטימלי.",
     orientation: "כיוון",

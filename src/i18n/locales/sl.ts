@@ -91,6 +91,10 @@ export const sl = {
     zoomOut: "Oddalji",
   },
   roof: {
+    headline: "Zavrtite hišo proti sončni strani strehe",
+    tiltFlat: "Ravna",
+    unitFriendly: "kWh na kW/leto",
+    rating: { excellent: "Odlična lega", veryGood: "Zelo dobra lega", good: "Dobra lega", fair: "Povprečna lega" },
     title: "Vaša streha",
     subtitle: "Niste prepričani? Upoštevali bomo optimalno namestitev.",
     orientation: "Orientacija",

@@ -108,6 +108,10 @@ export const en = {
     restoreFailed: "Could not restore purchases right now.",
   },
   roof: {
+    headline: "Turn the house to face the sunny side",
+    tiltFlat: "Flat",
+    unitFriendly: "kWh per kW/yr",
+    rating: { excellent: "Excellent spot", veryGood: "Very good spot", good: "Good spot", fair: "Fair spot" },
     title: "Your roof",
     subtitle: "Not sure? We'll assume an optimal placement.",
     orientation: "Orientation",

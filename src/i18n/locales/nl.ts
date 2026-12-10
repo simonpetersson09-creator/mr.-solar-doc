@@ -108,6 +108,10 @@ export const nl = {
     restoreFailed: "Aankopen konden nu niet worden hersteld.",
   },
   roof: {
+    headline: "Draai het huis naar de zonkant van het dak",
+    tiltFlat: "Plat",
+    unitFriendly: "kWh per kW/jaar",
+    rating: { excellent: "Uitstekende ligging", veryGood: "Zeer goede ligging", good: "Goede ligging", fair: "Redelijke ligging" },
     title: "Je dak",
     subtitle: "Niet zeker? We gaan uit van een optimale plaatsing.",
     orientation: "Oriëntatie",

@@ -94,6 +94,10 @@ export const pl = {
     zoomOut: "Pomniejsz",
   },
   roof: {
+    headline: "Obróć dom w stronę nasłonecznionej połaci",
+    tiltFlat: "Płaski",
+    unitFriendly: "kWh na kW/rok",
+    rating: { excellent: "Doskonałe położenie", veryGood: "Bardzo dobre położenie", good: "Dobre położenie", fair: "Przeciętne położenie" },
     title: "Twój dach",
     subtitle: "Nie wiesz? W takim razie zakładamy optymalne umiejscowienie.",
     orientation: "Kierunek",

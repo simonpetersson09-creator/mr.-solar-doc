@@ -1,0 +1,104 @@
+import { useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { haptic } from "@/services/native-service";
+
+interface RoofDialProps {
+  /** Compass azimuth the panels face (0=N, clockwise). */
+  value: number;
+  onChange: (degrees: number) => void;
+}
+
+const S = 300;
+const C = S / 2;
+const RING = 122;
+
+function angleFromEvent(event: React.PointerEvent, el: SVGSVGElement): number {
+  const r = el.getBoundingClientRect();
+  const x = event.clientX - r.left - r.width / 2;
+  const y = event.clientY - r.top - r.height / 2;
+  return Math.round((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360;
+}
+
+/** Top-down house that the user rotates so the panels face the roof's sunny side. */
+export function RoofDial({ value, onChange }: RoofDialProps) {
+  const { t } = useTranslation();
+  const ref = useRef<SVGSVGElement | null>(null);
+  const last = useRef(0);
+
+  const update = useCallback(
+    (event: React.PointerEvent) => {
+      if (!ref.current) return;
+      onChange(angleFromEvent(event, ref.current));
+      const now = Date.now();
+      if (now - last.current > 120) {
+        last.current = now;
+        void haptic("light");
+      }
+    },
+    [onChange],
+  );
+
+  const rad = (value * Math.PI) / 180;
+  const sunX = C + RING * Math.sin(rad);
+  const sunY = C - RING * Math.cos(rad);
+  const labels = [
+    { l: t("roof.compass.n"), x: C, y: 30 },
+    { l: t("roof.compass.e"), x: S - 26, y: C + 4 },
+    { l: t("roof.compass.s"), x: C, y: S - 20 },
+    { l: t("roof.compass.w"), x: 26, y: C + 4 },
+  ];
+
+  return (
+    <svg
+      ref={ref}
+      viewBox={`0 0 ${S} ${S}`}
+      className="mx-auto size-[min(70vw,17rem)] cursor-grab touch-none select-none active:cursor-grabbing"
+      role="slider"
+      aria-label={t("roof.manual")}
+      aria-valuemin={0}
+      aria-valuemax={359}
+      aria-valuenow={value}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        update(e);
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) update(e);
+      }}
+    >
+      <defs>
+        <radialGradient id="roofdial-bg">
+          <stop offset="0" stopColor="var(--accent)" stopOpacity="0.28" />
+          <stop offset="1" stopColor="var(--card)" />
+        </radialGradient>
+        <linearGradient id="roofdial-pv" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3f5f95" />
+          <stop offset="1" stopColor="#1c2c4d" />
+        </linearGradient>
+        <filter id="roofdial-sh" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodOpacity="0.16" />
+        </filter>
+      </defs>
+      <circle cx={C} cy={C} r={142} fill="var(--card)" filter="url(#roofdial-sh)" />
+      <circle cx={C} cy={C} r={RING + 4} fill="url(#roofdial-bg)" />
+      <circle cx={C} cy={C} r={RING} fill="none" stroke="var(--accent)" strokeOpacity="0.35" strokeWidth={2} strokeDasharray="2 6" />
+      {labels.map((d) => (
+        <text key={d.l} x={d.x} y={d.y} textAnchor="middle" className="fill-muted-foreground font-bold" fontSize="13">
+          {d.l}
+        </text>
+      ))}
+      {/* House: panels sit on the bottom half, i.e. face south when value = 180. */}
+      <g transform={`rotate(${value - 180} ${C} ${C})`} filter="url(#roofdial-sh)">
+        <rect x={C - 48} y={C - 52} width={96} height={104} rx={10} fill="var(--foreground)" opacity="0.9" />
+        <line x1={C - 48} y1={C} x2={C + 48} y2={C} stroke="var(--card)" strokeOpacity="0.35" strokeWidth={2} />
+        {[-40, -13, 14].map((dx) => (
+          <rect key={dx} x={C + dx} y={C + 7} width={25} height={38} rx={3} fill="url(#roofdial-pv)" stroke="#a8bde3" strokeWidth={0.8} />
+        ))}
+      </g>
+      {/* Sun handle on the ring. */}
+      <circle cx={sunX} cy={sunY} r={26} fill="var(--accent)" opacity="0.28" />
+      <circle cx={sunX} cy={sunY} r={17} fill="var(--accent)" stroke="var(--card)" strokeWidth={3} />
+      <circle cx={sunX} cy={sunY} r={5} fill="var(--foreground)" />
+    </svg>
+  );
+}

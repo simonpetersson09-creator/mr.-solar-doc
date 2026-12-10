@@ -105,6 +105,10 @@ export const id = {
     restoreFailed: "Tidak dapat memulihkan pembelian saat ini.",
   },
   roof: {
+    headline: "Putar rumah ke sisi atap yang terkena matahari",
+    tiltFlat: "Datar",
+    unitFriendly: "kWh per kW/tahun",
+    rating: { excellent: "Lokasi sangat baik", veryGood: "Lokasi sangat bagus", good: "Lokasi bagus", fair: "Lokasi cukup" },
     title: "Atap Anda",
     subtitle: "Tidak yakin? Kami akan mengasumsikan posisi optimal.",
     orientation: "Orientasi",

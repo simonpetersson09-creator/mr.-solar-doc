@@ -93,6 +93,10 @@ export const da = {
     zoomOut: "Zoom ud",
   },
   roof: {
+    headline: "Drej huset mod tagets solside",
+    tiltFlat: "Fladt",
+    unitFriendly: "kWh pr. kW/år",
+    rating: { excellent: "Fremragende placering", veryGood: "Meget god placering", good: "God placering", fair: "OK placering" },
     title: "Dit tag",
     subtitle: "Ved du det ikke? Så regner vi med en optimal placering.",
     orientation: "Verdenshjørne",

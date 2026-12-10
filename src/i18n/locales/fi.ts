@@ -92,6 +92,10 @@ export const fi = {
     zoomOut: "Loitonna",
   },
   roof: {
+    headline: "Käännä talo katon aurinkoiselle puolelle",
+    tiltFlat: "Tasainen",
+    unitFriendly: "kWh/kW/v",
+    rating: { excellent: "Erinomainen sijainti", veryGood: "Erittäin hyvä sijainti", good: "Hyvä sijainti", fair: "Kohtalainen sijainti" },
     title: "Kattosi",
     subtitle: "Etkö tiedä? Silloin laskemme optimaalisella sijoittelulla.",
     orientation: "Ilmansuunta",

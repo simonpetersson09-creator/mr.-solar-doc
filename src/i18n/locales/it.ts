@@ -93,6 +93,10 @@ export const it = {
     zoomOut: "Riduci",
   },
   roof: {
+    headline: "Ruota la casa verso il lato soleggiato del tetto",
+    tiltFlat: "Piatto",
+    unitFriendly: "kWh per kW/anno",
+    rating: { excellent: "Posizione eccellente", veryGood: "Ottima posizione", good: "Buona posizione", fair: "Posizione discreta" },
     title: "Il tuo tetto",
     subtitle: "Non lo sai? Calcoliamo con una disposizione ottimale.",
     orientation: "Orientamento",

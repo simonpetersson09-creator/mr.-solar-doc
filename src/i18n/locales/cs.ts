@@ -93,6 +93,10 @@ export const cs = {
     zoomOut: "Oddálit",
   },
   roof: {
+    headline: "Otočte dům ke slunné straně střechy",
+    tiltFlat: "Plochá",
+    unitFriendly: "kWh na kW/rok",
+    rating: { excellent: "Vynikající poloha", veryGood: "Velmi dobrá poloha", good: "Dobrá poloha", fair: "Průměrná poloha" },
     title: "Vaše střecha",
     subtitle: "Nevíte? Pak počítáme s optimálním umístěním.",
     orientation: "Orientace střechy",

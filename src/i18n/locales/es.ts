@@ -108,6 +108,10 @@ export const es = {
     restoreFailed: "No se han podido restaurar las compras ahora mismo.",
   },
   roof: {
+    headline: "Gira la casa hacia el lado soleado del tejado",
+    tiltFlat: "Plano",
+    unitFriendly: "kWh por kW/año",
+    rating: { excellent: "Ubicación excelente", veryGood: "Muy buena ubicación", good: "Buena ubicación", fair: "Ubicación aceptable" },
     title: "Tu tejado",
     subtitle: "¿No estás seguro? Asumiremos una orientación óptima.",
     orientation: "Orientación",

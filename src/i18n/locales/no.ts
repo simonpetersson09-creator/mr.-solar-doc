@@ -108,6 +108,10 @@ export const no = {
     restoreFailed: "Kunne ikke gjenopprette kjøp akkurat nå.",
   },
   roof: {
+    headline: "Vri huset mot takets solside",
+    tiltFlat: "Flatt",
+    unitFriendly: "kWh per kW/år",
+    rating: { excellent: "Utmerket plassering", veryGood: "Svært god plassering", good: "God plassering", fair: "Grei plassering" },
     title: "Taket ditt",
     subtitle: "Usikker? Vi antar en optimal plassering.",
     orientation: "Retning",

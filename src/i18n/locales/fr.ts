@@ -95,6 +95,10 @@ export const fr = {
     zoomOut: "Dézoomer",
   },
   roof: {
+    headline: "Tournez la maison vers le côté ensoleillé",
+    tiltFlat: "Plat",
+    unitFriendly: "kWh par kW/an",
+    rating: { excellent: "Emplacement excellent", veryGood: "Très bon emplacement", good: "Bon emplacement", fair: "Emplacement correct" },
     title: "Votre toit",
     subtitle: "Vous ne savez pas ? Nous considérerons un emplacement optimal.",
     orientation: "Orientation",

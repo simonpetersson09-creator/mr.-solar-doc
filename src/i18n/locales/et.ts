@@ -93,6 +93,10 @@ export const et = {
     zoomOut: "Suumi välja",
   },
   roof: {
+    headline: "Pööra maja katuse päikesepoole suunas",
+    tiltFlat: "Lame",
+    unitFriendly: "kWh/kW/a",
+    rating: { excellent: "Suurepärane asukoht", veryGood: "Väga hea asukoht", good: "Hea asukoht", fair: "Rahuldav asukoht" },
     title: "Sinu katus",
     subtitle: "Ei tea? Siis arvestame optimaalse paigutusega.",
     orientation: "Ilmakaar",

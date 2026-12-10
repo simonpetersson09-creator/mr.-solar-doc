@@ -108,6 +108,10 @@ export const pt = {
     restoreFailed: "Não foi possível restaurar as compras neste momento.",
   },
   roof: {
+    headline: "Rode a casa para o lado soalheiro do telhado",
+    tiltFlat: "Plano",
+    unitFriendly: "kWh por kW/ano",
+    rating: { excellent: "Local excelente", veryGood: "Muito bom local", good: "Bom local", fair: "Local razoável" },
     title: "O seu telhado",
     subtitle: "Não tem a certeza? Vamos assumir uma orientação ótima.",
     orientation: "Orientação",

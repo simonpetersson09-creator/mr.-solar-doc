@@ -95,6 +95,10 @@ export const de = {
     zoomOut: "Verkleinern",
   },
   roof: {
+    headline: "Dreh das Haus zur Sonnenseite des Dachs",
+    tiltFlat: "Flach",
+    unitFriendly: "kWh pro kW/Jahr",
+    rating: { excellent: "Hervorragende Lage", veryGood: "Sehr gute Lage", good: "Gute Lage", fair: "Mäßige Lage" },
     title: "Ihr Dach",
     subtitle: "Sie sind sich unsicher? Wir rechnen mit einer optimalen Ausrichtung.",
     orientation: "Himmelsrichtung",

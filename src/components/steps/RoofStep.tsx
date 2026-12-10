@@ -3,8 +3,8 @@ import { ArrowRight, Loader2, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { StepShell } from "@/components/StepShell";
-import { CompassDial } from "@/components/CompassDial";
-import { TiltDial } from "@/components/TiltDial";
+import { RoofDial } from "@/components/RoofDial";
+import { sunRating } from "@/lib/sun-rating";
 import { useSolarResource } from "@/hooks/use-solar-resource";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { formatNumber } from "@/lib/format";
@@ -39,6 +39,8 @@ function nearestOrientation(compass: number): Exclude<Orientation, "unknown"> {
   }
   return best;
 }
+
+const TILT_PRESETS = [0, 15, 30, 45] as const;
 
 interface RoofStepProps {
   totalSteps: number;
@@ -84,12 +86,11 @@ const handleDialChange = (degrees: number) => {
     <StepShell
       step={2}
       totalSteps={totalSteps}
-title={t("roof.title")}
+      title={t("roof.headline")}
       onBack={onBack}
-footer={
+      footer={
         <Button
-className="h-auto w-full rounded-[24px] py-3.5 text-base font-bold shadow-cta"
-          variant="cta"
+          className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bold text-primary-foreground shadow-lg hover:bg-primary/90"
           size="lg"
           disabled={!query.data}
           onClick={() => {
@@ -102,93 +103,89 @@ className="h-auto w-full rounded-[24px] py-3.5 text-base font-bold shadow-cta"
         </Button>
       }
     >
-      {/* Compass — one card */}
-      <div className="glass-primary rounded-[28px] px-4 py-2">
-          <div className="mb-1 text-center leading-tight">
-            <Label className="text-xs text-white">{t("roof.orientation")}</Label>
-            <p className="text-[10px] text-white/70">{t("roof.manualHint")}</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="flex-1 flex flex-col items-center justify-center pr-1 leading-tight">
-              <p className="text-2xl font-bold tabular-nums text-white">{dialValue}°</p>
-              <p className="text-xs text-white/70">{t(`roof.orientations.${nearestOrientation(dialValue)}`)}</p>
-            </div>
-            <div className="shrink-0">
-              <CompassDial
-                value={dialValue}
-                onChange={handleDialChange}
-                size="sm"
-                showValue={false}
-              />
-            </div>
-          </div>
+      <div className="relative">
+        <RoofDial value={dialValue} onChange={handleDialChange} />
+        <div className="-mt-5 flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground shadow-lg">
+            {t(`roof.orientations.${nearestOrientation(dialValue)}`)}
+            <span className="font-display text-accent tabular-nums">{dialValue}°</span>
+          </span>
         </div>
+      </div>
 
-      {/* Tilt — one card */}
-        <div className="glass-primary rounded-[28px] px-4 py-2">
-          <div className="text-center">
-            <Label className="text-xs text-white">{t("roof.tilt")}</Label>
+      <div className="card-elevated flex items-center gap-3 rounded-3xl border bg-card px-4 py-3">
+        <svg viewBox="0 0 76 54" className="w-16 shrink-0" aria-hidden="true">
+          <line x1="4" y1="48" x2="72" y2="48" stroke="var(--border)" strokeWidth="3" strokeLinecap="round" />
+          <polygon
+            points={`8,48 38,${48 - 30 * Math.tan((Math.min(tiltDegrees ?? 30, 60) * Math.PI) / 180)} 68,48`}
+            fill="var(--accent)"
+            fillOpacity="0.35"
+            stroke="var(--foreground)"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between">
+            <Label className="text-xs text-muted-foreground">{t("roof.tilt")}</Label>
+            <span className="font-display text-xl font-extrabold tabular-nums">{tiltDegrees ?? 30}°</span>
           </div>
-          {/* Drag the roof line to set the tilt. */}
-          <div className="flex justify-center">
-            <div className="w-[240px]">
-              <TiltDial
-                value={tiltDegrees ?? 30}
-                onChange={(degrees) => setRoof(orientation, degrees, azimuthDegrees)}
-              />
-            </div>
-          </div>
-        </div>
-
-
-
-
-      {/* Fixed result card: only the number swaps while a new value loads. */}
-      <div className="glass-primary relative overflow-hidden rounded-[28px] px-4 py-2">
-        <div className="glow-amber -top-10 -right-10 size-32" aria-hidden="true" />
-        <div className="flex items-center justify-between gap-4">
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-accent">
-              <span className="size-1.5 animate-pulse rounded-full bg-accent" />
-              <Sun className="size-3.5 text-accent" />
-              {t("roof.result")}
-            </div>
-            <p className="mt-0.5 min-h-4 text-[11px] text-white/70">
-              {query.data ? t("roof.dataSourceNote") : ""}
-            </p>
-
-          </div>
-          <div className="flex min-h-[44px] flex-col items-center justify-center text-center">
-            {query.isError && !query.data ? (
-              <Button variant="outline" size="sm" onClick={() => void query.refetch()}>
-                {t("common.retry")}
-              </Button>
-            ) : query.data ? (
-              <>
-                <p
-                  className={`text-3xl leading-none font-extrabold tracking-tight text-accent transition-opacity ${
-                    query.isFetching ? "opacity-40" : "opacity-100"
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {TILT_PRESETS.map((deg) => {
+              const on = (tiltDegrees ?? 30) === deg;
+              return (
+                <button
+                  key={deg}
+                  type="button"
+                  onClick={() => {
+                    void haptic("light");
+                    setRoof(orientation, deg, azimuthDegrees);
+                  }}
+                  className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                    on ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"
                   }`}
                 >
-                  {formatNumber(query.data.annualKwhPerKwp, locale)}
-                </p>
-                <p className="mt-1 text-[11px] text-white/70">{t("roof.unit")}</p>
-              </>
-            ) : (
-              <Loader2 className="size-6 animate-spin text-white/70" />
-            )}
+                  {deg === 0 ? t("roof.tiltFlat") : `${deg}°`}
+                </button>
+              );
+            })}
           </div>
         </div>
-        <p className="mt-1.5 border-t border-white/15 pt-1.5 text-center text-[10px] leading-snug text-white/60">
-          {query.isError
-            ? pvgisError.kind === "over-sea"
-              ? t("roof.errorOverSea")
-              : pvgisError.kind === "outside-coverage"
-                ? t("roof.errorOutsideCoverage")
-                : t("roof.error")
-            : t("roof.disclaimer")}
-        </p>
       </div>
+
+      <div className="glass-primary flex items-center gap-3 rounded-3xl px-4 py-3">
+        <Sun className="size-7 shrink-0" />
+        <div className="min-w-0 flex-1">
+          {query.isError && !query.data ? (
+            <Button variant="outline" size="sm" onClick={() => void query.refetch()}>
+              {t("common.retry")}
+            </Button>
+          ) : query.data ? (
+            <p className={`leading-none transition-opacity ${query.isFetching ? "opacity-40" : ""}`}>
+              <span className="font-display text-2xl font-extrabold tabular-nums">
+                {formatNumber(query.data.annualKwhPerKwp, locale)}
+              </span>{" "}
+              <span className="text-xs font-semibold">{t("roof.unitFriendly")}</span>
+            </p>
+          ) : (
+            <Loader2 className="size-5 animate-spin" />
+          )}
+        </div>
+        {query.data && (
+          <span className="shrink-0 rounded-full bg-foreground/10 px-2.5 py-1 text-[11px] font-extrabold">
+            {t(`roof.rating.${sunRating(query.data.annualKwhPerKwp)}`)}
+          </span>
+        )}
+      </div>
+      <p className="text-center text-[10.5px] leading-snug text-muted-foreground">
+        {query.isError
+          ? pvgisError.kind === "over-sea"
+            ? t("roof.errorOverSea")
+            : pvgisError.kind === "outside-coverage"
+              ? t("roof.errorOutsideCoverage")
+              : t("roof.error")
+          : t("roof.disclaimer")}
+      </p>
     </StepShell>
   );
 }

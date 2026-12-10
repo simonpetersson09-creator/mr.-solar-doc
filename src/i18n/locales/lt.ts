@@ -94,6 +94,10 @@ export const lt = {
     zoomOut: "Atitolinti",
   },
   roof: {
+    headline: "Pasukite namą į saulėtąją stogo pusę",
+    tiltFlat: "Plokščias",
+    unitFriendly: "kWh/kW per metus",
+    rating: { excellent: "Puiki vieta", veryGood: "Labai gera vieta", good: "Gera vieta", fair: "Vidutinė vieta" },
     title: "Jūsų stogas",
     subtitle: "Nežinote? Tada skaičiuosime su optimalia padėtimi.",
     orientation: "Pasaulio šalių kryptis",

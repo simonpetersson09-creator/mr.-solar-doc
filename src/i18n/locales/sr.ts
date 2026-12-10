@@ -107,6 +107,10 @@ export const sr = {
     restoreFailed: "Тренутно није могуће обновити куповине.",
   },
   roof: {
+    headline: "Okrenite kuću prema sunčanoj strani krova",
+    tiltFlat: "Ravan",
+    unitFriendly: "kWh po kW/god.",
+    rating: { excellent: "Odličan položaj", veryGood: "Veoma dobar položaj", good: "Dobar položaj", fair: "Prosečan položaj" },
     title: "Ваш кров",
     subtitle: "Нисте сигурни? Претпоставићемо оптималан положај.",
     orientation: "Оријентација",

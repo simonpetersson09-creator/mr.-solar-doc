@@ -107,6 +107,10 @@ export const hi = {
     restoreFailed: "अभी खरीद बहाल नहीं की जा सकी।",
   },
   roof: {
+    headline: "घर को छत की धूप वाली तरफ़ घुमाएँ",
+    tiltFlat: "समतल",
+    unitFriendly: "kWh प्रति kW/वर्ष",
+    rating: { excellent: "बेहतरीन जगह", veryGood: "बहुत अच्छी जगह", good: "अच्छी जगह", fair: "ठीक-ठाक जगह" },
     title: "आपकी छत",
     subtitle: "पक्का नहीं है? हम एक बेहतरीन दिशा मान लेंगे।",
     orientation: "दिशा",
