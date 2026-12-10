@@ -62,10 +62,10 @@ describe("useAppOpenAd launch eligibility", () => {
     expect(markAdInteraction).not.toHaveBeenCalled();
   });
 
-  it("cancels the launch ad when the welcome page starts the guide", () => {
+  it("does not cancel the launch ad when the welcome page starts the guide", () => {
     render();
     act(() => useWizardStore.getState().setStarted(true));
-    expect(markAdInteraction).toHaveBeenCalledWith("wizard_started");
+    expect(markAdInteraction).not.toHaveBeenCalled();
   });
 
   it("does not cancel the launch ad when only the step changes", () => {
@@ -74,10 +74,11 @@ describe("useAppOpenAd launch eligibility", () => {
     act(() => useWizardStore.getState().setCurrentStep(2));
     expect(markAdInteraction).not.toHaveBeenCalled();
   });
-  it("cancels the launch ad when the guide is started", () => {
-    useWizardStore.setState({ hasStarted: false });
+  it("does not cancel the launch ad when an answer is edited", () => {
+    useWizardStore.setState({ hasStarted: true });
     render();
-    act(() => useWizardStore.getState().setStarted(true));
-    expect(markAdInteraction).toHaveBeenCalledWith("wizard_started");
+    act(() => useWizardStore.setState({ hasStarted: true, currentStep: 3 } as never));
+    act(() => useWizardStore.setState({ addressQuery: "Storgatan 1" } as never));
+    expect(markAdInteraction).not.toHaveBeenCalled();
   });
 });

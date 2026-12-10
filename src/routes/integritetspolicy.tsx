@@ -17,8 +17,28 @@ export const Route = createFileRoute("/integritetspolicy")({
   component: PrivacyPage,
 });
 
+const SV = [
+  "Dina inmatade uppgifter (adress, tak, förbrukning och beräkningsinställningar) sparas lokalt på din enhet så att du kan fortsätta där du slutade.",
+  "För att hämta solproduktionsdata och adressförslag skickas koordinater och adresssökningar till externa tjänster (PVGIS och geokodningstjänster). Ingen annan personlig information delas.",
+  "Dokument du laddar upp för avläsning av förbrukning behandlas endast för att läsa av värdena och lagras inte permanent.",
+  "Anonym användningsstatistik (vilken händelse som skett, land, språk, plattform och vilket steg du nått, kopplat till ett slumpat enhets-ID) sparas i högst 24 månader och raderas automatiskt därefter.",
+  "En beräkning som påbörjats men aldrig betalats sparas i högst 12 månader och raderas sedan automatiskt. Köpta rapporter och köpkvitton sparas längre eftersom vi är skyldiga att bevara bokföringsunderlag.",
+  "Allt som sparas på din enhet – sparade svar, historik och inställningar – ligger kvar tills du själv raderar appen eller använder \"Radera all min data\" i Inställningar. Den knappen raderar också dina uppgifter hos oss.",
+  "Har du frågor om hur dina uppgifter hanteras är du välkommen att kontakta oss."
+];
+
+const EN = [
+  "The details you enter (address, roof, consumption and calculation settings) are stored locally on your device so you can continue where you left off.",
+  "To fetch solar production data and address suggestions, coordinates and address searches are sent to external services (PVGIS and geocoding services). No other personal information is shared.",
+  "Documents you upload to read your consumption are processed only to read the values and are not stored permanently.",
+  "Anonymous usage statistics (which event occurred, country, language, platform and which step you reached, linked to a random device ID) are kept for at most 24 months and then deleted automatically.",
+  "A calculation that was started but never paid for is kept for at most 12 months and then deleted automatically. Purchased reports and purchase receipts are kept longer because we are required to retain accounting records.",
+  "Everything stored on your device \u2013 saved answers, history and settings \u2013 remains until you delete the app or use \"Delete all my data\" in Settings. That button also deletes your data on our side.",
+  "If you have any questions about how your data is handled, you are welcome to contact us."
+];
+
 function PrivacyPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -46,42 +66,9 @@ function PrivacyPage() {
 
         <div className="glass-primary rounded-[28px] p-5">
           <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 text-sm leading-relaxed text-foreground shadow-sm">
-            <p>
-              Dina inmatade uppgifter (adress, tak, förbrukning och
-              beräkningsinställningar) sparas lokalt på din enhet så att du kan
-              fortsätta där du slutade.
-            </p>
-            <p>
-              För att hämta solproduktionsdata och adressförslag skickas
-              koordinater och adresssökningar till externa tjänster (PVGIS och
-              geokodningstjänster). Ingen annan personlig information delas.
-            </p>
-            <p>
-              Dokument du laddar upp för avläsning av förbrukning behandlas
-              endast för att läsa av värdena och lagras inte permanent.
-            </p>
-            <p>
-              Anonym användningsstatistik (vilken händelse som skett, land,
-              språk, plattform och vilket steg du nått, kopplat till ett
-              slumpat enhets-ID) sparas i högst 24 månader och raderas
-              automatiskt därefter.
-            </p>
-            <p>
-              En beräkning som påbörjats men aldrig betalats sparas i högst 12
-              månader och raderas sedan automatiskt. Köpta rapporter och
-              köpkvitton sparas längre eftersom vi är skyldiga att bevara
-              bokföringsunderlag.
-            </p>
-            <p>
-              Allt som sparas på din enhet – sparade svar, historik och
-              inställningar – ligger kvar tills du själv raderar appen eller
-              använder "Radera all min data" i Inställningar. Den knappen
-              raderar också dina uppgifter hos oss.
-            </p>
-            <p>
-              Har du frågor om hur dina uppgifter hanteras är du välkommen att
-              kontakta oss.
-            </p>
+            {(i18n.language.startsWith("sv") ? SV : EN).map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
         </div>
       </main>

@@ -4,8 +4,7 @@ import { premiumQueryOptions, PREMIUM_QUERY_KEY } from "@/hooks/use-premium";
 import { initializePurchases, getPurchaseDiagnostics } from "@/services/iap-service";
 import { drainPurchaseTransactions } from "@/services/purchase-recovery";
 import { usePurchaseStore } from "@/state/purchase-store";
-import { useWizardStore } from "@/state/wizard-store";
-import { startAppOpenAd, setAdLaunchPath, markAdInteraction } from "@/services/app-open-ad";
+import { startAppOpenAd, setAdLaunchPath } from "@/services/app-open-ad";
 import { useRouter } from "@tanstack/react-router";
 import { createAdPremiumResolver } from "@/services/ad-premium-resolver";
 
@@ -15,16 +14,8 @@ export function useAppOpenAd(queryClient: QueryClient) {
   useEffect(() => {
     setAdLaunchPath(router.state.location.pathname);
     const unsubscribe = router.subscribe("onBeforeNavigate", ({ toLocation }) => setAdLaunchPath(toLocation.pathname));
-    // A guide restored from storage is the app's normal start screen from the
-    // second launch onward (step 1), so it must not cancel this launch's ad.
-    // Only a wizard change made now — starting the guide or editing an answer —
-    // counts as interaction and cancels it.
-    // Moving between steps (currentStep only) does not cancel the ad.
-    const unsubscribeWizard = useWizardStore.subscribe((state, prev) => {
-      if (!state.hasStarted) return;
-      const changed = (Object.keys(state) as (keyof typeof state)[]).some((k) => k !== "currentStep" && state[k] !== prev[k]);
-      if (changed) markAdInteraction("wizard_started");
-    });
+    // Using the app (starting the guide, editing answers, changing steps) never
+    // cancels this launch's ad; only background, Premium and the load window do.
     startAppOpenAd(createAdPremiumResolver({
       // The purchase service retains its own one-shot adapter guard and lock.
       initialize: initializePurchases,
@@ -37,6 +28,6 @@ export function useAppOpenAd(queryClient: QueryClient) {
         return queryClient.fetchQuery({ ...premiumQueryOptions(deviceId), staleTime: 0, retry: false });
       },
     }));
-    return () => { unsubscribe(); unsubscribeWizard(); };
+    return () => { unsubscribe(); };
   }, [queryClient, router]);
 }
