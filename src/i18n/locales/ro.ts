@@ -274,6 +274,8 @@ export const ro = {
     gridAssumptionInfo:
       "Puterea teoretică a siguranței principale este calculată pentru o conexiune trifazată de 400 V. Verifică-ți conexiunea reală la rețea dacă nu ești sigur.",
     gridCheckHint: "Verifică-ți conexiunea reală la rețea dacă nu ești sigur.",
+    tapToType: "Atingeți numărul pentru a introduce propria valoare",
+    disclaimerHint: "De ce contează siguranța",
     disclaimerTitle: "Important de știut",
     disclaimer:
       "Puterea teoretică a siguranței principale este calculată pentru o conexiune trifazată de 400 V. Verifică-ți conexiunea reală la rețea dacă nu ești sigur.",

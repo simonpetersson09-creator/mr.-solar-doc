@@ -276,6 +276,8 @@ export const nl = {
     gridAssumptionInfo:
       "Het theoretische vermogen van de hoofdzekering wordt berekend op basis van een driefasenaansluiting van 400 V. Controleer je werkelijke netaansluiting als je twijfelt.",
     gridCheckHint: "Controleer je werkelijke netaansluiting als je twijfelt.",
+    tapToType: "Tik op het getal om een eigen waarde in te vullen",
+    disclaimerHint: "Waarom de zekering ertoe doet",
     disclaimerTitle: "Belangrijk om te weten",
     disclaimer:
       "Het theoretische vermogen van de hoofdzekering wordt berekend op basis van een driefasenaansluiting van 400 V. Controleer je werkelijke netaansluiting als je twijfelt.",

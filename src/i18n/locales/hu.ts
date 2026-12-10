@@ -274,6 +274,8 @@ export const hu = {
     gridAssumptionInfo:
       "A fő biztosíték elméleti teljesítménye 400 V-os háromfázisú csatlakozásból számítódik. Ha nem biztos benne, ellenőrizze a tényleges hálózati csatlakozását.",
     gridCheckHint: "Ha nem biztos benne, ellenőrizze a tényleges hálózati csatlakozását.",
+    tapToType: "Koppintson a számra saját érték megadásához",
+    disclaimerHint: "Miért számít a főbiztosíték",
     disclaimerTitle: "Fontos tudnivaló",
     disclaimer:
       "A fő biztosíték elméleti teljesítménye 400 V-os háromfázisú csatlakozásból számítódik. Ha nem biztos benne, ellenőrizze a tényleges hálózati csatlakozását.",

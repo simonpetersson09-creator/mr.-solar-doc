@@ -259,6 +259,8 @@ export const da = {
     gridAssumptionInfo:
       "Hovedsikringens teoretiske effekt beregnes ud fra en 400 V trefaset tilslutning. Kontrollér din faktiske nettilslutning, hvis du er i tvivl.",
     gridCheckHint: "Kontrollér din faktiske nettilslutning, hvis du er i tvivl.",
+    tapToType: "Tryk på tallet for at skrive din egen værdi",
+    disclaimerHint: "Hvorfor sikringen betyder noget",
     disclaimerTitle: "Vigtigt at vide",
     disclaimer:
       "Hovedsikringens teoretiske effekt beregnes ud fra en 400 V trefaset tilslutning. Kontrollér din faktiske nettilslutning, hvis du er i tvivl.",

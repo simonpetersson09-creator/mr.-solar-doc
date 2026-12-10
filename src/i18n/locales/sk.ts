@@ -259,6 +259,8 @@ export const sk = {
     gridAssumptionInfo:
       "Teoretický výkon hlavného ističa sa počíta z trojfázovej prípojky 400 V. Ak si nie ste istí, overte si skutočnú prípojku.",
     gridCheckHint: "Ak si nie ste istí, overte si skutočnú prípojku.",
+    tapToType: "Ťuknite na číslo a zadajte vlastnú hodnotu",
+    disclaimerHint: "Prečo na istič záleží",
     disclaimerTitle: "Dôležité vedieť",
     disclaimer:
       "Teoretický výkon hlavného ističa sa počíta z trojfázovej prípojky 400 V. Ak si nie ste istí, overte si skutočnú prípojku.",

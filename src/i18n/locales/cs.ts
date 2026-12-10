@@ -259,6 +259,8 @@ export const cs = {
     gridAssumptionInfo:
       "Teoretický výkon hlavního jističe se počítá z třífázové přípojky 400 V. Pokud si nejste jisti, ověřte si skutečnou přípojku.",
     gridCheckHint: "Pokud si nejste jisti, ověřte si skutečnou přípojku.",
+    tapToType: "Klepněte na číslo a zadejte vlastní hodnotu",
+    disclaimerHint: "Proč na jističi záleží",
     disclaimerTitle: "Důležité vědět",
     disclaimer:
       "Teoretický výkon hlavního jističe se počítá z třífázové přípojky 400 V. Pokud si nejste jisti, ověřte si skutečnou přípojku.",

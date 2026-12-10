@@ -273,6 +273,8 @@ export const sv = {
     gridAssumptionInfo:
       "Säkringens teoretiska effekt beräknas utifrån 400 V trefas. Kontrollera din faktiska nätanslutning om du är osäker.",
     gridCheckHint: "Kontrollera din faktiska nätanslutning om du är osäker.",
+    tapToType: "Tryck på siffran för att skriva in eget värde",
+    disclaimerHint: "Varför säkringen spelar roll",
     disclaimerTitle: "Viktigt att veta",
     disclaimer:
       "Säkringens teoretiska effekt beräknas utifrån 400 V trefas. Kontrollera din faktiska nätanslutning om du är osäker.",

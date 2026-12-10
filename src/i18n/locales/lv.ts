@@ -260,6 +260,8 @@ export const lv = {
     gridAssumptionInfo:
       "Galvenā drošinātāja teorētisko jaudu aprēķina, pieņemot 400 V trīsfāžu pieslēgumu. Ja neesat pārliecināts, pārbaudiet savu faktisko tīkla pieslēgumu.",
     gridCheckHint: "Ja neesat pārliecināts, pārbaudiet savu faktisko tīkla pieslēgumu.",
+    tapToType: "Pieskarieties skaitlim, lai ievadītu savu vērtību",
+    disclaimerHint: "Kāpēc drošinātājs ir svarīgs",
     disclaimerTitle: "Svarīgi zināt",
     disclaimer:
       "Galvenā drošinātāja teorētisko jaudu aprēķina, pieņemot 400 V trīsfāžu pieslēgumu. Ja neesat pārliecināts, pārbaudiet savu faktisko tīkla pieslēgumu.",

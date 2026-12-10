@@ -263,6 +263,8 @@ export const pl = {
     gridAssumptionInfo:
       "Teoretyczna moc zabezpieczenia głównego jest obliczana dla przyłącza trójfazowego 400 V. W razie wątpliwości sprawdź swoje rzeczywiste przyłącze.",
     gridCheckHint: "W razie wątpliwości sprawdź swoje rzeczywiste przyłącze.",
+    tapToType: "Dotknij liczby, aby wpisać własną wartość",
+    disclaimerHint: "Dlaczego zabezpieczenie ma znaczenie",
     disclaimerTitle: "Ważne informacje",
     disclaimer:
       "Teoretyczna moc zabezpieczenia głównego jest obliczana dla przyłącza trójfazowego 400 V. W razie wątpliwości sprawdź swoje rzeczywiste przyłącze.",

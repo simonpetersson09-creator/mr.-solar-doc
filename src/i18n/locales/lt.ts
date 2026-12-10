@@ -262,6 +262,8 @@ export const lt = {
     gridAssumptionInfo:
       "Teorinė pagrindinio saugiklio galia skaičiuojama pagal 400 V trifazę jungtį. Jei abejojate, patikrinkite savo tikrąjį tinklo prijungimą.",
     gridCheckHint: "Jei abejojate, patikrinkite savo tikrąjį tinklo prijungimą.",
+    tapToType: "Bakstelėkite skaičių, kad įvestumėte savo reikšmę",
+    disclaimerHint: "Kodėl saugiklis svarbus",
     disclaimerTitle: "Svarbu žinoti",
     disclaimer:
       "Teorinė pagrindinio saugiklio galia skaičiuojama pagal 400 V trifazę jungtį. Jei abejojate, patikrinkite savo tikrąjį tinklo prijungimą.",

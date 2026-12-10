@@ -260,6 +260,8 @@ export const et = {
     gridAssumptionInfo:
       "Peakaitsme teoreetiline võimsus arvutatakse 400 V kolmefaasilise liitumise alusel. Kui te pole kindel, kontrollige oma tegelikku võrguühendust.",
     gridCheckHint: "Kui te pole kindel, kontrollige oma tegelikku võrguühendust.",
+    tapToType: "Puuduta numbrit, et sisestada oma väärtus",
+    disclaimerHint: "Miks kaitse on oluline",
     disclaimerTitle: "Oluline teada",
     disclaimer:
       "Peakaitsme teoreetiline võimsus arvutatakse 400 V kolmefaasilise liitumise alusel. Kui te pole kindel, kontrollige oma tegelikku võrguühendust.",

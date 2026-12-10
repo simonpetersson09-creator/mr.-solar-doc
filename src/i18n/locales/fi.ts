@@ -258,6 +258,8 @@ export const fi = {
     gridAssumptionInfo:
       "Pääsulakkeen teoreettinen teho lasketaan 400 V:n kolmivaiheliittymän perusteella. Tarkista todellinen verkkoliittymäsi, jos olet epävarma.",
     gridCheckHint: "Tarkista todellinen verkkoliittymäsi, jos olet epävarma.",
+    tapToType: "Napauta lukua syöttääksesi oman arvon",
+    disclaimerHint: "Miksi pääsulake on tärkeä",
     disclaimerTitle: "Hyvä tietää",
     disclaimer:
       "Pääsulakkeen teoreettinen teho lasketaan 400 V:n kolmivaiheliittymän perusteella. Tarkista todellinen verkkoliittymäsi, jos olet epävarma.",

@@ -263,6 +263,8 @@ export const it = {
     gridAssumptionInfo:
       "La potenza teorica del fusibile principale è calcolata per un allacciamento trifase a 400 V. In caso di dubbio verifica il tuo allacciamento reale.",
     gridCheckHint: "In caso di dubbio verifica il tuo allacciamento reale.",
+    tapToType: "Tocca il numero per inserire un valore personale",
+    disclaimerHint: "Perché il fusibile conta",
     disclaimerTitle: "Importante da sapere",
     disclaimer:
       "La potenza teorica del fusibile principale è calcolata per un allacciamento trifase a 400 V. In caso di dubbio verifica il tuo allacciamento reale.",

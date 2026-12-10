@@ -274,6 +274,8 @@ export const hr = {
     gridAssumptionInfo:
       "Teoretska snaga glavnog osigurača izračunava se iz trofaznog priključka od 400 V. Provjerite svoj stvarni mrežni priključak ako niste sigurni.",
     gridCheckHint: "Provjerite svoj stvarni mrežni priključak ako niste sigurni.",
+    tapToType: "Dodirnite broj za unos vlastite vrijednosti",
+    disclaimerHint: "Zašto je osigurač važan",
     disclaimerTitle: "Važno je znati",
     disclaimer:
       "Teoretska snaga glavnog osigurača izračunava se iz trofaznog priključka od 400 V. Provjerite svoj stvarni mrežni priključak ako niste sigurni.",

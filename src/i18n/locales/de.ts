@@ -264,6 +264,8 @@ export const de = {
     gridAssumptionInfo:
       "Die theoretische Leistung der Hauptsicherung wird auf Basis eines 400-V-Dreiphasenanschlusses berechnet. Prüfen Sie im Zweifel Ihren tatsächlichen Netzanschluss.",
     gridCheckHint: "Prüfen Sie im Zweifel Ihren tatsächlichen Netzanschluss.",
+    tapToType: "Tippe auf die Zahl, um einen eigenen Wert einzugeben",
+    disclaimerHint: "Warum die Sicherung wichtig ist",
     disclaimerTitle: "Wichtig zu wissen",
     disclaimer:
       "Die theoretische Leistung der Hauptsicherung wird auf Basis eines 400-V-Dreiphasenanschlusses berechnet. Prüfen Sie im Zweifel Ihren tatsächlichen Netzanschluss.",

@@ -268,6 +268,8 @@ export const fr = {
     gridAssumptionInfo:
       "La puissance théorique du fusible principal est calculée pour un raccordement triphasé 400 V. Vérifiez votre raccordement réel en cas de doute.",
     gridCheckHint: "Vérifiez votre raccordement réel en cas de doute.",
+    tapToType: "Touchez le chiffre pour saisir votre propre valeur",
+    disclaimerHint: "Pourquoi le disjoncteur compte",
     disclaimerTitle: "Bon à savoir",
     disclaimer:
       "La puissance théorique du fusible principal est calculée pour un raccordement triphasé 400 V. Vérifiez votre raccordement réel en cas de doute.",

@@ -277,6 +277,8 @@ export const pt = {
     gridAssumptionInfo:
       "A potência teórica do disjuntor geral é calculada a partir de uma ligação trifásica de 400 V. Verifique a sua ligação real à rede em caso de dúvida.",
     gridCheckHint: "Verifique a sua ligação real à rede em caso de dúvida.",
+    tapToType: "Toque no número para inserir o seu valor",
+    disclaimerHint: "Porque o disjuntor importa",
     disclaimerTitle: "Importante saber",
     disclaimer:
       "A potência teórica do disjuntor geral é calculada a partir de uma ligação trifásica de 400 V. Verifique a sua ligação real à rede em caso de dúvida.",

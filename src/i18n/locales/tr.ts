@@ -274,6 +274,8 @@ export const tr = {
     gridAssumptionInfo:
       "Ana sigortanın teorik gücü, 400 V üç fazlı bir bağlantıdan hesaplanır. Emin değilseniz gerçek şebeke bağlantınızı kontrol edin.",
     gridCheckHint: "Emin değilseniz gerçek şebeke bağlantınızı kontrol edin.",
+    tapToType: "Kendi değerinizi girmek için sayıya dokunun",
+    disclaimerHint: "Sigorta neden önemli",
     disclaimerTitle: "Bilinmesi gerekenler",
     disclaimer:
       "Ana sigortanın teorik gücü, 400 V üç fazlı bir bağlantıdan hesaplanır. Emin değilseniz gerçek şebeke bağlantınızı kontrol edin.",

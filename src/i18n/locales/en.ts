@@ -273,6 +273,8 @@ export const en = {
     gridAssumptionInfo:
       "The theoretical power of the main fuse is calculated from a 400 V three-phase connection. Check your actual grid connection if you are unsure.",
     gridCheckHint: "Check your actual grid connection if you are unsure.",
+    tapToType: "Tap the number to enter your own value",
+    disclaimerHint: "Why the fuse matters",
     disclaimerTitle: "Important to know",
     disclaimer:
       "The theoretical power of the main fuse is calculated from a 400 V three-phase connection. Check your actual grid connection if you are unsure.",

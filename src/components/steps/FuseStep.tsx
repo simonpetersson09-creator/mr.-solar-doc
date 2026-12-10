@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, CircleAlert, Zap } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Info, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -51,7 +51,7 @@ interface FuseStepProps {
 
 export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
   const { t } = useTranslation();
-const [showGridInfo, setShowGridInfo] = useState(false);
+  const previousRef = useRef<{ custom: boolean; selectedId: string | null; customValue: string } | null>(null);
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [editGrid, setEditGrid] = useState(false);
   const { locale } = useAppLocale();
@@ -226,19 +226,31 @@ const [showGridInfo, setShowGridInfo] = useState(false);
 
   const chipClass = (active: boolean) =>
     active
-      ? "chip-selected min-h-11 rounded-[10px] px-2 py-1.5 text-xs font-bold text-brand-black shadow-sm transition-colors"
-      : "chip-unselected min-h-11 rounded-[10px] px-2 py-1.5 text-xs font-medium transition-colors";
+      ? "min-h-11 rounded-2xl px-2 py-2 text-sm font-bold shadow-lg transition-all active:scale-[0.97]"
+      : "min-h-11 rounded-2xl bg-muted px-2 py-2 text-sm font-semibold text-foreground transition-all active:scale-[0.97]";
+  const chipStyle = (active: boolean) =>
+    active ? { background: "var(--brand-black)", color: "#fff" } : undefined;
+
+  const bigValue = custom
+    ? customValue
+    : selectedOption
+      ? formatDecimal(connectionCapacityAmount(selectedOption.capacity), locale, inputType === "amperage" ? 0 : 2)
+      : "";
+  const capacityLabel =
+    connection.localTerm && isVerified && locale.toLowerCase().startsWith("sv")
+      ? connection.localTerm
+      : t(`fuse.capacity.${inputType}.label`);
 
   return (
     <StepShell
       step={4}
       totalSteps={totalSteps}
       title={isVerified ? t(connection.questionKey) : t("fuse.genericTitle")}
+      subtitle={t(connection.helpTextKey)}
       onBack={onBack}
       footer={
         <Button
-          className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
-          variant="cta"
+          className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bold text-primary-foreground shadow-lg hover:bg-primary/90"
           size="lg"
           disabled={!capacityValid}
           onClick={() => {
@@ -260,223 +272,88 @@ const [showGridInfo, setShowGridInfo] = useState(false);
         </Button>
       }
     >
-      <h2 className="text-xs font-bold tracking-widest text-primary/70 uppercase">
-        {t("fuse.grid.advanced")}
-      </h2>
-
-      {/* 1. Nätinställningar — grid profile first */}
-      <div className="glass-primary relative space-y-3 rounded-[28px] px-4 py-4">
-        {/* Same info affordance as the other steps: top-right corner of the card. */}
-        <button
-          type="button"
-          onClick={() => {
-            void haptic("light");
-            setShowGridInfo((open) => !open);
-          }}
-          aria-label={t("fuse.gridAssumptionDynamic", {
-            service: serviceLabel(serviceType),
-            voltage: voltageLabel(voltageV),
-          })}
-          aria-expanded={showGridInfo}
-          className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-full text-white/80 transition-colors hover:text-white"
-        >
-          <CircleAlert className="size-3.5" />
-        </button>
-        <div className="flex items-center justify-between gap-3 pr-7">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold text-white">{t("fuse.grid.section")}</p>
-            <p className="truncate text-[11px] text-white/70">
-              {`${serviceLabel(serviceType)} · ${voltageLabel(voltageV)} · ${frequencyHz} Hz`}
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5">
-            {countryCode ? (
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                className="flex cursor-default items-center gap-1 rounded-full border border-brand-black/22 bg-surface-cream px-2 py-1 text-[10px] font-semibold text-brand-black"
-              >
-                {countryFlagUrl ? (
-                  <img
-                    src={countryFlagUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="h-3 w-5 shrink-0 rounded-[2px] object-cover"
-                    loading="lazy"
-                  />
-                ) : null}
-                <span className="max-w-[90px] truncate">{countryName}</span>
-              </button>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => {
-                void haptic("light");
-                setEditGrid((open) => !open);
+      {/* ── Capacity card ── */}
+      <div className="surface-light card-elevated space-y-3 rounded-[28px] px-4 pt-4 pb-3">
+        <div className="text-center">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-amber-700 uppercase">
+            {capacityLabel}
+          </p>
+          <label className="mt-1 flex items-baseline justify-center gap-1.5">
+            <input
+              id="custom-capacity"
+              type="text"
+              inputMode="decimal"
+              aria-label={capacityLabel}
+              value={bigValue}
+              placeholder="0"
+              onFocus={() => {
+                // Tapping the number starts a fresh own value; blur restores.
+                previousRef.current = { custom, selectedId, customValue };
+                setSelectedId(null);
+                setCustomValue("");
+                setCustom(true);
               }}
-              className="shrink-0 rounded-lg bg-accent px-3 py-1.5 text-[11px] font-bold text-accent-foreground shadow-sm"
-            >
-              {editGrid ? t("fuse.grid.done") : t("fuse.grid.change")}
-            </button>
-          </div>
+              onBlur={() => {
+                const prev = previousRef.current;
+                if (customValue === "" && prev) {
+                  setCustom(prev.custom);
+                  setSelectedId(prev.selectedId);
+                  setCustomValue(prev.customValue);
+                }
+              }}
+              onChange={(event) => {
+                const raw = sanitizeNumericInput(event.target.value);
+                setCustomValue(raw);
+                const parsed = parseLocaleNumber(raw, locale);
+                const next = parsed === null ? null : capacityFor(parsed);
+                setConnectionCapacity(isValidConnectionCapacity(next) ? next : null);
+              }}
+              style={{ width: `${Math.max(1, bigValue.length) * 0.9}ch` }}
+              className="font-display max-w-[60%] bg-transparent text-center text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums text-foreground caret-accent outline-hidden placeholder:text-muted-foreground/40"
+            />
+            <span className="text-lg font-bold text-muted-foreground">{unit}</span>
+          </label>
+          <p className="mt-1.5 flex items-center justify-center gap-1 text-xs text-muted-foreground">
+            {capacityValid ? <CheckCircle2 aria-hidden="true" className="size-3.5 text-emerald-600" /> : null}
+            {t("fuse.tapToType")}
+          </p>
         </div>
 
-
-        {editGrid ? (
-          <div className="space-y-3 rounded-2xl bg-white/10 px-3 py-3">
-            {/* Phase is chosen explicitly in the capacity card below for
-                ampere markets with phaseChoice — offering it here too would
-                duplicate the same setting in two places. */}
-            {showPhaseChoice ? null : (
-              <div className="space-y-1.5">
-                <Label className="text-[11px] text-white/70">{t("fuse.grid.serviceType")}</Label>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {SERVICE_TYPE_OPTIONS.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => {
-                        setCustomVoltage(false);
-                        setGridProfile({
-                          serviceType: option,
-                          voltageV: voltageForServiceSwitch(option, voltageV),
-                        });
-                      }}
-                      className={chipClass(serviceType === option)}
-                    >
-                      {serviceLabel(option)}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="space-y-1.5">
-              <Label className="text-[11px] text-white/70">{t("fuse.grid.voltage")}</Label>
-              <div className="grid grid-cols-3 gap-1.5">
-                {voltageOptionsForService(serviceType).map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    onClick={() => {
-                      setCustomVoltage(false);
-                      setGridProfile({ voltageV: option });
-                    }}
-                    className={chipClass(!customVoltage && voltageV === option)}
-                  >
-                    {voltageLabel(option)}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCustomVoltage(true);
-                    if (customVoltageValid) setGridProfile({ voltageV: parsedCustomVoltage! });
-                  }}
-                  className={chipClass(customVoltage)}
-                >
-                  {t("fuse.grid.voltageOther")}
-                </button>
-              </div>
-
-              {customVoltage ? (
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <Label htmlFor="custom-voltage" className="text-[11px] text-white/70">
-                      {t("fuse.grid.voltageOtherLabel")}
-                    </Label>
-                    <Input
-                      id="custom-voltage"
-                      type="text"
-                      inputMode="decimal"
-                      value={customVoltageValue}
-                      onChange={(event) => {
-                        const raw = sanitizeNumericInput(event.target.value);
-                        setCustomVoltageValue(raw);
-                        const parsed = parseLocaleNumber(raw, locale);
-                        if (isValidCustomVoltage(parsed)) setGridProfile({ voltageV: parsed! });
-                      }}
-                      className="h-8 w-20 rounded-full border-white/25 bg-white/15 text-xs text-white placeholder:text-white/50"
-                    />
-                    <span className="text-xs text-white/60">V</span>
-                  </div>
-                  {!customVoltageValid ? (
-                    <p className="text-[11px] text-red-200">{t("fuse.grid.voltageInvalid")}</p>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-
-            <div className="space-y-1.5">
-              <Label className="text-[11px] text-white/70">{t("fuse.grid.frequency")}</Label>
-              <div className="grid grid-cols-2 gap-1.5">
-                {GRID_FREQUENCY_OPTIONS.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    onClick={() => setGridProfile({ frequencyHz: option })}
-                    className={chipClass(frequencyHz === option)}
-                  >
-                    {option} Hz
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <p className="text-[11px] leading-relaxed text-white/60">
-              {isVerified ? t("fuse.grid.hint") : t("fuse.grid.unverifiedHint")}
-            </p>
-          </div>
-        ) : null}
-
-        {showGridInfo ? (
-          <p className="text-[11px] leading-relaxed text-white/60">
-            {`${t("fuse.gridAssumptionDynamic", {
-              service: serviceLabel(serviceType),
-              voltage: voltageLabel(voltageV),
-            })} ${t("fuse.gridCheckHint")}`}
-          </p>
-        ) : null}
-      </div>
-
-      {/* 2. Säkring — capacity selection */}
-      <div className="glass-primary space-y-3 rounded-[28px] px-4 py-4">
         {showPhaseChoice ? (
-          <div className="space-y-1.5">
-            <Label className="text-xs text-white">{t("fuse.grid.serviceType")}</Label>
-            <div className="grid grid-cols-2 gap-1.5">
-              {PHASE_CHOICE_OPTIONS.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => {
-                    void haptic("light");
-                    setCustomVoltage(false);
-                    // An explicit phase choice always snaps the voltage to that
-                    // service's nominal value: 230 V LN / 400 V LL.
-                    setGridProfile({
-                      serviceType: option,
-                      voltageV: voltageForPhaseChoice(option),
-                    });
-                  }}
-                  className={chipClass(serviceType === option)}
-                >
-                  {serviceLabel(option)}
-                </button>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {PHASE_CHOICE_OPTIONS.map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={serviceType === option}
+                onClick={() => {
+                  void haptic("light");
+                  setCustomVoltage(false);
+                  // An explicit phase choice always snaps the voltage to that
+                  // service's nominal value: 230 V LN / 400 V LL.
+                  setGridProfile({
+                    serviceType: option,
+                    voltageV: voltageForPhaseChoice(option),
+                  });
+                }}
+                className={chipClass(serviceType === option)}
+                style={chipStyle(serviceType === option)}
+              >
+                {serviceLabel(option)}
+              </button>
+            ))}
           </div>
         ) : null}
 
         {!isVerified ? (
           <div className="space-y-1.5">
-            <Label className="text-xs text-white">{t("fuse.capacity.inputUnit")}</Label>
+            <Label className="text-xs text-muted-foreground">{t("fuse.capacity.inputUnit")}</Label>
             <div className="grid grid-cols-3 gap-1.5">
               {FALLBACK_INPUT_TYPES.map((option) => (
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={inputType === option}
                   onClick={() => {
                     void haptic("light");
                     if (option === inputType) return;
@@ -490,6 +367,7 @@ const [showGridInfo, setShowGridInfo] = useState(false);
                     setGridConfirmed(false);
                   }}
                   className={chipClass(inputType === option)}
+                  style={chipStyle(inputType === option)}
                 >
                   {connectionCapacityUnit(option)}
                 </button>
@@ -498,63 +376,55 @@ const [showGridInfo, setShowGridInfo] = useState(false);
           </div>
         ) : null}
 
-        <div>
-          <Label className="text-xs text-white">
-            {connection.localTerm && isVerified
-              ? connection.localTerm
-              : t(`fuse.capacity.${inputType}.label`)}
-          </Label>
-          <p className="text-[11px] text-white/70">{t(connection.helpTextKey)}</p>
-        </div>
+        {connection.connectionOptions.length > 0 ? (
+          <div className="grid grid-cols-3 gap-1.5">
+            {connection.connectionOptions.map((option) => {
+              const on = !custom && selectedId === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    void haptic("light");
+                    setCustom(false);
+                    setSelectedId(option.id);
+                    selectConnectionOption(
+                      option.id,
+                      capacityFor(connectionCapacityAmount(option.capacity), option),
+                      option.impliedServiceType,
+                    );
+                  }}
+                  className={chipClass(on)}
+                  style={chipStyle(on)}
+                >
+                  {optionLabel(option)}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
 
-        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
-          {connection.connectionOptions.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => {
-                void haptic("light");
-                setCustom(false);
-                setSelectedId(option.id);
-                selectConnectionOption(
-                  option.id,
-                  capacityFor(connectionCapacityAmount(option.capacity), option),
-                  option.impliedServiceType,
-                );
-              }}
-              className={chipClass(!custom && selectedId === option.id)}
-            >
-              {optionLabel(option)}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              void haptic("light");
-              // "Other" always opens an EMPTY field in the country's own unit —
-              // never prefilled with a previous or standard value.
-              setSelectedId(null);
-              setCustomValue("");
-              setCustom(true);
-            }}
-            className={chipClass(custom)}
-          >
-            {t("fuse.other")}
-          </button>
-        </div>
+        {custom && customValue !== "" && !capacityValid && (isVerified || gridConfirmed) ? (
+          <p role="alert" className="text-xs text-red-600">
+            {t("fuse.capacity.invalid", { min: bounds.min, max: bounds.max, unit })}
+          </p>
+        ) : null}
 
         {!isVerified ? (
-          <div className="space-y-2 rounded-2xl border border-accent/40 bg-accent/10 px-3 py-2">
-            <p className="text-[11px] leading-relaxed text-white/80">
+          <div className="space-y-2 rounded-2xl bg-amber-50 px-3 py-2.5">
+            <p className="text-[11px] leading-relaxed text-amber-900">
               {t("fuse.unverifiedCountryNotice")}
             </p>
             <button
               type="button"
+              aria-pressed={gridConfirmed}
               onClick={() => {
                 void haptic("light");
                 setGridConfirmed(!gridConfirmed);
               }}
-              className={chipClass(!gridConfirmed)}
+              className={`${chipClass(gridConfirmed)} w-full`}
+              style={chipStyle(gridConfirmed)}
             >
               {gridConfirmed ? (
                 <span className="flex items-center justify-center gap-1.5">
@@ -568,69 +438,201 @@ const [showGridInfo, setShowGridInfo] = useState(false);
           </div>
         ) : null}
 
-        {custom ? (
-          <div className="flex items-center gap-2">
-            <Label htmlFor="custom-capacity" className="text-xs text-white/70">
-              {t("fuse.capacity.otherLabel")}
-            </Label>
-            <Input
-              id="custom-capacity"
-              type="text"
-              inputMode="decimal"
-              value={customValue}
-              onChange={(event) => {
-                const raw = sanitizeNumericInput(event.target.value);
-                setCustomValue(raw);
-                // Persist as the user types so the premise the engine uses is
-                // always the one shown — and so confirming later confirms it.
-                const parsed = parseLocaleNumber(raw, locale);
-                const next = parsed === null ? null : capacityFor(parsed);
-                setConnectionCapacity(isValidConnectionCapacity(next) ? next : null);
-              }}
-              className="h-8 w-20 rounded-full border-white/25 bg-white/15 text-xs text-white placeholder:text-white/50"
-            />
-            <span className="text-xs text-white/60">{unit}</span>
+        {capacityValid ? (
+          <div className="flex items-center justify-between gap-3 border-t border-border pt-2.5">
+            <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+              <Zap className="size-3.5 shrink-0 text-amber-600" />
+              <span className="truncate">{t("fuse.maxAc")}</span>
+            </span>
+            <span className="shrink-0 text-sm font-bold text-foreground">
+              {formatDecimal(maxAc, locale, 2)}{" "}
+              <span className="text-[11px] font-normal text-muted-foreground">kW</span>
+            </span>
           </div>
-        ) : null}
-
-        {custom && customValue !== "" && !capacityValid ? (
-          <p className="text-xs text-red-200">
-            {t("fuse.capacity.invalid", { min: bounds.min, max: bounds.max, unit })}
-          </p>
         ) : null}
       </div>
 
-      {/* 3. Resultat — own card */}
-      {capacityValid ? (
-        <div className="glass-primary space-y-1.5 rounded-[28px] px-4 py-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <span className="flex items-center gap-1.5 text-xs text-white/60">
-              <Zap className="size-3.5 text-accent" />
-              {t("fuse.maxAc")}
-            </span>
-            <span className="text-base font-bold text-white">
-              {formatDecimal(maxAc, locale, 2)}{" "}
-              <span className="text-[11px] font-normal text-white/60">kW</span>
-            </span>
-          </div>
-        </div>
-      ) : null}
-
-      {/* 4. Elcentral (US/CA busbar rule) — optional advanced details */}
-      {getPvConnectionRules(countryCode).busbarBackfeedRule ? <PanelDetailsCard /> : null}
-
-      {/* 5. Viktigt att veta — own card */}
-      <div className="glass-primary rounded-[28px] px-4 py-3">
+      {/* ── Grid settings: collapsed, optional ── */}
+      <div className="surface-light card-elevated rounded-3xl px-3.5 py-3">
         <button
           type="button"
-          onClick={() => setShowDisclaimer((open) => !open)}
-          className="flex items-start gap-2 text-left text-xs text-white/60"
+          aria-expanded={editGrid}
+          onClick={() => {
+            void haptic("light");
+            setEditGrid((open) => !open);
+          }}
+          className="flex w-full items-center gap-3 text-left"
         >
-          <CircleAlert className="mt-0.5 size-3.5 shrink-0 text-accent" />
-          <span>{t("fuse.disclaimerTitle")}</span>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-amber-700">
+            <Zap className="size-[18px]" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-foreground">
+              {t("fuse.grid.section")}
+              <span className="ml-1.5 rounded-full bg-accent/30 px-1.5 py-0.5 align-middle text-[10px] font-bold text-amber-800">
+                {t("consumption.optional")}
+              </span>
+            </span>
+            <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+              {countryFlagUrl ? (
+                <img
+                  src={countryFlagUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-3 w-[18px] shrink-0 rounded-[2px] object-cover"
+                  loading="lazy"
+                />
+              ) : null}
+              <span className="truncate">
+                {[countryName, serviceLabel(serviceType), voltageLabel(voltageV), `${frequencyHz} Hz`]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+            </span>
+          </span>
+          <ChevronDown
+            className={`size-4 shrink-0 text-muted-foreground transition-transform ${editGrid ? "rotate-180" : ""}`}
+          />
+        </button>
+
+        {editGrid ? (
+          <div className="mt-3 space-y-3 border-t border-border pt-3">
+            {/* Phase is chosen in the capacity card for ampere markets with
+                phaseChoice — offering it here too would duplicate it. */}
+            {showPhaseChoice ? null : (
+              <div className="space-y-1.5">
+                <Label className="text-[11px] text-muted-foreground">{t("fuse.grid.serviceType")}</Label>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {SERVICE_TYPE_OPTIONS.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => {
+                        setCustomVoltage(false);
+                        setGridProfile({
+                          serviceType: option,
+                          voltageV: voltageForServiceSwitch(option, voltageV),
+                        });
+                      }}
+                      className={chipClass(serviceType === option)}
+                      style={chipStyle(serviceType === option)}
+                    >
+                      {serviceLabel(option)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-1.5">
+              <Label className="text-[11px] text-muted-foreground">{t("fuse.grid.voltage")}</Label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {voltageOptionsForService(serviceType).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => {
+                      setCustomVoltage(false);
+                      setGridProfile({ voltageV: option });
+                    }}
+                    className={chipClass(!customVoltage && voltageV === option)}
+                    style={chipStyle(!customVoltage && voltageV === option)}
+                  >
+                    {voltageLabel(option)}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomVoltage(true);
+                    if (customVoltageValid) setGridProfile({ voltageV: parsedCustomVoltage! });
+                  }}
+                  className={chipClass(customVoltage)}
+                  style={chipStyle(customVoltage)}
+                >
+                  {t("fuse.grid.voltageOther")}
+                </button>
+              </div>
+
+              {customVoltage ? (
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <Label htmlFor="custom-voltage" className="text-[11px] text-muted-foreground">
+                      {t("fuse.grid.voltageOtherLabel")}
+                    </Label>
+                    <Input
+                      id="custom-voltage"
+                      type="text"
+                      inputMode="decimal"
+                      value={customVoltageValue}
+                      onChange={(event) => {
+                        const raw = sanitizeNumericInput(event.target.value);
+                        setCustomVoltageValue(raw);
+                        const parsed = parseLocaleNumber(raw, locale);
+                        if (isValidCustomVoltage(parsed)) setGridProfile({ voltageV: parsed! });
+                      }}
+                      className="h-8 w-20 rounded-full text-xs"
+                    />
+                    <span className="text-xs text-muted-foreground">V</span>
+                  </div>
+                  {!customVoltageValid ? (
+                    <p className="text-[11px] text-red-600">{t("fuse.grid.voltageInvalid")}</p>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-[11px] text-muted-foreground">{t("fuse.grid.frequency")}</Label>
+              <div className="grid grid-cols-2 gap-1.5">
+                {GRID_FREQUENCY_OPTIONS.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setGridProfile({ frequencyHz: option })}
+                    className={chipClass(frequencyHz === option)}
+                    style={chipStyle(frequencyHz === option)}
+                  >
+                    {option} Hz
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <p className="text-[11px] leading-relaxed text-muted-foreground">
+              {`${t("fuse.gridAssumptionDynamic", {
+                service: serviceLabel(serviceType),
+                voltage: voltageLabel(voltageV),
+              })} ${isVerified ? t("fuse.grid.hint") : t("fuse.grid.unverifiedHint")}`}
+            </p>
+          </div>
+        ) : null}
+      </div>
+
+      {/* Elcentral (US/CA busbar rule) — optional advanced details */}
+      {getPvConnectionRules(countryCode).busbarBackfeedRule ? <PanelDetailsCard /> : null}
+
+      {/* ── Important to know: collapsed row ── */}
+      <div className="surface-light card-elevated rounded-3xl px-3.5 py-3">
+        <button
+          type="button"
+          aria-expanded={showDisclaimer}
+          onClick={() => setShowDisclaimer((open) => !open)}
+          className="flex w-full items-center gap-3 text-left"
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-amber-700">
+            <Info className="size-[18px]" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-foreground">{t("fuse.disclaimerTitle")}</span>
+            <span className="block text-xs text-muted-foreground">{t("fuse.disclaimerHint")}</span>
+          </span>
+          <ChevronDown
+            className={`size-4 shrink-0 text-muted-foreground transition-transform ${showDisclaimer ? "rotate-180" : ""}`}
+          />
         </button>
         {showDisclaimer ? (
-          <p className="mt-2 pl-5 text-[11px] leading-relaxed whitespace-pre-line text-white/60">
+          <p className="mt-3 border-t border-border pt-3 text-xs leading-relaxed whitespace-pre-line text-muted-foreground">
             {t("fuse.disclaimer")}
           </p>
         ) : null}

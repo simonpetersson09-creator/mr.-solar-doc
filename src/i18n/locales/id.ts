@@ -266,6 +266,8 @@ export const id = {
     gridAssumptionInfo:
       "Daya teoretis sekring utama dihitung dari sambungan tiga fase 400 V. Periksa sambungan jaringan Anda yang sebenarnya jika ragu.",
     gridCheckHint: "Periksa sambungan jaringan Anda yang sebenarnya jika ragu.",
+    tapToType: "Ketuk angka untuk memasukkan nilai sendiri",
+    disclaimerHint: "Mengapa sekring penting",
     disclaimerTitle: "Penting untuk diketahui",
     disclaimer:
       "Daya teoretis sekring utama dihitung dari sambungan tiga fase 400 V. Periksa sambungan jaringan Anda yang sebenarnya jika ragu.",

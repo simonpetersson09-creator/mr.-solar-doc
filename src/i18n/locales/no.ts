@@ -273,6 +273,8 @@ export const no = {
     gridAssumptionInfo:
       "Den teoretiske effekten fra hovedsikringen beregnes ut fra en 400 V trefaset tilkobling. Sjekk din faktiske nettilkobling hvis du er usikker.",
     gridCheckHint: "Sjekk din faktiske nettilkobling hvis du er usikker.",
+    tapToType: "Trykk på tallet for å skrive inn egen verdi",
+    disclaimerHint: "Hvorfor sikringen betyr noe",
     disclaimerTitle: "Viktig å vite",
     disclaimer:
       "Den teoretiske effekten fra hovedsikringen beregnes ut fra en 400 V trefaset tilkobling. Sjekk din faktiske nettilkobling hvis du er usikker.",

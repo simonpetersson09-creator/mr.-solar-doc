@@ -257,6 +257,8 @@ export const sl = {
     gridAssumptionInfo:
       "Teoretična moč glavne varovalke se izračuna za trifazni priključek 400 V. Če niste prepričani, preverite svoj dejanski omrežni priključek.",
     gridCheckHint: "Če niste prepričani, preverite svoj dejanski omrežni priključek.",
+    tapToType: "Tapnite številko za vnos lastne vrednosti",
+    disclaimerHint: "Zakaj je varovalka pomembna",
     disclaimerTitle: "Pomembno je vedeti",
     disclaimer:
       "Teoretična moč glavne varovalke se izračuna za trifazni priključek 400 V. Če niste prepričani, preverite svoj dejanski omrežni priključek.",

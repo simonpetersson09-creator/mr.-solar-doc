@@ -276,6 +276,8 @@ export const es = {
     gridAssumptionInfo:
       "La potencia teórica del interruptor general se calcula a partir de una conexión trifásica de 400 V. Comprueba tu conexión real a la red si tienes dudas.",
     gridCheckHint: "Comprueba tu conexión real a la red si tienes dudas.",
+    tapToType: "Toca el número para escribir tu propio valor",
+    disclaimerHint: "Por qué importa el fusible",
     disclaimerTitle: "Importante saber",
     disclaimer:
       "La potencia teórica del interruptor general se calcula a partir de una conexión trifásica de 400 V. Comprueba tu conexión real a la red si tienes dudas.",
