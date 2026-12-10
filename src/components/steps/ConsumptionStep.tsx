@@ -53,6 +53,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
 
   const [annual, setAnnual] = useState<string>(storedAnnual ? String(storedAnnual) : "");
   const [useMonthly, setUseMonthly] = useState(Boolean(storedMonthly));
+  const [monthlyOpen, setMonthlyOpen] = useState(false);
   const [monthly, setMonthly] = useState<string[]>(
     storedMonthly
       ? storedMonthly.map((value) => String(value))
@@ -103,6 +104,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
     if (parsed.monthly) {
       setMonthly(parsed.monthly.map((value) => (value === null ? "" : String(value))));
       setUseMonthly(true);
+      setMonthlyOpen(true);
       setOrigin("imported");
       setMonthlyEdited(false);
       setAnnual(String(parsed.annual ?? Math.round(parsed.monthlySum ?? 0)));
@@ -491,10 +493,16 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
         <button
           type="button"
           id="monthly-toggle"
-          aria-expanded={useMonthly}
+          aria-expanded={monthlyOpen}
           onClick={() => {
             void haptic("light");
-            setUseMonthly(!useMonthly);
+            if (!monthlyOpen) {
+              setMonthlyOpen(true);
+              setUseMonthly(true);
+            } else {
+              setMonthlyOpen(false);
+              if (monthlyFilledCount < 12) setUseMonthly(false);
+            }
           }}
           className="flex w-full items-center gap-3 text-left"
         >
@@ -510,9 +518,9 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
           <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
             {t("consumption.optional")}
           </span>
-          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${useMonthly ? "rotate-180" : ""}`} />
+          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${monthlyOpen ? "rotate-180" : ""}`} />
         </button>
-        {useMonthly ? (
+        {useMonthly && monthlyOpen ? (
           <div className="space-y-2.5 border-t border-white/15 pt-3">
             <div className="flex items-baseline justify-between gap-2">
               <p className="text-xs font-medium text-white">{t("consumption.monthlyTitle")}</p>

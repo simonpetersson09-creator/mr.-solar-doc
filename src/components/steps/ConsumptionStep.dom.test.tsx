@@ -31,6 +31,8 @@ describe("consumption origin through navigation and persistence", () => {
   });
   it("one edited generated month stays partially estimated after saving and reloading", () => {
     open();
+    expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+    fireEvent.click(document.getElementById("monthly-toggle")!);
     const firstMonth = screen.getAllByRole("textbox")[0];
     if (!firstMonth) throw new Error("Missing month input");
     fireEvent.change(firstMonth, { target: { value: "800" } }); next();
@@ -46,6 +48,8 @@ describe("consumption origin through navigation and persistence", () => {
   it("marks an edited imported series as manually edited through save and reload", () => {
     useWizardStore.setState({ consumptionInputType: "imported", monthlyConsumptionKwh: months });
     open();
+    expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+    fireEvent.click(document.getElementById("monthly-toggle")!);
     const firstMonth = screen.getAllByRole("textbox")[0];
     if (!firstMonth) throw new Error("Missing month input");
     fireEvent.change(firstMonth, { target: { value: "900" } }); next();
