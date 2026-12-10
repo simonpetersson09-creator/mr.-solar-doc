@@ -1,3 +1,4 @@
+import "@/lib/dev-unlock";
 import { useAppOpenAd } from "@/hooks/use-app-open-ad";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {

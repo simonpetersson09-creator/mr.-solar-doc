@@ -37,3 +37,7 @@ export function isDevUnlock(): boolean {
   if (import.meta.env.DEV === true) return true;
   return isPreviewHost(location.hostname);
 }
+
+// Capture `?visaLas=1` as soon as the app loads, before the router can
+// normalise the URL and drop the parameter.
+if (typeof location !== "undefined") previewLockRequested();
