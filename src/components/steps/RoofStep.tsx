@@ -114,39 +114,9 @@ const handleDialChange = (degrees: number) => {
       </div>
 
       <div className="card-elevated flex items-center gap-3 rounded-3xl border bg-card px-4 py-3">
-        <svg viewBox="0 0 76 54" className="w-16 shrink-0" aria-hidden="true">
-          <line x1="4" y1="48" x2="72" y2="48" stroke="var(--border)" strokeWidth="3" strokeLinecap="round" />
-          <polygon
-            points={`8,48 38,${48 - 30 * Math.tan((Math.min(tiltDegrees ?? 30, 60) * Math.PI) / 180)} 68,48`}
-            fill="var(--accent)"
-            fillOpacity="0.35"
-            stroke="var(--foreground)"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <TiltIcon degrees={tiltDegrees ?? 30} />
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between">
-            <Label className="text-xs text-muted-foreground">{t("roof.tilt")}</Label>
-            <label className="flex items-baseline gap-0.5">
-              <input
-                type="number"
-                inputMode="numeric"
-                min={0}
-                max={90}
-                aria-label={t("roof.tilt")}
-                value={tiltDegrees ?? 30}
-                onChange={(e) => {
-                  const n = Math.round(Number(e.target.value));
-                  if (!Number.isFinite(n)) return;
-                  setRoof(orientation, Math.min(90, Math.max(0, n)), azimuthDegrees);
-                }}
-                onFocus={(e) => e.target.select()}
-                className="font-display w-14 [appearance:textfield] rounded-lg [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none border bg-muted/50 px-1.5 py-0.5 text-right text-xl font-extrabold tabular-nums outline-hidden focus:ring-2 focus:ring-accent"
-              />
-              <span className="font-display text-xl font-extrabold">°</span>
-            </label>
-          </div>
+          <Label className="text-xs text-muted-foreground">{t("roof.tilt")}</Label>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {TILT_PRESETS.map((deg) => {
               const on = (tiltDegrees ?? 30) === deg;
@@ -166,6 +136,24 @@ const handleDialChange = (degrees: number) => {
                 </button>
               );
             })}
+            <label className="flex items-center justify-center rounded-xl border border-dashed bg-card px-2.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent">
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={90}
+                aria-label={t("roof.tilt")}
+                value={tiltDegrees ?? 30}
+                onChange={(e) => {
+                  const n = Math.round(Number(e.target.value));
+                  if (!Number.isFinite(n)) return;
+                  setRoof(orientation, Math.min(90, Math.max(0, n)), azimuthDegrees);
+                }}
+                onFocus={(e) => e.target.select()}
+                className="w-[2.2ch] [appearance:textfield] bg-transparent py-1.5 text-right text-xs font-bold tabular-nums outline-hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
+              <span className="text-xs font-bold">°</span>
+            </label>
           </div>
         </div>
       </div>
@@ -204,5 +192,29 @@ const handleDialChange = (degrees: number) => {
         </p>
       )}
     </StepShell>
+  );
+}
+
+/** Side view of a house whose roof follows the chosen tilt, with panels and sun. */
+function TiltIcon({ degrees }: { degrees: number }) {
+  const d = Math.min(Math.max(degrees, 0), 60);
+  const rise = 26 * Math.tan((d * Math.PI) / 180);
+  const eaveY = 40;
+  const ridgeY = eaveY - Math.max(rise, 2);
+  const panel = (f: number) => [14 + 26 * f, eaveY - (eaveY - ridgeY) * f] as const;
+  const [p1x, p1y] = panel(0.18);
+  const [p2x, p2y] = panel(0.85);
+  return (
+    <svg viewBox="0 0 80 60" className="w-[4.5rem] shrink-0" aria-hidden="true">
+      <circle cx="66" cy="13" r="9" fill="var(--accent)" opacity="0.3" />
+      <circle cx="66" cy="13" r="5.5" fill="var(--accent)" />
+      <line x1="4" y1="54" x2="76" y2="54" stroke="var(--border)" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="18" y={eaveY} width="44" height={54 - eaveY} rx="1.5" fill="var(--muted)" stroke="var(--foreground)" strokeWidth="2" />
+      <rect x="35" y="45" width="10" height="9" rx="1" fill="var(--foreground)" opacity="0.75" />
+      <polygon points={`12,${eaveY} 40,${ridgeY} 68,${eaveY}`} fill="var(--foreground)" stroke="var(--foreground)" strokeWidth="2" strokeLinejoin="round" />
+      <line x1={p1x} y1={p1y - 1.5} x2={p2x} y2={p2y - 1.5} stroke="#2f4f86" strokeWidth="4" strokeLinecap="round" />
+      <line x1={p1x} y1={p1y - 1.5} x2={p2x} y2={p2y - 1.5} stroke="#a8bde3" strokeWidth="0.8" strokeDasharray="3 2" />
+      <path d={`M 22 ${eaveY} A 10 10 0 0 0 ${12 + 10 * Math.cos((d * Math.PI) / 180)} ${eaveY - 10 * Math.sin((d * Math.PI) / 180)}`} fill="none" stroke="var(--accent)" strokeWidth="2" />
+    </svg>
   );
 }
