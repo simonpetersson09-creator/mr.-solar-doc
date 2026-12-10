@@ -146,6 +146,7 @@ export const es = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Está en tu factura. ¿No lo sabes? Elige lo más parecido.",
     presets: { apartment: "Piso", house: "Casa", electricHeating: "Casa + calefacción eléctrica" },
     validation: {
       required: "Introduce tu consumo eléctrico para continuar con el cálculo.",
@@ -182,6 +183,8 @@ export const es = {
       },
     },
     upload: {
+      rowTitle: "Leer mi factura por mí",
+      rowHint: "PDF, Excel o foto – lo rellenamos",
       yearQuestion: "El archivo contiene varios años. ¿Qué año quieres usar?",
       partial: "Encontramos {{count}} de 12 meses. Completa tú los meses que faltan.",
       ambiguous: "No pudimos determinar qué valor es el consumo. Introduce los valores manualmente.",
@@ -215,7 +218,9 @@ export const es = {
     or: "o",
     manual: {
       eyebrow: "Tu consumo anual",
-      presetsHint: "Introdúcelo de tu factura o elige lo más parecido a tu hogar",
+      presetsHint: "Toca el número para introducir un valor exacto",
+      monthlyRowTitle: "Introducir por mes",
+      monthlyRowHint: "Más preciso si tienes valores mensuales",
       sectionTitle: "Introducir manualmente",
       sectionHint: "Introduce tu consumo anual — consulta tu factura o contrato de electricidad.",
     },

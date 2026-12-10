@@ -129,6 +129,7 @@ export const sl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Piše na računu. Niste prepričani? Izberite najbolj podobno.",
     presets: { apartment: "Stanovanje", house: "Hiša", electricHeating: "Hiša + električno ogrevanje" },
     validation: {
       required: "Vnesite svojo porabo elektrike, da lahko izračun nadaljuje.",
@@ -164,6 +165,8 @@ export const sl = {
       },
     },
     upload: {
+      rowTitle: "Preberi račun namesto mene",
+      rowHint: "PDF, Excel ali fotografija – izpolnimo mi",
       yearQuestion: "Datoteka vsebuje več let. Katero leto želite uporabiti?",
       partial: "Našli smo {{count}} od 12 mesecev. Manjkajoče mesece vnesite sami.",
       ambiguous: "Nismo mogli ugotoviti, katera vrednost je poraba. Vrednosti vnesite ročno.",
@@ -202,7 +205,9 @@ export const sl = {
     or: "ali",
     manual: {
       eyebrow: "Vaša letna poraba",
-      presetsHint: "Vnesite z računa ali izberite najbolj podobno možnost",
+      presetsHint: "Tapnite število za vnos natančne vrednosti",
+      monthlyRowTitle: "Vnesi po mesecih",
+      monthlyRowHint: "Natančneje, če imate mesečne vrednosti",
       sectionTitle: "Vnesi ročno",
       sectionHint: "Vnesite svojo letno porabo — preverite račun za elektriko ali pogodbo.",
     },

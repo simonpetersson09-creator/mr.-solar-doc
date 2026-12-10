@@ -145,6 +145,7 @@ export const sv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Står på elräkningen. Osäker? Välj det som liknar ditt hem.",
     presets: { apartment: "Lägenhet", house: "Villa", electricHeating: "Villa + elvärme" },
     validation: {
       required: "Ange din elförbrukning för att kunna räkna vidare.",
@@ -180,6 +181,8 @@ export const sv = {
       },
     },
     upload: {
+      rowTitle: "Läs av elräkningen åt mig",
+      rowHint: "PDF, Excel eller foto – vi fyller i åt dig",
       yearQuestion: "Filen innehåller flera år. Vilket år vill du använda?",
       partial: "Vi hittade {{count}} av 12 månader. Fyll i de månader som saknas själv.",
       ambiguous: "Vi kunde inte avgöra vilket värde som är förbrukning i filen. Fyll i värdena manuellt.",
@@ -212,7 +215,9 @@ export const sv = {
     or: "eller",
     manual: {
       eyebrow: "Din årsförbrukning",
-      presetsHint: "Skriv in från elräkningen eller välj det som liknar ditt hem",
+      presetsHint: "Tryck på siffran för att skriva in exakt värde",
+      monthlyRowTitle: "Ange per månad",
+      monthlyRowHint: "Mer exakt om du har månadsvärden",
       sectionTitle: "Fyll i själv",
       sectionHint: "Ange din årsförbrukning – titta på din elräkning eller ditt elavtal.",
     },

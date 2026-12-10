@@ -135,6 +135,7 @@ export const fr = {
     errorSource: "PVGIS : {{message}}",
   },
   consumption: {
+    subtitleShort: "C'est sur votre facture. Pas sûr ? Choisissez le cas le plus proche.",
     presets: { apartment: "Appartement", house: "Maison", electricHeating: "Maison + chauffage électrique" },
     validation: {
       required: "Saisissez votre consommation d'électricité pour poursuivre le calcul.",
@@ -173,6 +174,8 @@ export const fr = {
       },
     },
     upload: {
+      rowTitle: "Lire ma facture pour moi",
+      rowHint: "PDF, Excel ou photo – on remplit pour vous",
       yearQuestion: "Le fichier contient plusieurs années. Quelle année voulez-vous utiliser ?",
       partial: "Nous avons trouvé {{count}} mois sur 12. Complétez vous-même les mois manquants.",
       ambiguous: "Nous n'avons pas pu déterminer quelle valeur correspond à la consommation. Saisissez les valeurs manuellement.",
@@ -212,7 +215,9 @@ export const fr = {
     or: "ou",
     manual: {
       eyebrow: "Votre consommation annuelle",
-      presetsHint: "Saisissez-la depuis votre facture ou choisissez le cas le plus proche",
+      presetsHint: "Touchez le chiffre pour saisir une valeur exacte",
+      monthlyRowTitle: "Saisir par mois",
+      monthlyRowHint: "Plus précis si vous avez les valeurs mensuelles",
       sectionTitle: "Saisir manuellement",
       sectionHint:
         "Indiquez votre consommation annuelle — vérifiez votre facture ou votre contrat d’électricité.",

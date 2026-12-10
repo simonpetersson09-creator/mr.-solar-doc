@@ -138,6 +138,7 @@ export const id = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Tertera di tagihan. Ragu? Pilih yang paling mirip.",
     presets: { apartment: "Apartemen", house: "Rumah", electricHeating: "Rumah + pemanas listrik" },
     validation: {
       required: "Masukkan pemakaian listrik Anda untuk melanjutkan perhitungan.",
@@ -172,6 +173,8 @@ export const id = {
       default: { title: "Saya tidak tahu", description: "Gunakan profil perkiraan normal." },
     },
     upload: {
+      rowTitle: "Bacakan tagihan untuk saya",
+      rowHint: "PDF, Excel atau foto – kami isi",
       yearQuestion: "Berkas berisi beberapa tahun. Tahun mana yang ingin Anda gunakan?",
       partial: "Kami menemukan {{count}} dari 12 bulan. Isi sendiri bulan yang belum ada.",
       ambiguous: "Kami tidak dapat menentukan nilai mana yang merupakan konsumsi. Masukkan nilainya secara manual.",
@@ -205,7 +208,9 @@ export const id = {
     or: "atau",
     manual: {
       eyebrow: "Pemakaian tahunan Anda",
-      presetsHint: "Isi dari tagihan atau pilih yang paling mirip rumah Anda",
+      presetsHint: "Ketuk angka untuk memasukkan nilai tepat",
+      monthlyRowTitle: "Isi per bulan",
+      monthlyRowHint: "Lebih akurat jika punya nilai bulanan",
       sectionTitle: "Masukkan secara manual",
       sectionHint: "Masukkan konsumsi tahunan Anda — periksa tagihan atau kontrak listrik Anda.",
     },

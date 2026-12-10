@@ -146,6 +146,7 @@ export const ro = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Apare pe factură. Nu știi? Alege varianta cea mai apropiată.",
     presets: { apartment: "Apartament", house: "Casă", electricHeating: "Casă + încălzire electrică" },
     validation: {
       required: "Introdu consumul tău de energie pentru a continua calculul.",
@@ -181,6 +182,8 @@ export const ro = {
       },
     },
     upload: {
+      rowTitle: "Citește factura în locul meu",
+      rowHint: "PDF, Excel sau fotografie – completăm noi",
       yearQuestion: "Fișierul conține mai mulți ani. Care an doriți să folosiți?",
       partial: "Am găsit {{count}} din 12 luni. Completați singur lunile lipsă.",
       ambiguous: "Nu am putut determina care valoare este consumul. Introduceți valorile manual.",
@@ -213,7 +216,9 @@ export const ro = {
     or: "sau",
     manual: {
       eyebrow: "Consumul tău anual",
-      presetsHint: "Introdu-l din factură sau alege varianta cea mai apropiată",
+      presetsHint: "Atinge numărul pentru a introduce o valoare exactă",
+      monthlyRowTitle: "Introdu lunar",
+      monthlyRowHint: "Mai precis dacă ai valori lunare",
       sectionTitle: "Introdu manual",
       sectionHint: "Introdu consumul tău anual — verifică factura sau contractul de energie.",
     },

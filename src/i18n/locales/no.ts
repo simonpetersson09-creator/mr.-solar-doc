@@ -145,6 +145,7 @@ export const no = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Står på strømregningen. Usikker? Velg det som ligner ditt hjem.",
     presets: { apartment: "Leilighet", house: "Enebolig", electricHeating: "Enebolig + elvarme" },
     validation: {
       required: "Angi strømforbruket ditt for å fortsette beregningen.",
@@ -180,6 +181,8 @@ export const no = {
       },
     },
     upload: {
+      rowTitle: "Les av strømregningen for meg",
+      rowHint: "PDF, Excel eller bilde – vi fyller inn",
       yearQuestion: "Filen inneholder flere år. Hvilket år vil du bruke?",
       partial: "Vi fant {{count}} av 12 måneder. Fyll inn de manglende månedene selv.",
       ambiguous: "Vi kunne ikke avgjøre hvilken verdi som er forbruk. Fyll inn verdiene manuelt.",
@@ -212,7 +215,9 @@ export const no = {
     or: "eller",
     manual: {
       eyebrow: "Ditt årsforbruk",
-      presetsHint: "Skriv inn fra strømregningen eller velg det som ligner ditt hjem",
+      presetsHint: "Trykk på tallet for å skrive inn nøyaktig verdi",
+      monthlyRowTitle: "Angi per måned",
+      monthlyRowHint: "Mer nøyaktig hvis du har månedsverdier",
       sectionTitle: "Angi manuelt",
       sectionHint: "Angi årsforbruket ditt — sjekk strømregningen eller avtalen din.",
     },

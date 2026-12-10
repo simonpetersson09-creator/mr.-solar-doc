@@ -131,6 +131,7 @@ export const lv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Tas ir rēķinā. Neesat drošs? Izvēlieties līdzīgāko.",
     presets: { apartment: "Dzīvoklis", house: "Māja", electricHeating: "Māja + elektriskā apkure" },
     validation: {
       required: "Ievadiet savu elektroenerģijas patēriņu, lai turpinātu aprēķinu.",
@@ -167,6 +168,8 @@ export const lv = {
       },
     },
     upload: {
+      rowTitle: "Nolasīt rēķinu manā vietā",
+      rowHint: "PDF, Excel vai foto – aizpildīsim",
       yearQuestion: "Failā ir vairāki gadi. Kuru gadu vēlaties izmantot?",
       partial: "Atradām {{count}} no 12 mēnešiem. Lūdzu, aizpildiet trūkstošos mēnešus pats.",
       ambiguous: "Nevarējām noteikt, kura vērtība ir patēriņš. Ievadiet vērtības manuāli.",
@@ -205,7 +208,9 @@ export const lv = {
     or: "vai",
     manual: {
       eyebrow: "Jūsu gada patēriņš",
-      presetsHint: "Ievadiet no rēķina vai izvēlieties līdzīgāko",
+      presetsHint: "Pieskarieties skaitlim, lai ievadītu precīzu vērtību",
+      monthlyRowTitle: "Ievadīt pa mēnešiem",
+      monthlyRowHint: "Precīzāk, ja ir mēneša vērtības",
       sectionTitle: "Ievadīt manuāli",
       sectionHint: "Ievadiet savu gada patēriņu — pārbaudiet elektrības rēķinu vai līgumu.",
     },

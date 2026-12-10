@@ -147,6 +147,7 @@ export const nl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Staat op je rekening. Twijfel? Kies wat op je woning lijkt.",
     presets: { apartment: "Appartement", house: "Woning", electricHeating: "Woning + elektrische verwarming" },
     validation: {
       required: "Vul je stroomverbruik in om de berekening voort te zetten.",
@@ -183,6 +184,8 @@ export const nl = {
       },
     },
     upload: {
+      rowTitle: "Lees mijn rekening voor me uit",
+      rowHint: "PDF, Excel of foto – wij vullen het in",
       yearQuestion: "Het bestand bevat meerdere jaren. Welk jaar wil je gebruiken?",
       partial: "We vonden {{count}} van 12 maanden. Vul de ontbrekende maanden zelf in.",
       ambiguous: "We konden niet bepalen welke waarde het verbruik is. Voer de waarden handmatig in.",
@@ -215,7 +218,9 @@ export const nl = {
     or: "of",
     manual: {
       eyebrow: "Je jaarverbruik",
-      presetsHint: "Vul in vanaf je energierekening of kies wat op je woning lijkt",
+      presetsHint: "Tik op het getal om een exacte waarde in te voeren",
+      monthlyRowTitle: "Per maand invullen",
+      monthlyRowHint: "Nauwkeuriger als je maandwaarden hebt",
       sectionTitle: "Handmatig invoeren",
       sectionHint: "Vul je jaarverbruik in — bekijk je energierekening of contract.",
     },

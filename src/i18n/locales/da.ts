@@ -131,6 +131,7 @@ export const da = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Står på elregningen. Usikker? Vælg det, der ligner dit hjem.",
     presets: { apartment: "Lejlighed", house: "Villa", electricHeating: "Villa + elvarme" },
     validation: {
       required: "Angiv dit elforbrug for at fortsætte beregningen.",
@@ -166,6 +167,8 @@ export const da = {
       },
     },
     upload: {
+      rowTitle: "Aflæs elregningen for mig",
+      rowHint: "PDF, Excel eller foto – vi udfylder",
       yearQuestion: "Filen indeholder flere år. Hvilket år vil du bruge?",
       partial: "Vi fandt {{count}} af 12 måneder. Udfyld de manglende måneder selv.",
       ambiguous: "Vi kunne ikke afgøre, hvilken værdi der er forbrug. Indtast værdierne manuelt.",
@@ -204,7 +207,9 @@ export const da = {
     or: "eller",
     manual: {
       eyebrow: "Dit årsforbrug",
-      presetsHint: "Indtast fra elregningen eller vælg det, der ligner dit hjem",
+      presetsHint: "Tryk på tallet for at indtaste en præcis værdi",
+      monthlyRowTitle: "Angiv pr. måned",
+      monthlyRowHint: "Mere præcist, hvis du har månedsværdier",
       sectionTitle: "Indtast manuelt",
       sectionHint: "Angiv dit årlige forbrug — tjek din elregning eller kontrakt.",
     },

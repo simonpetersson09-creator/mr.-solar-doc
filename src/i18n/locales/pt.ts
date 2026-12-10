@@ -146,6 +146,7 @@ export const pt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Está na fatura. Não sabe? Escolha o mais parecido.",
     presets: { apartment: "Apartamento", house: "Moradia", electricHeating: "Moradia + aquecimento elétrico" },
     validation: {
       required: "Introduza o seu consumo elétrico para continuar o cálculo.",
@@ -182,6 +183,8 @@ export const pt = {
       },
     },
     upload: {
+      rowTitle: "Ler a fatura por mim",
+      rowHint: "PDF, Excel ou foto – preenchemos por si",
       yearQuestion: "O ficheiro contém vários anos. Que ano quer utilizar?",
       partial: "Encontrámos {{count}} de 12 meses. Preencha os meses em falta.",
       ambiguous: "Não foi possível determinar qual valor é o consumo. Introduza os valores manualmente.",
@@ -215,7 +218,9 @@ export const pt = {
     or: "ou",
     manual: {
       eyebrow: "O seu consumo anual",
-      presetsHint: "Introduza a partir da fatura ou escolha o mais parecido com a sua casa",
+      presetsHint: "Toque no número para introduzir um valor exato",
+      monthlyRowTitle: "Indicar por mês",
+      monthlyRowHint: "Mais preciso se tiver valores mensais",
       sectionTitle: "Introduzir manualmente",
       sectionHint:
         "Introduza o seu consumo anual — verifique a sua fatura ou contrato de eletricidade.",

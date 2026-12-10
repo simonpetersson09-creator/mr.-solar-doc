@@ -130,6 +130,7 @@ export const fi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Löytyy sähkölaskusta. Epävarma? Valitse kotiasi lähin.",
     presets: { apartment: "Kerrostalo", house: "Omakotitalo", electricHeating: "Omakotitalo + sähkölämmitys" },
     validation: {
       required: "Anna sähkönkulutuksesi, jotta laskenta voi jatkua.",
@@ -165,6 +166,8 @@ export const fi = {
       },
     },
     upload: {
+      rowTitle: "Lue sähkölasku puolestani",
+      rowHint: "PDF, Excel tai kuva – täytämme puolestasi",
       yearQuestion: "Tiedostossa on useita vuosia. Minkä vuoden haluat käyttää?",
       partial: "Löysimme {{count}} kuukautta 12:sta. Täytä puuttuvat kuukaudet itse.",
       ambiguous: "Emme voineet päätellä, mikä arvo on kulutus. Syötä arvot käsin.",
@@ -203,7 +206,9 @@ export const fi = {
     or: "tai",
     manual: {
       eyebrow: "Vuosikulutuksesi",
-      presetsHint: "Syötä sähkölaskusta tai valitse kotiasi lähin vaihtoehto",
+      presetsHint: "Napauta lukua syöttääksesi tarkan arvon",
+      monthlyRowTitle: "Syötä kuukausittain",
+      monthlyRowHint: "Tarkempi, jos sinulla on kuukausiarvot",
       sectionTitle: "Syötä manuaalisesti",
       sectionHint: "Syötä vuosikulutuksesi — tarkista sähkölaskustasi tai sopimuksestasi.",
     },

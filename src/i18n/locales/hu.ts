@@ -145,6 +145,7 @@ export const hu = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "A számlán szerepel. Nem biztos? Válassza a leghasonlóbbat.",
     presets: { apartment: "Lakás", house: "Családi ház", electricHeating: "Ház + elektromos fűtés" },
     validation: {
       required: "Adja meg villamosenergia-fogyasztását a számítás folytatásához.",
@@ -180,6 +181,8 @@ export const hu = {
       },
     },
     upload: {
+      rowTitle: "Olvassa le helyettem a számlát",
+      rowHint: "PDF, Excel vagy fotó – kitöltjük",
       yearQuestion: "A fájl több évet tartalmaz. Melyik évet szeretné használni?",
       partial: "12 hónapból {{count}} hónapot találtunk. A hiányzó hónapokat töltse ki saját maga.",
       ambiguous: "Nem tudtuk megállapítani, melyik érték a fogyasztás. Adja meg az értékeket kézzel.",
@@ -213,7 +216,9 @@ export const hu = {
     or: "vagy",
     manual: {
       eyebrow: "Éves fogyasztása",
-      presetsHint: "Írja be a számláról, vagy válassza a leghasonlóbbat",
+      presetsHint: "Koppintson a számra a pontos érték megadásához",
+      monthlyRowTitle: "Megadás havonta",
+      monthlyRowHint: "Pontosabb, ha vannak havi értékei",
       sectionTitle: "Kézi megadás",
       sectionHint: "Adja meg éves fogyasztását – nézze meg villanyszámláját vagy szerződését.",
     },

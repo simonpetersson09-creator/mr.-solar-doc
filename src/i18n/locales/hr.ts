@@ -146,6 +146,7 @@ export const hr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Piše na računu. Niste sigurni? Odaberite najsličnije.",
     presets: { apartment: "Stan", house: "Kuća", electricHeating: "Kuća + električno grijanje" },
     validation: {
       required: "Unesite potrošnju struje za nastavak izračuna.",
@@ -181,6 +182,8 @@ export const hr = {
       },
     },
     upload: {
+      rowTitle: "Očitaj račun umjesto mene",
+      rowHint: "PDF, Excel ili fotografija – mi ispunimo",
       yearQuestion: "Datoteka sadrži više godina. Koju godinu želite koristiti?",
       partial: "Našli smo {{count}} od 12 mjeseci. Nedostajuće mjesece unesite sami.",
       ambiguous: "Nismo mogli odrediti koja je vrijednost potrošnja. Unesite vrijednosti ručno.",
@@ -213,7 +216,9 @@ export const hr = {
     or: "ili",
     manual: {
       eyebrow: "Vaša godišnja potrošnja",
-      presetsHint: "Upišite s računa ili odaberite najsličniju opciju",
+      presetsHint: "Dodirnite broj za unos točne vrijednosti",
+      monthlyRowTitle: "Unesi po mjesecima",
+      monthlyRowHint: "Točnije ako imate mjesečne vrijednosti",
       sectionTitle: "Unesi ručno",
       sectionHint: "Unesite godišnju potrošnju – provjerite svoj račun za struju ili ugovor.",
     },

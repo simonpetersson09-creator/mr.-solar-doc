@@ -134,6 +134,7 @@ export const de = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Steht auf der Stromrechnung. Unsicher? Wähle, was passt.",
     presets: { apartment: "Wohnung", house: "Haus", electricHeating: "Haus + Elektroheizung" },
     validation: {
       required: "Geben Sie Ihren Stromverbrauch ein, um die Berechnung fortzusetzen.",
@@ -169,6 +170,8 @@ export const de = {
       },
     },
     upload: {
+      rowTitle: "Stromrechnung für mich auslesen",
+      rowHint: "PDF, Excel oder Foto – wir tragen es ein",
       yearQuestion: "Die Datei enthält mehrere Jahre. Welches Jahr möchten Sie verwenden?",
       partial: "Wir haben {{count}} von 12 Monaten gefunden. Bitte ergänzen Sie die fehlenden Monate selbst.",
       ambiguous: "Wir konnten nicht erkennen, welcher Wert der Verbrauch ist. Bitte geben Sie die Werte manuell ein.",
@@ -208,7 +211,9 @@ export const de = {
     or: "oder",
     manual: {
       eyebrow: "Dein Jahresverbrauch",
-      presetsHint: "Von der Stromrechnung eintragen oder das Passende wählen",
+      presetsHint: "Tippe auf die Zahl, um einen genauen Wert einzugeben",
+      monthlyRowTitle: "Pro Monat angeben",
+      monthlyRowHint: "Genauer, wenn du Monatswerte hast",
       sectionTitle: "Manuell eingeben",
       sectionHint:
         "Gib deinen Jahresverbrauch ein — prüfe deine Stromrechnung oder deinen Vertrag.",

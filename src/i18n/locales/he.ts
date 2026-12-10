@@ -141,6 +141,7 @@ export const he = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "מופיע בחשבון. לא בטוחים? בחרו את הדומה לביתכם.",
     presets: { apartment: "דירה", house: "בית פרטי", electricHeating: "בית + חימום חשמלי" },
     validation: {
       required: "הזינו את צריכת החשמל שלכם כדי להמשיך בחישוב.",
@@ -176,6 +177,8 @@ export const he = {
       },
     },
     upload: {
+      rowTitle: "קראו את החשבון בשבילי",
+      rowHint: "PDF, Excel או צילום – אנחנו נמלא",
       yearQuestion: "הקובץ מכיל כמה שנים. באיזו שנה להשתמש?",
       partial: "מצאנו {{count}} מתוך 12 חודשים. אנא השלימו את החודשים החסרים.",
       ambiguous: "לא הצלחנו לזהות איזה ערך הוא הצריכה. הזינו את הערכים ידנית.",
@@ -208,7 +211,9 @@ export const he = {
     or: "או",
     manual: {
       eyebrow: "הצריכה השנתית שלך",
-      presetsHint: "הזינו מהחשבון או בחרו את האפשרות הדומה לביתכם",
+      presetsHint: "הקישו על המספר כדי להזין ערך מדויק",
+      monthlyRowTitle: "הזנה לפי חודש",
+      monthlyRowHint: "מדויק יותר אם יש לכם ערכים חודשיים",
       sectionTitle: "הזנה ידנית",
       sectionHint: "הזינו את הצריכה השנתית שלכם — בדקו בחשבון החשמל או בחוזה.",
     },

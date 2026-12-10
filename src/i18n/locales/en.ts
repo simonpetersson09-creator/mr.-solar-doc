@@ -145,6 +145,7 @@ export const en = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "It's on your bill. Not sure? Pick what's closest to your home.",
     presets: { apartment: "Apartment", house: "House", electricHeating: "House + electric heating" },
     validation: {
       required: "Enter your electricity use to continue the calculation.",
@@ -180,6 +181,8 @@ export const en = {
       },
     },
     upload: {
+      rowTitle: "Read my bill for me",
+      rowHint: "PDF, Excel or photo – we fill it in",
       yearQuestion: "The file contains several years. Which year do you want to use?",
       partial: "We found {{count}} of 12 months. Please fill in the missing months yourself.",
       ambiguous: "We could not tell which value is consumption in the file. Please enter the values manually.",
@@ -212,7 +215,9 @@ export const en = {
     or: "or",
     manual: {
       eyebrow: "Your yearly use",
-      presetsHint: "Enter it from your bill or pick what's closest to your home",
+      presetsHint: "Tap the number to enter an exact value",
+      monthlyRowTitle: "Enter per month",
+      monthlyRowHint: "More accurate if you have monthly values",
       sectionTitle: "Enter manually",
       sectionHint: "Enter your annual consumption — check your electricity bill or contract.",
     },

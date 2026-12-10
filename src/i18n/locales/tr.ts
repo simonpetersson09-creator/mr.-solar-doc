@@ -145,6 +145,7 @@ export const tr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Faturanızda yazar. Emin değil misiniz? En yakın olanı seçin.",
     presets: { apartment: "Daire", house: "Müstakil ev", electricHeating: "Ev + elektrikli ısıtma" },
     validation: {
       required: "Hesaplamaya devam etmek için elektrik kullanımınızı girin.",
@@ -180,6 +181,8 @@ export const tr = {
       },
     },
     upload: {
+      rowTitle: "Faturamı benim için oku",
+      rowHint: "PDF, Excel veya fotoğraf – biz dolduralım",
       yearQuestion: "Dosya birden fazla yıl içeriyor. Hangi yılı kullanmak istiyorsunuz?",
       partial: "12 ayın {{count}} tanesini bulduk. Eksik ayları kendiniz girin.",
       ambiguous: "Hangi değerin tüketim olduğunu belirleyemedik. Değerleri elle girin.",
@@ -212,7 +215,9 @@ export const tr = {
     or: "veya",
     manual: {
       eyebrow: "Yıllık tüketiminiz",
-      presetsHint: "Faturanızdan girin veya evinize en yakın olanı seçin",
+      presetsHint: "Tam değer girmek için sayıya dokunun",
+      monthlyRowTitle: "Aylık gir",
+      monthlyRowHint: "Aylık değerleriniz varsa daha doğru",
       sectionTitle: "Manuel olarak girin",
       sectionHint:
         "Yıllık tüketiminizi girin — elektrik faturanızı veya sözleşmenizi kontrol edin.",

@@ -133,6 +133,7 @@ export const lt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Nurodyta sąskaitoje. Nežinote? Pasirinkite panašiausią.",
     presets: { apartment: "Butas", house: "Namas", electricHeating: "Namas + elektrinis šildymas" },
     validation: {
       required: "Įveskite savo elektros suvartojimą, kad skaičiavimas galėtų tęstis.",
@@ -169,6 +170,8 @@ export const lt = {
       },
     },
     upload: {
+      rowTitle: "Perskaityk sąskaitą už mane",
+      rowHint: "PDF, Excel ar nuotrauka – užpildysime",
       yearQuestion: "Faile yra keli metai. Kuriuos metus norite naudoti?",
       partial: "Radome {{count}} iš 12 mėnesių. Trūkstamus mėnesius įrašykite patys.",
       ambiguous: "Nepavyko nustatyti, kuri vertė yra vartojimas. Įveskite vertes rankiniu būdu.",
@@ -207,7 +210,9 @@ export const lt = {
     or: "arba",
     manual: {
       eyebrow: "Jūsų metinis suvartojimas",
-      presetsHint: "Įveskite iš sąskaitos arba pasirinkite panašiausią",
+      presetsHint: "Palieskite skaičių, kad įvestumėte tikslią vertę",
+      monthlyRowTitle: "Įvesti pagal mėnesius",
+      monthlyRowHint: "Tiksliau, jei turite mėnesių vertes",
       sectionTitle: "Įvesti rankiniu būdu",
       sectionHint: "Įveskite metinį suvartojimą — patikrinkite elektros sąskaitą ar sutartį.",
     },

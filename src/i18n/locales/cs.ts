@@ -131,6 +131,7 @@ export const cs = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Najdete na faktuře. Nevíte? Vyberte nejpodobnější.",
     presets: { apartment: "Byt", house: "Rodinný dům", electricHeating: "Dům + elektrické topení" },
     validation: {
       required: "Zadejte svou spotřebu elektřiny, aby výpočet mohl pokračovat.",
@@ -166,6 +167,8 @@ export const cs = {
       },
     },
     upload: {
+      rowTitle: "Přečíst fakturu za mě",
+      rowHint: "PDF, Excel nebo foto – vyplníme za vás",
       yearQuestion: "Soubor obsahuje více let. Který rok chcete použít?",
       partial: "Našli jsme {{count}} z 12 měsíců. Chybějící měsíce prosím doplňte sami.",
       ambiguous: "Nepodařilo se určit, která hodnota je spotřeba. Zadejte hodnoty ručně.",
@@ -204,7 +207,9 @@ export const cs = {
     or: "nebo",
     manual: {
       eyebrow: "Vaše roční spotřeba",
-      presetsHint: "Zadejte z faktury nebo vyberte nejpodobnější možnost",
+      presetsHint: "Klepněte na číslo a zadejte přesnou hodnotu",
+      monthlyRowTitle: "Zadat po měsících",
+      monthlyRowHint: "Přesnější, pokud máte měsíční hodnoty",
       sectionTitle: "Zadat ručně",
       sectionHint: "Zadejte svou roční spotřebu — zkontrolujte fakturu za elektřinu nebo smlouvu.",
     },

@@ -145,6 +145,7 @@ export const hi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "यह बिल पर होता है। पक्का नहीं? अपने घर जैसा चुनें।",
     presets: { apartment: "फ़्लैट", house: "मकान", electricHeating: "मकान + बिजली हीटिंग" },
     validation: {
       required: "गणना जारी रखने के लिए अपनी बिजली खपत दर्ज करें।",
@@ -180,6 +181,8 @@ export const hi = {
       },
     },
     upload: {
+      rowTitle: "मेरे लिए बिल पढ़ें",
+      rowHint: "PDF, Excel या फ़ोटो – हम भर देंगे",
       yearQuestion: "फ़ाइल में कई वर्ष हैं। आप कौन सा वर्ष उपयोग करना चाहते हैं?",
       partial: "हमें 12 में से {{count}} महीने मिले। शेष महीने स्वयं भरें।",
       ambiguous: "हम तय नहीं कर सके कि कौन सा मान खपत है। मान स्वयं दर्ज करें।",
@@ -211,7 +214,9 @@ export const hi = {
     or: "या",
     manual: {
       eyebrow: "आपकी सालाना खपत",
-      presetsHint: "बिल से दर्ज करें या अपने घर जैसा विकल्प चुनें",
+      presetsHint: "सटीक मान लिखने के लिए संख्या पर टैप करें",
+      monthlyRowTitle: "हर महीने का दर्ज करें",
+      monthlyRowHint: "मासिक मान हों तो ज़्यादा सटीक",
       sectionTitle: "मैन्युअल रूप से दर्ज करें",
       sectionHint: "अपनी वार्षिक खपत दर्ज करें — अपना बिजली बिल या अनुबंध देखें।",
     },

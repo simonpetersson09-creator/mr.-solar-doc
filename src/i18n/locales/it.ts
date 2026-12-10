@@ -133,6 +133,7 @@ export const it = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "È in bolletta. Non sei sicuro? Scegli l'opzione più simile.",
     presets: { apartment: "Appartamento", house: "Casa", electricHeating: "Casa + riscaldamento elettrico" },
     validation: {
       required: "Inserisci il tuo consumo di elettricità per proseguire il calcolo.",
@@ -168,6 +169,8 @@ export const it = {
       },
     },
     upload: {
+      rowTitle: "Leggi la bolletta per me",
+      rowHint: "PDF, Excel o foto – compiliamo noi",
       yearQuestion: "Il file contiene più anni. Quale anno vuoi usare?",
       partial: "Abbiamo trovato {{count}} mesi su 12. Inserisci tu i mesi mancanti.",
       ambiguous: "Non è stato possibile capire quale valore sia il consumo. Inserisci i valori manualmente.",
@@ -207,7 +210,9 @@ export const it = {
     or: "oppure",
     manual: {
       eyebrow: "Il tuo consumo annuo",
-      presetsHint: "Inseriscilo dalla bolletta o scegli l'opzione più simile",
+      presetsHint: "Tocca il numero per inserire un valore esatto",
+      monthlyRowTitle: "Inserisci per mese",
+      monthlyRowHint: "Più preciso se hai i valori mensili",
       sectionTitle: "Inserisci manualmente",
       sectionHint:
         "Inserisci il tuo consumo annuo — controlla la bolletta o il contratto elettrico.",

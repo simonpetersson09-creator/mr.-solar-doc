@@ -134,6 +134,7 @@ export const pl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "Jest na rachunku. Nie wiesz? Wybierz najbardziej podobny dom.",
     presets: { apartment: "Mieszkanie", house: "Dom", electricHeating: "Dom + ogrzewanie elektryczne" },
     validation: {
       required: "Podaj swoje zużycie energii, aby kontynuować obliczenia.",
@@ -170,6 +171,8 @@ export const pl = {
       },
     },
     upload: {
+      rowTitle: "Odczytaj rachunek za mnie",
+      rowHint: "PDF, Excel lub zdjęcie – uzupełnimy za Ciebie",
       yearQuestion: "Plik zawiera kilka lat. Którego roku chcesz użyć?",
       partial: "Znaleźliśmy {{count}} z 12 miesięcy. Uzupełnij brakujące miesiące samodzielnie.",
       ambiguous: "Nie udało się ustalić, która wartość jest zużyciem. Wpisz wartości ręcznie.",
@@ -208,7 +211,9 @@ export const pl = {
     or: "lub",
     manual: {
       eyebrow: "Twoje roczne zużycie",
-      presetsHint: "Wpisz z rachunku lub wybierz najbardziej podobny dom",
+      presetsHint: "Dotknij liczby, aby wpisać dokładną wartość",
+      monthlyRowTitle: "Podaj miesięcznie",
+      monthlyRowHint: "Dokładniej, jeśli masz wartości miesięczne",
       sectionTitle: "Wprowadź ręcznie",
       sectionHint: "Wprowadź swoje roczne zużycie — sprawdź rachunek za prąd lub umowę.",
     },

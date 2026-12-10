@@ -132,6 +132,7 @@ export const et = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    subtitleShort: "See on arvel. Pole kindel? Vali kõige sarnasem.",
     presets: { apartment: "Korter", house: "Eramu", electricHeating: "Eramu + elektriküte" },
     validation: {
       required: "Sisestage oma elektritarbimine, et arvutust jätkata.",
@@ -167,6 +168,8 @@ export const et = {
       },
     },
     upload: {
+      rowTitle: "Loe arve minu eest",
+      rowHint: "PDF, Excel või foto – täidame ise",
       yearQuestion: "Fail sisaldab mitut aastat. Millist aastat soovite kasutada?",
       partial: "Leidsime {{count}} kuud 12-st. Palun täitke puuduvad kuud ise.",
       ambiguous: "Me ei suutnud tuvastada, milline väärtus on tarbimine. Sisestage väärtused käsitsi.",
@@ -205,7 +208,9 @@ export const et = {
     or: "või",
     manual: {
       eyebrow: "Sinu aastane tarbimine",
-      presetsHint: "Sisesta arvelt või vali kõige sarnasem",
+      presetsHint: "Puuduta numbrit, et sisestada täpne väärtus",
+      monthlyRowTitle: "Sisesta kuude kaupa",
+      monthlyRowHint: "Täpsem, kui sul on kuuväärtused",
       sectionTitle: "Sisesta käsitsi",
       sectionHint: "Sisestage oma aastane tarbimine — vaadake elektriarvet või lepingut.",
     },
