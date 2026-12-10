@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Info, Zap } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,7 +52,6 @@ interface FuseStepProps {
 export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
   const { t } = useTranslation();
   const previousRef = useRef<{ custom: boolean; selectedId: string | null; customValue: string } | null>(null);
-  const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [editGrid, setEditGrid] = useState(false);
   const { locale } = useAppLocale();
   const location = useWizardStore((s) => s.location);
@@ -612,31 +611,6 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
       {/* Elcentral (US/CA busbar rule) — optional advanced details */}
       {getPvConnectionRules(countryCode).busbarBackfeedRule ? <PanelDetailsCard /> : null}
 
-      {/* ── Important to know: collapsed row ── */}
-      <div className="surface-light card-elevated rounded-3xl px-3.5 py-3">
-        <button
-          type="button"
-          aria-expanded={showDisclaimer}
-          onClick={() => setShowDisclaimer((open) => !open)}
-          className="flex w-full items-center gap-3 text-left"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-amber-700">
-            <Info className="size-[18px]" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-foreground">{t("fuse.disclaimerTitle")}</span>
-            <span className="block text-xs text-muted-foreground">{t("fuse.disclaimerHint")}</span>
-          </span>
-          <ChevronDown
-            className={`size-4 shrink-0 text-muted-foreground transition-transform ${showDisclaimer ? "rotate-180" : ""}`}
-          />
-        </button>
-        {showDisclaimer ? (
-          <p className="mt-3 border-t border-border pt-3 text-xs leading-relaxed whitespace-pre-line text-muted-foreground">
-            {t("fuse.disclaimer")}
-          </p>
-        ) : null}
-      </div>
     </StepShell>
   );
 }
