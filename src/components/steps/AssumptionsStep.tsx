@@ -25,7 +25,7 @@ import { selfConsumptionCapNoteKey } from "@/lib/self-consumption-cap-note";
 import { DAILY_WEIGHTS, type HourlyProfile } from "@/lib/calc/hourly-comparison";
 
 /** 24 bars (00–23) showing when the profile uses electricity. Display only. */
-function ProfileBars({ profile }: { profile: HourlyProfile }) {
+function ProfileBars({ profile, active }: { profile: HourlyProfile; active: boolean }) {
   const values = DAILY_WEIGHTS[profile];
   const max = Math.max(...values, 1);
   return (
@@ -34,7 +34,7 @@ function ProfileBars({ profile }: { profile: HourlyProfile }) {
         {values.map((value, hour) => (
           <span
             key={hour}
-            className="flex-1 rounded-t-[2px] bg-current opacity-60"
+            className={cn("flex-1 rounded-t-[2px]", active ? "bg-accent" : "bg-primary/30")}
             style={{ height: `${Math.max((value / max) * 100, 4)}%` }}
           />
         ))}
@@ -95,12 +95,12 @@ export function AssumptionsStep({ totalSteps, onBack, onSubmit, preparationError
   ];
 
   const scenarios: { id: PriceScenarioId; label: string; rateLabel: string | null }[] = [
-    { id: "flat", label: t("result.priceScenarioFlat"), rateLabel: "0 %/\u00e5r" },
-    { id: "cautious", label: t("result.priceScenarioCautious"), rateLabel: "+1 %/\u00e5r" },
-    { id: "normal", label: t("result.priceScenarioNormal"), rateLabel: "+2 %/\u00e5r" },
-{ id: "high", label: t("result.priceScenarioHigh"), rateLabel: "+3 %/\u00e5r" },
-    { id: "veryHigh", label: t("result.priceScenarioVeryHigh"), rateLabel: "+4 %/\u00e5r" },
-    { id: "extreme", label: t("result.priceScenarioExtreme"), rateLabel: "+5 %/\u00e5r" },
+    { id: "flat", label: t("result.priceScenarioFlat"), rateLabel: `0 % ${t("result.perYear")}` },
+    { id: "cautious", label: t("result.priceScenarioCautious"), rateLabel: `+1 % ${t("result.perYear")}` },
+    { id: "normal", label: t("result.priceScenarioNormal"), rateLabel: `+2 % ${t("result.perYear")}` },
+{ id: "high", label: t("result.priceScenarioHigh"), rateLabel: `+3 % ${t("result.perYear")}` },
+    { id: "veryHigh", label: t("result.priceScenarioVeryHigh"), rateLabel: `+4 % ${t("result.perYear")}` },
+    { id: "extreme", label: t("result.priceScenarioExtreme"), rateLabel: `+5 % ${t("result.perYear")}` },
     { id: "custom", label: t("result.priceScenarioCustom"), rateLabel: null },
   ];
 
@@ -135,7 +135,7 @@ export function AssumptionsStep({ totalSteps, onBack, onSubmit, preparationError
     (storedExportValue === null ? "standard-value" : "user-override");
 
   const priceSourceBadge = (source: "standard-value" | "user-override") => (
-    <span className="inline-flex items-center rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white/70">
+    <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
       {source === "user-override" ? t("result.userValueBadge") : t("result.standardValueBadge")}
     </span>
   );
@@ -148,14 +148,14 @@ export function AssumptionsStep({ totalSteps, onBack, onSubmit, preparationError
     <StepShell
       step={5}
       totalSteps={totalSteps}
-title={t("result.adjustAssumptions")}
+title={t("result.loadProfileQuestion")}
+      subtitle={t("result.selfConsumptionInfo")}
       onBack={onBack}
       footer={
         <div ref={footerRef}>
         {preparationError ? <p role="alert" className="mb-3 text-sm text-destructive">{preparationError}</p> : null}
         <Button
-className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
-          variant="cta"
+className="font-display h-12 w-full rounded-full text-[15px] font-bold"
           size="lg"
           disabled={Boolean(gridTooSmall) || !result}
           onClick={() => {
@@ -187,22 +187,46 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
         </div>
       ) : null}
 
-      {/* ── Card 1: self-consumption split ── */}
-      <div className="glass-primary space-y-2.5 rounded-[28px] px-4 py-4">
-        <div className="flex items-center justify-between gap-3">
-          <Label className="text-xs font-semibold text-white">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("result.loadProfileLabel")}>
+        {loadProfiles.map((profile) => {
+          const active = loadProfileClass === profile.id;
+          return (
+            <Button
+              key={profile.id}
+              type="button"
+              variant={active ? "default" : "secondary"}
+              aria-pressed={active}
+              onClick={() => {
+                setLoadProfileClass(profile.id);
+                if (isUserSetShare) resetSelfConsumptionShare();
+              }}
+              className={cn(
+                "block h-auto min-h-36 min-w-0 whitespace-normal rounded-2xl border px-3 py-3 text-left shadow-sm",
+                active ? "border-primary" : "border-border bg-card text-card-foreground hover:bg-muted",
+              )}
+            >
+              <span className="block min-h-9 text-[13px] font-bold leading-snug">{profile.label}</span>
+              <span className="block min-h-8 text-[10px] font-normal leading-snug opacity-75">{profile.help}</span>
+              <ProfileBars profile={profile.id} active={active} />
+            </Button>
+          );
+        })}
+      </div>
+      <p className="text-[11px] leading-snug text-muted-foreground">{t("result.loadProfileHelp")}</p>
+
+      <div className="card-elevated space-y-2.5 rounded-[28px] bg-card px-4 py-4">
+        <div className="text-center">
+          <Label className="justify-center text-xs font-semibold text-muted-foreground">
             {isUserSetShare ? t("result.adjustSplit") : t("result.selfConsumptionEstimatedLabel")}
           </Label>
-          <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-bold text-white">
-            {isUserSetShare ? "" : "\u2248 "}
-            {formatNumber(sharePercent, locale)} %
+          <p className="font-display mt-1 text-[2.75rem] leading-tight font-extrabold tabular-nums text-foreground" aria-live="polite">
+            {isUserSetShare ? "" : "≈ "}{formatNumber(sharePercent, locale)}
+            <span className="ml-1.5 text-xl font-bold text-muted-foreground">%</span>
+          </p>
+          <span className="text-[10px] font-medium text-muted-foreground">
+            {t(isUserSetShare ? "result.selfConsumptionModeManual" : "result.selfConsumptionModeAuto")}
           </span>
         </div>
-        <span className="inline-flex items-center rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white/70">
-          {isUserSetShare
-            ? t("result.selfConsumptionModeManual")
-            : t("result.selfConsumptionModeAuto")}
-        </span>
         <Slider
           className="py-1.5"
           min={0}
@@ -210,106 +234,68 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
           step={5}
           value={[sharePercent]}
           onValueChange={([value]) => setSelfConsumptionShare((value ?? 0) / 100)}
-          trackClassName="bg-white/25"
-          rangeClassName="bg-accent"
-          thumbClassName="border-accent bg-white"
+          trackClassName="bg-muted"
+          rangeClassName="bg-primary"
+          thumbClassName="border-primary bg-card"
         />
-        <p className="text-[11px] leading-snug text-white/60">
+        <p className="text-[11px] leading-snug text-muted-foreground">
           {isUserSetShare
             ? t("result.selfConsumptionManualHelp")
             : t("result.selfConsumptionEstimatedHelp")}
         </p>
         {isUserSetShare ? (
           <>
-            <button
+            <Button
+              variant="ghost"
               type="button"
-              className="text-[11px] font-medium text-accent underline underline-offset-2"
+              className="text-[11px] font-medium h-auto p-0 text-primary underline underline-offset-2"
               onClick={() => resetSelfConsumptionShare()}
             >
               {t("result.selfConsumptionResetAuto")}
-            </button>
-            <p className="text-[11px] leading-snug text-white/50">
+            </Button>
+            <p className="text-[11px] leading-snug text-muted-foreground">
               {t("result.selfConsumptionManualProfileNote")}
             </p>
           </>
         ) : null}
         {capNoteKey && result ? (
-          <p className="text-[11px] font-medium leading-snug text-white/85">
+          <p className="text-[11px] font-medium leading-snug text-foreground">
             {t(capNoteKey, {
               effective: formatNumber(result.presentation.selfConsumptionPercent, locale),
               requested: formatNumber(result.presentation.requestedSelfConsumptionPercent, locale),
             })}
           </p>
         ) : null}
-        <p className="text-[11px] leading-snug text-white/50">{t("result.shadingNotIncludedNote")}</p>
+
       </div>
 
 
-      {/* ── Card 2: load profile (standard adjustment of the modelled share) ── */}
-      <div className="glass-primary space-y-2.5 rounded-[28px] px-4 py-4">
-        <Label className="text-xs font-semibold text-white">
-          {t("result.loadProfileQuestion")}
-        </Label>
-        <div className="space-y-1.5">
-          {loadProfiles.map((profile) => {
-            const active = loadProfileClass === profile.id;
-            return (
-              <button
-                key={profile.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  setLoadProfileClass(profile.id);
-                  // The slider must follow the chosen profile: a manual share
-                  // would otherwise freeze the estimate on the old value.
-                  if (isUserSetShare) resetSelfConsumptionShare();
-                }}
-                className={cn(
-                  "w-full rounded-[16px] px-3 py-2 text-left transition-colors",
-                  active ? "chip-selected" : "chip-unselected",
-                )}
-              >
-                <span className="block text-[12px] font-semibold">{profile.label}</span>
-                <span
-                  className={cn(
-                    "mt-0.5 block text-[11px] leading-snug",
-                    active ? "opacity-80" : "text-brand-black/55",
-                  )}
-                >
-                  {profile.help}
-                </span>
-                <ProfileBars profile={profile.id} />
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-[11px] leading-snug text-white/60">{t("result.loadProfileHelp")}</p>
-        <p className="text-[11px] leading-snug text-white/50">{t("result.loadProfileNote")}</p>
-      </div>
+      <p className="px-1 text-[11px] leading-snug text-muted-foreground">{t("result.shadingNotIncludedNote")}</p>
 
       {/* ── Card 3: assumed prices ── */}
-      <div className="glass-primary space-y-3 rounded-[28px] px-4 py-4">
+      <div className="card-elevated space-y-3 rounded-[28px] bg-card px-4 py-4">
         <div className="relative">
-          <p className="text-xs font-semibold text-white">{t("result.assumedPrices")}</p>
-          <button
+          <p className="text-xs font-semibold text-foreground">{t("result.assumedPrices")}</p>
+          <Button
+              variant="ghost"
             type="button"
             onClick={() => setShowExportInfo((open) => !open)}
             aria-label={t("result.exportValueInfo")}
             aria-expanded={showExportInfo}
-            className="absolute top-0 right-0 flex size-6 items-center justify-center rounded-full text-white/80 transition-colors hover:text-white"
+            className="absolute top-0 right-0 flex size-6 p-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
           >
             <CircleAlert className="size-3.5" />
-          </button>
+          </Button>
         </div>
         {showExportInfo ? (
-          <p className="rounded-xl border border-white/15 bg-white/10 p-2.5 text-[11px] leading-relaxed text-white/70">
+          <p className="rounded-xl border border-border bg-muted p-2.5 text-[11px] leading-relaxed text-muted-foreground">
             {t("result.exportValueInfo")}
           </p>
         ) : null}
         <div className="grid gap-2.5 sm:grid-cols-2">
           <div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <Label htmlFor="self-value" className="text-[11px] text-white/70">
+              <Label htmlFor="self-value" className="text-[11px] text-muted-foreground">
                 {t("result.selfConsumedValueLabel", { currency })}
               </Label>
               {priceSourceBadge(selfConsumedSource)}
@@ -322,21 +308,22 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
               min={0}
               {...(maxPricePerKwh === null ? {} : { max: maxPricePerKwh })}
               decimals={4}
-              className="mt-1 h-9 rounded-full border-white/25 bg-white/15 text-white placeholder:text-white/50"
+              className="mt-1 h-9 rounded-full border-border bg-muted text-foreground placeholder:text-muted-foreground"
             />
             {selfConsumedSource === "user-override" ? (
-              <button
+              <Button
+              variant="ghost"
                 type="button"
-                className="mt-1 text-[11px] font-medium text-accent underline underline-offset-2"
+                className="mt-1 text-[11px] font-medium h-auto p-0 text-primary underline underline-offset-2"
                 onClick={() => setSelfConsumedValue(null)}
               >
                 {t("result.resetToStandard")}
-              </button>
+              </Button>
             ) : null}
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <Label htmlFor="export-value" className="text-[11px] text-white/70">
+              <Label htmlFor="export-value" className="text-[11px] text-muted-foreground">
                 {t("result.exportValueLabel", { currency })}
               </Label>
               {priceSourceBadge(exportSource)}
@@ -349,60 +336,62 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
               min={0}
               {...(maxPricePerKwh === null ? {} : { max: maxPricePerKwh })}
               decimals={4}
-              className="mt-1 h-9 rounded-full border-white/25 bg-white/15 text-white placeholder:text-white/50"
+              className="mt-1 h-9 rounded-full border-border bg-muted text-foreground placeholder:text-muted-foreground"
             />
             {exportSource === "user-override" ? (
-              <button
+              <Button
+              variant="ghost"
                 type="button"
-                className="mt-1 text-[11px] font-medium text-accent underline underline-offset-2"
+                className="mt-1 text-[11px] font-medium h-auto p-0 text-primary underline underline-offset-2"
                 onClick={() => setExportValue(null)}
               >
                 {t("result.resetToStandard")}
-              </button>
+              </Button>
             ) : null}
           </div>
         </div>
-<p className="text-[11px] leading-snug text-white/60">{t("result.standardValueHint")}</p>
+<p className="text-[11px] leading-snug text-muted-foreground">{t("result.standardValueHint")}</p>
       </div>
 
       {/* ── Card 4: electricity price development scenario ── */}
-      <div className="glass-primary space-y-2.5 rounded-[28px] px-4 py-4">
-        <p className="text-xs font-semibold text-white">{t("result.priceScenarioTitle")}</p>
+      <div className="card-elevated space-y-2.5 rounded-[28px] bg-card px-4 py-4">
+        <p className="text-xs font-semibold text-foreground">{t("result.priceScenarioTitle")}</p>
         <div className="flex flex-wrap gap-1.5">
           {scenarios.map((scenario) => {
             const active = priceScenario === scenario.id;
             return (
-              <button
+              <Button
+              variant="ghost"
                 key={scenario.id}
                 type="button"
                 onClick={() => setPriceScenario(scenario.id)}
                 aria-pressed={active}
                 className={cn(
-                  "rounded-[10px] px-3 py-1.5 text-[11px] font-semibold transition-colors",
+                  "h-auto rounded-[10px] px-3 py-1.5 text-[11px] font-semibold transition-colors",
                   active
-                    ? "chip-selected"
-                    : "chip-unselected",
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                    : "bg-muted text-foreground hover:bg-muted/80",
                 )}
               >
                 {scenario.label}
                 {scenario.rateLabel ? (
-                  <span className={cn("ml-1 font-normal", active ? "" : "text-brand-black/55")}>
+                  <span className={cn("ml-1 font-normal", active ? "" : "text-muted-foreground")}>
                     {scenario.rateLabel}
                   </span>
                 ) : null}
-              </button>
+              </Button>
             );
           })}
         </div>
         {priceScenario === "custom" ? (
           <div>
-            <Label htmlFor="custom-price-change" className="text-[11px] text-white/70">
+            <Label htmlFor="custom-price-change" className="text-[11px] text-muted-foreground">
               {t("result.priceScenarioCustomLabel")}
             </Label>
             <NumericField
               id="custom-price-change"
               locale={locale}
-              className="mt-1 h-9 rounded-full border-white/25 bg-white/15 text-white placeholder:text-white/50"
+              className="mt-1 h-9 rounded-full border-border bg-muted text-foreground placeholder:text-muted-foreground"
               value={customPriceChangePercent}
               allowNegative
               min={MIN_CUSTOM_PRICE_CHANGE_PERCENT}
@@ -412,21 +401,21 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
             />
           </div>
         ) : null}
-        <p className="text-[11px] leading-snug text-white/60">{t("result.priceScenarioHint")}</p>
+        <p className="text-[11px] leading-snug text-muted-foreground">{t("result.priceScenarioHint")}</p>
       </div>
 
       {/* ── Card 5: payback time ── */}
-      <div className="glass-primary space-y-2.5 rounded-[28px] px-4 py-4">
+      <div className="card-elevated space-y-2.5 rounded-[28px] bg-card px-4 py-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <Label className="text-xs font-semibold text-white">{t("result.paybackTitle")}</Label>
-            <p className="mt-0.5 text-[11px] leading-snug text-white/70">
+            <Label className="text-xs font-semibold text-foreground">{t("result.paybackTitle")}</Label>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
               {t("result.paybackSubtitle")}
             </p>
           </div>
-          <span className="whitespace-nowrap text-3xl font-extrabold leading-none tracking-tight text-white">
+          <span className="whitespace-nowrap font-display text-3xl font-extrabold leading-none tracking-normal text-foreground">
             {formatNumber(paybackYears, locale)}
-            <span className="ml-1 text-sm font-semibold text-white/60">
+            <span className="ml-1 text-sm font-semibold text-muted-foreground">
               {t("result.paybackYearsUnit")}
             </span>
           </span>
@@ -438,11 +427,11 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
           step={1}
           value={[paybackYears]}
           onValueChange={([value]) => setAcceptedPaybackYears(value ?? MIN_PAYBACK_YEARS)}
-          trackClassName="bg-white/25"
-          rangeClassName="bg-accent"
-          thumbClassName="border-accent bg-white"
+          trackClassName="bg-muted"
+          rangeClassName="bg-primary"
+          thumbClassName="border-primary bg-card"
         />
-        <div className="flex justify-between text-[10px] text-white/60">
+        <div className="flex justify-between text-[10px] text-muted-foreground">
           <span>{t("result.paybackYears", { years: MIN_PAYBACK_YEARS })}</span>
           <span>{t("result.paybackYears", { years: MAX_PAYBACK_YEARS })}</span>
         </div>
