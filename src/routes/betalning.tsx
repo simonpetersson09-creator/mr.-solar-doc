@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Check, Crown, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Crown, Loader2, Lock, ShieldCheck, Sun } from "lucide-react";
+import { useCalculationStore } from "@/state/calculation-store";
+import { readCalculationSnapshot } from "@/lib/calculation-snapshot";
+import { formatDecimal } from "@/lib/format";
+import { useAppLocale } from "@/hooks/use-app-locale";
 import { Button } from "@/components/ui/button";
 import { haptic, isAndroidApp } from "@/services/native-service";
 import { storeTextKey } from "@/i18n/android-store";
@@ -56,6 +60,11 @@ function PaywallPage() {
   const rememberToken = usePurchaseStore((s) => s.rememberToken);
   const premium = usePremium();
   const unclaimedUnlock = usePurchaseStore((s) => s.unclaimedUnlock);
+  const { locale } = useAppLocale();
+  // Free preview: only the recommended system size is shown before purchase.
+  // Everything else on the result page stays locked until the unlock is verified.
+  const storedPreview = useCalculationStore((s) => (pending ? s.items[pending.id] : undefined));
+  const preview = storedPreview?.snapshot ? (readCalculationSnapshot(storedPreview.snapshot)?.result ?? null) : null;
   const [phase, setPhase] = useState<Phase>("idle");
   const [choice, setChoice] = useState<Choice | null>(null);
   /** Re-runs verification for a purchase Apple has not propagated yet. */
@@ -349,6 +358,37 @@ function PaywallPage() {
           <p className="rounded-2xl bg-card px-4 py-3 text-sm text-foreground shadow-sm">
             {t("paywall.reportInEnglish")}
           </p>
+        ) : null}
+
+        {preview ? (
+          <section className="glass-primary surface-strong rounded-3xl p-5 text-primary-foreground">
+            <h2 className="flex items-center justify-center gap-2 text-center text-sm font-semibold text-white">
+              <Sun className="size-4" /> {t("result.recommendedArray")}
+            </h2>
+            <div className="mt-2.5 rounded-2xl bg-white/10 p-3 text-center">
+              <p className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+                {t("result.panelPowerLabel")}
+              </p>
+              <p className="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums">
+                {formatDecimal(preview.installedKwp, locale)}{" "}
+                <span className="text-base font-semibold text-white/80">kWp</span>
+              </p>
+              <p className="text-[11px] text-white/60">
+                {t("result.panelCount", { count: preview.panelCount })}
+              </p>
+            </div>
+            <div className="mt-2.5 grid gap-2" aria-label={t("result.locked")}>
+              {(["sectionProduction", "sectionYourSolar", "sectionEconomy"] as const).map((key) => (
+                <div key={key} className="flex items-center justify-between gap-3 rounded-2xl bg-white/10 px-3 py-2.5">
+                  <span className="min-w-0 text-sm font-semibold text-white">{t(`result.${key}`)}</span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    <span aria-hidden="true" className="h-3 w-16 rounded-full bg-white/30 blur-[3px]" />
+                    <Lock className="size-4 text-white/80" />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
         ) : null}
 
         {/* Option 1 — one calculation */}
