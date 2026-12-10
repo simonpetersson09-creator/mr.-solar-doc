@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, FileText, Sun, Timer } from "lucide-react";
+import { ArrowRight, BarChart3, Sun, Timer } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Fragment, type ReactNode } from "react";
@@ -36,15 +36,9 @@ interface PointDef {
 }
 
 const POINTS: PointDef[] = [
-  { icon: Sun, titleKey: "welcome.point1Title", bodyKey: "welcome.point1Body" },
-  { icon: BarChart3, titleKey: "welcome.point2Title", bodyKey: "welcome.point2Body" },
-  {
-    icon: Timer,
-    titleKey: "welcome.point3Title",
-    bodyKey: "welcome.point3Body",
-    highlight: true,
-  },
-  { icon: FileText, titleKey: "welcome.point4Title", bodyKey: "welcome.point4Body" },
+  { icon: Sun, titleKey: "welcome.short1Title", bodyKey: "welcome.short1Body" },
+  { icon: BarChart3, titleKey: "welcome.short2Title", bodyKey: "welcome.short2Body" },
+  { icon: Timer, titleKey: "welcome.short3Title", bodyKey: "welcome.short3Body" },
 ];
 
 /**
@@ -63,26 +57,7 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
   const DEV = import.meta.env.DEV;
   const unlockPrice = store.unlock ?? (DEV ? "49 kr" : null);
   const premiumPrice = store.premium ?? (DEV ? "199 kr" : null);
-  // Prominent price card rows, so the cost is visible before the wizard — not
-  // first on the paywall. Reuses existing paywall strings (already translated).
-  const priceRows = [
-    unlockPrice
-      ? {
-          title: t("paywall.single.title"),
-          desc: t("paywall.oneTime"),
-          price: unlockPrice,
-          key: "unlock",
-        }
-      : null,
-    premiumPrice
-      ? {
-          title: t("paywall.premium.title"),
-          desc: t("paywall.premium.body"),
-          price: t("paywall.premium.price", { price: premiumPrice }),
-          key: "premium",
-        }
-      : null,
-  ].filter(Boolean) as { title: string; desc: string; price: string; key: string }[];
+
 
 
   return (
@@ -96,18 +71,19 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
             src={brandIcon}
             alt=""
             aria-hidden="true"
-            className="w-32 select-none drop-shadow-sm sm:w-36"
+            className="w-16 select-none drop-shadow-sm sm:w-36"
             draggable={false}
           />
         </div>
 
         <section className="mt-4 text-center">
-          <h1 className="font-display text-lg font-bold leading-tight tracking-tight">
+          <h1 className="font-display text-sm font-bold opacity-80 leading-tight tracking-tight">
             {t("welcome.title")}
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm font-semibold leading-snug">
-            {t("welcome.subtitle")}
+          <p className="mx-auto mt-2 max-w-md font-display text-xl font-bold leading-tight">
+            {t("welcome.promise")}
           </p>
+          <p className="mt-1 text-xs font-medium opacity-70">{t("welcome.duration")}</p>
           <span className="mx-auto mt-3 inline-flex items-center gap-1.5 rounded-full border border-brand-black/30 bg-brand-black/5 px-3 py-1 text-[11px] font-bold tracking-tight">
             <Sun className="size-3 shrink-0 opacity-70" strokeWidth={2} aria-hidden="true" />
             {t("welcome.capacityNote")}
@@ -155,23 +131,13 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
 
         <div className="min-h-6 flex-1" />
 
-        {priceRows.length > 0 && (
-          <div className="mt-4 rounded-2xl border-2 border-brand-black/80 bg-brand-black/5 p-4">
-            <div className={priceRows.length > 1 ? "divide-y divide-brand-black/20" : undefined}>
-              {priceRows.map((row) => (
-                <div
-                  key={row.key}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-1.5 first:pt-0 last:pb-0"
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold leading-tight">{row.title}</p>
-                    <p className="mt-0.5 text-[11px] font-medium leading-snug opacity-80">{row.desc}</p>
-                  </div>
-                  <p className="text-right text-sm font-bold whitespace-nowrap">{row.price}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        {unlockPrice && premiumPrice && (
+          <p className="text-center text-xs font-medium opacity-70">
+            {t("welcome.priceLine", {
+              unlock: unlockPrice,
+              premium: t("paywall.premium.price", { price: premiumPrice }),
+            })}
+          </p>
         )}
         <button
           type="button"
@@ -179,7 +145,7 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
             void haptic("light");
             onStart();
           }}
-          className="cta-primary mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[24px] text-base font-bold shadow-cta transition-transform active:translate-y-px"
+          className="mt-2 flex h-12 shrink-0 bg-brand-black text-brand-yellow w-full items-center justify-center gap-2 rounded-[24px] text-base font-bold shadow-cta transition-transform active:translate-y-px"
         >
           {t("welcome.cta")}
           <ArrowRight className="size-4 rtl:-scale-x-100" />
