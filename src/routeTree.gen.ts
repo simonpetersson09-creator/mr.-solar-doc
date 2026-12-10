@@ -16,6 +16,7 @@ import { Route as HistorikRouteImport } from './routes/historik'
 import { Route as InstallningarRouteImport } from './routes/installningar'
 import { Route as IntegritetspolicyRouteImport } from './routes/integritetspolicy'
 import { Route as ResultatRouteImport } from './routes/resultat'
+import { Route as ValkommenRouteImport } from './routes/valkommen'
 import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 import { Route as ApiPublicGeocodeRouteImport } from './routes/api/public/geocode'
 import { Route as ApiPublicPurchaseRouteImport } from './routes/api/public/purchase'
@@ -57,6 +58,11 @@ const ResultatRoute = ResultatRouteImport.update({
   path: '/resultat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ValkommenRoute = ValkommenRouteImport.update({
+  id: '/valkommen',
+  path: '/valkommen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
   id: '/api/public/events',
   path: '/api/public/events',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/installningar': typeof InstallningarRoute
   '/integritetspolicy': typeof IntegritetspolicyRoute
   '/resultat': typeof ResultatRoute
+  '/valkommen': typeof ValkommenRoute
   '/api/public/events': typeof ApiPublicEventsRoute
   '/api/public/geocode': typeof ApiPublicGeocodeRoute
   '/api/public/purchase': typeof ApiPublicPurchaseRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/installningar': typeof InstallningarRoute
   '/integritetspolicy': typeof IntegritetspolicyRoute
   '/resultat': typeof ResultatRoute
+  '/valkommen': typeof ValkommenRoute
   '/api/public/events': typeof ApiPublicEventsRoute
   '/api/public/geocode': typeof ApiPublicGeocodeRoute
   '/api/public/purchase': typeof ApiPublicPurchaseRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/installningar': typeof InstallningarRoute
   '/integritetspolicy': typeof IntegritetspolicyRoute
   '/resultat': typeof ResultatRoute
+  '/valkommen': typeof ValkommenRoute
   '/api/public/events': typeof ApiPublicEventsRoute
   '/api/public/geocode': typeof ApiPublicGeocodeRoute
   '/api/public/purchase': typeof ApiPublicPurchaseRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/installningar'
     | '/integritetspolicy'
     | '/resultat'
+    | '/valkommen'
     | '/api/public/events'
     | '/api/public/geocode'
     | '/api/public/purchase'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/installningar'
     | '/integritetspolicy'
     | '/resultat'
+    | '/valkommen'
     | '/api/public/events'
     | '/api/public/geocode'
     | '/api/public/purchase'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/installningar'
     | '/integritetspolicy'
     | '/resultat'
+    | '/valkommen'
     | '/api/public/events'
     | '/api/public/geocode'
     | '/api/public/purchase'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   InstallningarRoute: typeof InstallningarRoute
   IntegritetspolicyRoute: typeof IntegritetspolicyRoute
   ResultatRoute: typeof ResultatRoute
+  ValkommenRoute: typeof ValkommenRoute
   ApiPublicEventsRoute: typeof ApiPublicEventsRoute
   ApiPublicGeocodeRoute: typeof ApiPublicGeocodeRoute
   ApiPublicPurchaseRoute: typeof ApiPublicPurchaseRoute
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResultatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/valkommen': {
+      id: '/valkommen'
+      path: '/valkommen'
+      fullPath: '/valkommen'
+      preLoaderRoute: typeof ValkommenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/events': {
       id: '/api/public/events'
       path: '/api/public/events'
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallningarRoute: InstallningarRoute,
   IntegritetspolicyRoute: IntegritetspolicyRoute,
   ResultatRoute: ResultatRoute,
+  ValkommenRoute: ValkommenRoute,
   ApiPublicEventsRoute: ApiPublicEventsRoute,
   ApiPublicGeocodeRoute: ApiPublicGeocodeRoute,
   ApiPublicPurchaseRoute: ApiPublicPurchaseRoute,
