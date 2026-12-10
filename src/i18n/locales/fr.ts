@@ -71,6 +71,10 @@ export const fr = {
     stepOf: "Étape {{current}} sur {{total}}",
   },
   address: {
+    positionError: "Impossible de confirmer cet emplacement. Vérifiez votre connexion Internet et réessayez, ou choisissez une adresse dans les résultats.",
+    selectResult: "Sélectionnez une adresse dans les résultats pour confirmer l'emplacement.",
+    preparationError: "Impossible de préparer votre rapport. Vos réponses sont enregistrées. Vérifiez votre connexion Internet et réessayez.",
+    preparationTimeout: "La préparation du rapport a pris trop de temps. Vos réponses sont enregistrées. Vérifiez votre connexion Internet et réessayez.",
     title: "Où se trouve la propriété ?",
     subtitle: "Recherchez votre adresse ou touchez directement la carte.",
     placeholder: "Rechercher une adresse, ex. Rue Principale 1, Genève",

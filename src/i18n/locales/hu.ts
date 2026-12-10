@@ -69,6 +69,10 @@ export const hu = {
     stepOf: "{{current}}. lépés / {{total}}",
   },
   address: {
+    positionError: "Nem sikerült megerősíteni a helyszínt. Ellenőrizd az internetkapcsolatot, és próbáld újra, vagy válassz címet a találatok közül.",
+    selectResult: "Válassz egy címet a keresési találatok közül a helyszín megerősítéséhez.",
+    preparationError: "Nem sikerült elkészíteni a jelentést. A válaszaid elmentve maradtak. Ellenőrizd az internetkapcsolatot, és próbáld újra.",
+    preparationTimeout: "Túl sokáig tartott a jelentés elkészítése. A válaszaid elmentve maradtak. Ellenőrizd az internetkapcsolatot, és próbáld újra.",
     title: "Hol található az ingatlan?",
     subtitle: "Keresse meg a címét, vagy koppintson a térképre.",
     placeholder: "Cím keresése, pl. Fő utca 1.",

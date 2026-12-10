@@ -68,6 +68,10 @@ export const sr = {
     stepOf: "Корак {{current}} од {{total}}",
   },
   address: {
+    positionError: "Nismo mogli da potvrdimo ovu lokaciju. Proverite internet vezu i pokušajte ponovo ili izaberite adresu iz rezultata.",
+    selectResult: "Izaberite adresu iz rezultata pretrage da biste potvrdili lokaciju.",
+    preparationError: "Nismo mogli da pripremimo izveštaj. Vaši odgovori su sačuvani. Proverite internet vezu i pokušajte ponovo.",
+    preparationTimeout: "Priprema izveštaja je trajala predugo. Vaši odgovori su sačuvani. Proverite internet vezu i pokušajte ponovo.",
     title: "Где се налази некретнина?",
     subtitle: "Претражите своју адресу или додирните мапу директно.",
     placeholder: "Претражите адресу, нпр. Кнез Михаилова 1",

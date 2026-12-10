@@ -69,6 +69,10 @@ export const hr = {
     stepOf: "Korak {{current}} od {{total}}",
   },
   address: {
+    positionError: "Nismo mogli potvrditi ovu lokaciju. Provjerite internetsku vezu i pokušajte ponovno ili odaberite adresu iz rezultata.",
+    selectResult: "Odaberite adresu iz rezultata pretraživanja za potvrdu lokacije.",
+    preparationError: "Nismo mogli pripremiti izvješće. Vaši su odgovori spremljeni. Provjerite internetsku vezu i pokušajte ponovno.",
+    preparationTimeout: "Priprema izvješća trajala je predugo. Vaši su odgovori spremljeni. Provjerite internetsku vezu i pokušajte ponovno.",
     title: "Gdje se nalazi nekretnina?",
     subtitle: "Pretražite svoju adresu ili dodirnite izravno na karti.",
     placeholder: "Pretraži adresu, npr. Ulica 1",

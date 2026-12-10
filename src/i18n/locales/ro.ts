@@ -69,6 +69,10 @@ export const ro = {
     stepOf: "Pasul {{current}} din {{total}}",
   },
   address: {
+    positionError: "Nu am putut confirma această locație. Verifică conexiunea la internet și încearcă din nou sau alege o adresă din rezultate.",
+    selectResult: "Selectează o adresă din rezultatele căutării pentru a confirma locația.",
+    preparationError: "Nu am putut pregăti raportul. Răspunsurile tale sunt salvate. Verifică conexiunea la internet și încearcă din nou.",
+    preparationTimeout: "Pregătirea raportului a durat prea mult. Răspunsurile tale sunt salvate. Verifică conexiunea la internet și încearcă din nou.",
     title: "Unde este situată proprietatea?",
     subtitle: "Caută adresa ta sau atinge direct harta.",
     placeholder: "Caută adresa, ex. Strada Principală 1",

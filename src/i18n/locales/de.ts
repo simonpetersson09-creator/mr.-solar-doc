@@ -70,6 +70,10 @@ export const de = {
     stepOf: "Schritt {{current}} von {{total}}",
   },
   address: {
+    positionError: "Der Standort konnte nicht bestätigt werden. Prüfe deine Internetverbindung und versuche es erneut, oder wähle eine Adresse aus den Suchergebnissen.",
+    selectResult: "Wähle eine Adresse aus den Suchergebnissen, um den Standort zu bestätigen.",
+    preparationError: "Dein Bericht konnte nicht vorbereitet werden. Deine Angaben sind gespeichert. Prüfe deine Internetverbindung und versuche es erneut.",
+    preparationTimeout: "Das Vorbereiten des Berichts hat zu lange gedauert. Deine Angaben sind gespeichert. Prüfe deine Internetverbindung und versuche es erneut.",
     title: "Wo befindet sich die Immobilie?",
     subtitle: "Suchen Sie Ihre Adresse oder tippen Sie direkt auf die Karte.",
     placeholder: "Adresse suchen, z.B. Hauptstraße 1, Berlin",

@@ -69,6 +69,10 @@ export const sk = {
     stepOf: "Krok {{current}} z {{total}}",
   },
   address: {
+    positionError: "Polohu sa nepodarilo potvrdiť. Skontrolujte pripojenie na internet a skúste to znova, alebo vyberte adresu z výsledkov.",
+    selectResult: "Vyberte adresu z výsledkov vyhľadávania na potvrdenie polohy.",
+    preparationError: "Správu sa nepodarilo pripraviť. Vaše odpovede sú uložené. Skontrolujte pripojenie na internet a skúste to znova.",
+    preparationTimeout: "Príprava správy trvala príliš dlho. Vaše odpovede sú uložené. Skontrolujte pripojenie na internet a skúste to znova.",
     title: "Kde sa nehnuteľnosť nachádza?",
     subtitle: "Vyhľadajte svoju adresu alebo ťuknite priamo na mapu.",
     placeholder: "Vyhľadajte adresu, napr. Hlavná 1, Bratislava",

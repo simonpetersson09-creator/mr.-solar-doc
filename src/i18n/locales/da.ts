@@ -69,6 +69,10 @@ export const da = {
     stepOf: "Trin {{current}} af {{total}}",
   },
   address: {
+    positionError: "Placeringen kunne ikke bekræftes. Tjek din internetforbindelse og prøv igen, eller vælg en adresse fra søgeresultaterne.",
+    selectResult: "Vælg en adresse i søgeresultaterne for at bekræfte placeringen.",
+    preparationError: "Rapporten kunne ikke klargøres. Dine svar er gemt. Tjek din internetforbindelse og prøv igen.",
+    preparationTimeout: "Det tog for lang tid at klargøre rapporten. Dine svar er gemt. Tjek din internetforbindelse og prøv igen.",
     title: "Hvor ligger ejendommen?",
     subtitle: "Søg din adresse, eller tryk direkte på kortet.",
     placeholder: "Søg adresse, f.eks. Hovedgaden 1, Aarhus",

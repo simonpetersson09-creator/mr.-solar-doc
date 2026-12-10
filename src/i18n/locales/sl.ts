@@ -67,6 +67,10 @@ export const sl = {
     stepOf: "Korak {{current}} od {{total}}",
   },
   address: {
+    positionError: "Lokacije ni bilo mogoče potrditi. Preverite internetno povezavo in poskusite znova ali izberite naslov iz rezultatov.",
+    selectResult: "Izberite naslov iz rezultatov iskanja za potrditev lokacije.",
+    preparationError: "Poročila ni bilo mogoče pripraviti. Vaši odgovori so shranjeni. Preverite internetno povezavo in poskusite znova.",
+    preparationTimeout: "Priprava poročila je trajala predolgo. Vaši odgovori so shranjeni. Preverite internetno povezavo in poskusite znova.",
     title: "Kje se nahaja nepremičnina?",
     subtitle: "Poiščite svoj naslov ali se dotaknite zemljevida.",
     placeholder: "Poiščite naslov, npr. Ulica svobode 1, Ljubljana",

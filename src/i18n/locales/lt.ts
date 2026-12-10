@@ -69,6 +69,10 @@ export const lt = {
     stepOf: "Žingsnis {{current}} iš {{total}}",
   },
   address: {
+    positionError: "Nepavyko patvirtinti šios vietos. Patikrinkite interneto ryšį ir bandykite dar kartą arba pasirinkite adresą iš rezultatų.",
+    selectResult: "Pasirinkite adresą iš paieškos rezultatų, kad patvirtintumėte vietą.",
+    preparationError: "Nepavyko paruošti ataskaitos. Jūsų atsakymai išsaugoti. Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    preparationTimeout: "Ataskaitos ruošimas užtruko per ilgai. Jūsų atsakymai išsaugoti. Patikrinkite interneto ryšį ir bandykite dar kartą.",
     title: "Kur yra nekilnojamasis turtas?",
     subtitle: "Ieškokite adreso arba palieskite tiesiai žemėlapyje.",
     placeholder: "Ieškoti adreso, pvz., Didžioji g. 1, Vilnius",

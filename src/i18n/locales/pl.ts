@@ -69,6 +69,10 @@ export const pl = {
     stepOf: "Krok {{current}} z {{total}}",
   },
   address: {
+    positionError: "Nie udało się potwierdzić tej lokalizacji. Sprawdź połączenie z internetem i spróbuj ponownie lub wybierz adres z wyników wyszukiwania.",
+    selectResult: "Wybierz adres z wyników wyszukiwania, aby potwierdzić lokalizację.",
+    preparationError: "Nie udało się przygotować raportu. Twoje odpowiedzi są zapisane. Sprawdź połączenie z internetem i spróbuj ponownie.",
+    preparationTimeout: "Przygotowanie raportu trwało zbyt długo. Twoje odpowiedzi są zapisane. Sprawdź połączenie z internetem i spróbuj ponownie.",
     title: "Gdzie znajduje się nieruchomość?",
     subtitle: "Wyszukaj swój adres lub wskaż bezpośrednio na mapie.",
     placeholder: "Szukaj adresu, np. Storgatan 1, Uppsala",

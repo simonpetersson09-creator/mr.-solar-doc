@@ -108,6 +108,10 @@ if (!i18n.isInitialized) {
     interpolation: { escapeValue: false },
     returnObjects: true,
   });
+} else {
+  for (const [language, bundle] of Object.entries(resources)) {
+    i18n.addResourceBundle(language, "translation", bundle.translation, true, true);
+  }
 }
 
 for (const [language, hourly] of Object.entries(hourlyTranslations)) {

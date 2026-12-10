@@ -69,6 +69,10 @@ export const no = {
     stepOf: "Steg {{current}} av {{total}}",
   },
   address: {
+    positionError: "Kunne ikke bekrefte plasseringen. Sjekk internettforbindelsen og prøv igjen, eller velg en adresse fra søkeresultatene.",
+    selectResult: "Velg en adresse i søkeresultatene for å bekrefte plasseringen.",
+    preparationError: "Rapporten kunne ikke klargjøres. Svarene dine er lagret. Sjekk internettforbindelsen og prøv igjen.",
+    preparationTimeout: "Det tok for lang tid å klargjøre rapporten. Svarene dine er lagret. Sjekk internettforbindelsen og prøv igjen.",
     title: "Hvor ligger eiendommen?",
     subtitle: "Søk etter adressen din eller trykk direkte på kartet.",
     placeholder: "Søk etter adresse, f.eks. Storgata 1",

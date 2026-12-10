@@ -69,6 +69,10 @@ export const et = {
     stepOf: "Samm {{current}} / {{total}}",
   },
   address: {
+    positionError: "Asukohta ei saanud kinnitada. Kontrolli internetiühendust ja proovi uuesti või vali aadress otsingutulemustest.",
+    selectResult: "Vali asukoha kinnitamiseks aadress otsingutulemustest.",
+    preparationError: "Raportit ei saanud ette valmistada. Sinu vastused on salvestatud. Kontrolli internetiühendust ja proovi uuesti.",
+    preparationTimeout: "Raporti ettevalmistamine võttis liiga kaua aega. Sinu vastused on salvestatud. Kontrolli internetiühendust ja proovi uuesti.",
     title: "Kus kinnistu asub?",
     subtitle: "Otsi oma aadressi või puuduta otse kaardil.",
     placeholder: "Otsi aadressi, nt. Pikk 10, Tallinn",

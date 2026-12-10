@@ -69,6 +69,10 @@ export const cs = {
     stepOf: "Krok {{current}} z {{total}}",
   },
   address: {
+    positionError: "Polohu se nepodařilo potvrdit. Zkontrolujte připojení k internetu a zkuste to znovu, nebo vyberte adresu z výsledků.",
+    selectResult: "Vyberte adresu z výsledků vyhledávání pro potvrzení polohy.",
+    preparationError: "Zprávu se nepodařilo připravit. Vaše odpovědi jsou uloženy. Zkontrolujte připojení k internetu a zkuste to znovu.",
+    preparationTimeout: "Příprava zprávy trvala příliš dlouho. Vaše odpovědi jsou uloženy. Zkontrolujte připojení k internetu a zkuste to znovu.",
     title: "Kde se nemovitost nachází?",
     subtitle: "Vyhledejte svou adresu nebo klepněte přímo na mapu.",
     placeholder: "Vyhledejte adresu, např. Dlouhá 1, Praha",

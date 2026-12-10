@@ -69,6 +69,10 @@ export const lv = {
     stepOf: "Solis {{current}} no {{total}}",
   },
   address: {
+    positionError: "Neizdevās apstiprināt šo atrašanās vietu. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz vai izvēlieties adresi no rezultātiem.",
+    selectResult: "Izvēlieties adresi no meklēšanas rezultātiem, lai apstiprinātu atrašanās vietu.",
+    preparationError: "Neizdevās sagatavot pārskatu. Jūsu atbildes ir saglabātas. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
+    preparationTimeout: "Pārskata sagatavošana aizņēma pārāk ilgu laiku. Jūsu atbildes ir saglabātas. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
     title: "Kur atrodas īpašums?",
     subtitle: "Meklējiet savu adresi vai nospiediet tieši uz kartes.",
     placeholder: "Meklēt adresi, piemēram, Storgatan 1, Uppsala",

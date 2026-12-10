@@ -69,6 +69,10 @@ export const tr = {
     stepOf: "Adım {{current}} / {{total}}",
   },
   address: {
+    positionError: "Bu konum doğrulanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin veya arama sonuçlarından bir adres seçin.",
+    selectResult: "Konumu doğrulamak için arama sonuçlarından bir adres seçin.",
+    preparationError: "Raporunuz hazırlanamadı. Yanıtlarınız kaydedildi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+    preparationTimeout: "Raporun hazırlanması çok uzun sürdü. Yanıtlarınız kaydedildi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
     title: "Mülk nerede?",
     subtitle: "Adresinizi arayın veya doğrudan haritaya dokunun.",
     placeholder: "Adres ara, örn. Atatürk Caddesi 1",

@@ -69,6 +69,10 @@ export const it = {
     stepOf: "Passo {{current}} di {{total}}",
   },
   address: {
+    positionError: "Impossibile confermare questa posizione. Controlla la connessione Internet e riprova, oppure seleziona un indirizzo dai risultati.",
+    selectResult: "Seleziona un indirizzo dai risultati di ricerca per confermare la posizione.",
+    preparationError: "Impossibile preparare il report. Le tue risposte sono salvate. Controlla la connessione Internet e riprova.",
+    preparationTimeout: "La preparazione del report ha richiesto troppo tempo. Le tue risposte sono salvate. Controlla la connessione Internet e riprova.",
     title: "Dove si trova l'immobile?",
     subtitle: "Cerca il tuo indirizzo o tocca direttamente sulla mappa.",
     placeholder: "Cerca indirizzo, es. Via Roma 1, Milano",

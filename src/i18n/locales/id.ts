@@ -66,6 +66,10 @@ export const id = {
     stepOf: "Langkah {{current}} dari {{total}}",
   },
   address: {
+    positionError: "Lokasi ini tidak dapat dikonfirmasi. Periksa koneksi internet Anda lalu coba lagi, atau pilih alamat dari hasil pencarian.",
+    selectResult: "Pilih alamat dari hasil pencarian untuk mengonfirmasi lokasi.",
+    preparationError: "Laporan Anda tidak dapat disiapkan. Jawaban Anda tersimpan. Periksa koneksi internet Anda lalu coba lagi.",
+    preparationTimeout: "Menyiapkan laporan memakan waktu terlalu lama. Jawaban Anda tersimpan. Periksa koneksi internet Anda lalu coba lagi.",
     title: "Di mana properti ini?",
     subtitle: "Cari alamat Anda atau ketuk langsung pada peta.",
     placeholder: "Cari alamat, mis. Jalan Utama 1",

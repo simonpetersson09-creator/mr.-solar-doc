@@ -68,6 +68,10 @@ export const fi = {
     stepOf: "Vaihe {{current}} / {{total}}",
   },
   address: {
+    positionError: "Sijaintia ei voitu vahvistaa. Tarkista internetyhteys ja yritä uudelleen, tai valitse osoite hakutuloksista.",
+    selectResult: "Valitse osoite hakutuloksista vahvistaaksesi sijainnin.",
+    preparationError: "Raporttia ei voitu valmistella. Vastauksesi on tallennettu. Tarkista internetyhteys ja yritä uudelleen.",
+    preparationTimeout: "Raportin valmistelu kesti liian kauan. Vastauksesi on tallennettu. Tarkista internetyhteys ja yritä uudelleen.",
     title: "Missä kiinteistö sijaitsee?",
     subtitle: "Hae osoitetta tai napauta suoraan karttaa.",
     placeholder: "Hae osoitetta, esim. Keskuskatu 1, Helsinki",

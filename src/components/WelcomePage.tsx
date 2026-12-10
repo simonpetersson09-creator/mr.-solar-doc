@@ -50,9 +50,9 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
   return (
     <div className="surface-sun flex h-dvh max-h-dvh flex-col overflow-hidden text-foreground">
       <main className="scrollbar-hidden pt-safe pb-safe mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-5">
-        <header className="flex items-center justify-between pt-2">
+        <header className="flex items-center justify-between pt-1">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-brand-black/10 bg-brand-yellow p-1 shadow-xs">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-brand-black/10 bg-brand-yellow p-1 shadow-xs">
               <img
                 src={brandIcon}
                 alt=""
@@ -61,61 +61,61 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
                 draggable={false}
               />
             </div>
-            <span className="font-display text-base font-bold tracking-tight text-foreground">
+            <span className="font-display text-[15px] font-bold tracking-tight text-foreground">
               {t("welcome.title")}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/85 px-3 py-1 text-xs font-semibold text-muted-foreground shadow-2xs">
-            <Clock className="size-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card/85 px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground shadow-2xs">
+            <Clock className="size-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
             {t("welcome.timeEstimate")}
           </span>
         </header>
 
-        <section className="mt-5 text-start">
-          <h1 className="font-display text-[1.9rem] font-extrabold leading-[1.08] tracking-tight text-foreground">
+        <section className="mt-3.5 text-start">
+          <h1 className="font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-tight text-foreground">
             {t("welcome.headline")}
           </h1>
-          <p className="mt-2.5 text-sm font-medium leading-relaxed text-muted-foreground">
+          <p className="mt-1.5 text-[13px] font-medium leading-snug text-muted-foreground">
             {t("welcome.lead")}
           </p>
         </section>
 
         <section
           aria-label={t("welcome.previewEyebrow")}
-          className="glass-primary relative mt-5 overflow-hidden rounded-[22px] p-4"
+          className="glass-primary relative mt-3.5 overflow-hidden rounded-2xl p-3.5"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-10 -end-8 size-32 rounded-full bg-surface-cream/35"
           />
-          <p className="relative text-[10.5px] font-bold uppercase tracking-[0.08em] text-brand-black/65">
+          <p className="relative text-[10px] font-bold uppercase tracking-[0.08em] text-brand-black/65">
             {t("welcome.previewEyebrow")}
           </p>
-          <div className="relative mt-2.5 grid grid-cols-[1.15fr_1fr] gap-2.5">
-            <div className="rounded-2xl border border-brand-black/10 bg-surface-cream/75 px-3 py-2.5 text-start">
+          <div className="relative mt-2 grid grid-cols-[1.15fr_1fr] gap-2">
+            <div className="rounded-xl border border-brand-black/10 bg-surface-cream/75 px-2.5 py-2 text-start">
               <p className="text-[11px] font-semibold text-brand-black/65">
                 {t("welcome.previewMaxLabel")}
               </p>
-              <p className="font-display mt-0.5 text-[1.35rem] font-extrabold leading-tight tracking-tight text-brand-black">
+              <p className="font-display mt-0.5 text-[1.2rem] font-extrabold leading-tight tracking-tight text-brand-black">
                 {t("welcome.previewMaxValue")}
               </p>
-              <p className="mt-0.5 text-[11px] font-medium text-brand-black/60">
+              <p className="mt-0.5 text-[10.5px] font-medium text-brand-black/60">
                 {t("welcome.previewMaxSub")}
               </p>
             </div>
-            <div className="rounded-2xl border border-brand-black/10 bg-surface-cream/75 px-3 py-2.5 text-start">
+            <div className="rounded-xl border border-brand-black/10 bg-surface-cream/75 px-2.5 py-2 text-start">
               <p className="text-[11px] font-semibold text-brand-black/65">
                 {t("welcome.previewSizeLabel")}
               </p>
-              <p className="font-display mt-0.5 text-[1.35rem] font-extrabold leading-tight tracking-tight text-brand-black">
+              <p className="font-display mt-0.5 text-[1.2rem] font-extrabold leading-tight tracking-tight text-brand-black">
                 {t("welcome.previewSizeValue")}
               </p>
-              <p className="mt-0.5 text-[11px] font-medium text-brand-black/60">
+              <p className="mt-0.5 text-[10.5px] font-medium text-brand-black/60">
                 {t("welcome.previewSizeSub")}
               </p>
             </div>
           </div>
-          <div className="relative mt-3 flex items-center justify-between gap-2 text-xs font-semibold text-brand-black/80">
+          <div className="relative mt-2.5 flex items-center justify-between gap-2 text-[11px] font-semibold text-brand-black/80">
             <span>{t("welcome.previewFoot")}</span>
             <div className="flex h-4 items-end gap-[3px]" aria-hidden="true">
               {PREVIEW_BARS.map((bar, i) => (
@@ -129,25 +129,25 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
           </div>
         </section>
 
-        <ul className="card-elevated mt-4 divide-y divide-border/70 px-4 py-1">
+        <ul className="card-elevated mt-3 divide-y divide-border/70 px-3.5 py-0.5">
           {POINTS.map(({ icon: Icon, titleKey, bodyKey }) => (
-            <li key={titleKey} className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-3 py-3 text-start">
-              <span className="flex size-9 items-center justify-center rounded-xl border border-brand-yellow-cta/45 bg-brand-yellow/25 text-brand-black">
-                <Icon className="size-[18px]" strokeWidth={2} aria-hidden="true" />
+            <li key={titleKey} className="grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-2.5 py-2.5 text-start">
+              <span className="flex size-8 items-center justify-center rounded-lg border border-brand-yellow-cta/45 bg-brand-yellow/25 text-brand-black">
+                <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-bold leading-tight text-foreground">{t(titleKey)}</p>
-                <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{t(bodyKey)}</p>
+                <p className="text-[13px] font-bold leading-tight text-foreground">{t(titleKey)}</p>
+                <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">{t(bodyKey)}</p>
               </div>
             </li>
           ))}
         </ul>
 
-        <div className="min-h-4 flex-1" />
+        <div className="min-h-3 flex-1" />
 
-        <div className="pt-3">
+        <div className="pt-2">
           {priceParts.length > 0 && (
-            <p className="mb-2.5 text-center text-xs font-semibold text-muted-foreground">
+            <p className="mb-2 text-center text-[11.5px] font-semibold text-muted-foreground">
               {priceParts.join(" · ")}
             </p>
           )}
@@ -157,14 +157,14 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
               void haptic("light");
               onStart();
             }}
-            className="font-display flex h-[54px] w-full items-center justify-center gap-2.5 rounded-[18px] bg-primary text-base font-bold tracking-tight text-primary-foreground shadow-lg transition-transform active:translate-y-px"
+            className="font-display flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-[15px] font-bold tracking-tight text-primary-foreground shadow-lg transition-transform active:translate-y-px"
           >
             <span>{t("welcome.cta")}</span>
-            <span className="inline-flex size-6 items-center justify-center rounded-full bg-brand-yellow text-brand-black">
-              <ArrowRight className="size-3.5 rtl:-scale-x-100" strokeWidth={2.5} />
+            <span className="inline-flex size-5 items-center justify-center rounded-full bg-brand-yellow text-brand-black">
+              <ArrowRight className="size-3 rtl:-scale-x-100" strokeWidth={2.5} />
             </span>
           </button>
-          <p className="mt-2 text-center text-[11px] leading-snug text-muted-foreground/80">
+          <p className="mt-1.5 text-center text-[10.5px] leading-snug text-muted-foreground/80">
             {t("welcome.disclaimer")}
           </p>
         </div>

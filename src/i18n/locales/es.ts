@@ -69,6 +69,10 @@ export const es = {
     stepOf: "Paso {{current}} de {{total}}",
   },
   address: {
+    positionError: "No pudimos confirmar esta ubicación. Comprueba tu conexión a Internet e inténtalo de nuevo, o elige una dirección de los resultados.",
+    selectResult: "Selecciona una dirección de los resultados para confirmar la ubicación.",
+    preparationError: "No pudimos preparar tu informe. Tus respuestas están guardadas. Comprueba tu conexión a Internet e inténtalo de nuevo.",
+    preparationTimeout: "La preparación del informe tardó demasiado. Tus respuestas están guardadas. Comprueba tu conexión a Internet e inténtalo de nuevo.",
     title: "¿Dónde está la propiedad?",
     subtitle: "Busca tu dirección o toca directamente en el mapa.",
     placeholder: "Buscar dirección, p. ej. Calle Mayor 1",

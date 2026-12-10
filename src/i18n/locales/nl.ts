@@ -69,6 +69,10 @@ export const nl = {
     stepOf: "Stap {{current}} van {{total}}",
   },
   address: {
+    positionError: "Deze locatie kon niet worden bevestigd. Controleer je internetverbinding en probeer het opnieuw, of kies een adres uit de zoekresultaten.",
+    selectResult: "Kies een adres uit de zoekresultaten om de locatie te bevestigen.",
+    preparationError: "Je rapport kon niet worden voorbereid. Je antwoorden zijn opgeslagen. Controleer je internetverbinding en probeer het opnieuw.",
+    preparationTimeout: "Het voorbereiden van je rapport duurde te lang. Je antwoorden zijn opgeslagen. Controleer je internetverbinding en probeer het opnieuw.",
     title: "Waar bevindt zich de woning?",
     subtitle: "Zoek je adres op of tik direct op de kaart.",
     placeholder: "Zoek adres, bijv. Hoofdstraat 1",
