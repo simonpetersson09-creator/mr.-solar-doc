@@ -121,3 +121,7 @@
 ## Köpsidans nya utformning
 - [x] Bygg godkänt förslag med ljusa rapport-/Premiumrutor och enbart kW i storleksraden; behåll butiksköp och verifiering.
 - [x] Kontrollera faktisk presentation på mobil/dator med lokal exempelrapport och simulerade butikspriser; 8 riktade tester godkända. Visa bild utan publicering; telefonköp inte testat.
+
+## Resultatsidans utformning
+- [x] Anpassa rapporten till köpsidan och steg 3–5 med ljusa ytor, tydliga siffror och fast PDF-knapp; behåll beräkning och köpskydd.
+- [x] Mobil- och datorvisning kontrollerad med lokalt beräknat exempel; detaljer öppnas och PDF-knappen körs utan synliga fel. 37 riktade tester godkända; inget publicerat eller telefonköp testat.

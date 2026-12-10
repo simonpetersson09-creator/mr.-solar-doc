@@ -6,6 +6,8 @@ import { ArrowLeft, ChevronDown, CircleAlert, Download, Info, Loader2, Sun, Zap 
 import i18nInstance from "@/i18n";
 import { Button } from "@/components/ui/button";
 
+import appIcon from "@/assets/mr-solar-doc-icon.png";
+
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { MonthlyChart } from "@/components/MonthlyChart";
 import { useUnlockedCalculation } from "@/hooks/use-unlocked-calculation";
@@ -281,10 +283,10 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
 
 
   return (
-<div className="flex h-dvh max-h-dvh flex-col overflow-hidden surface-sun">
-      <main className="scrollbar-hidden mx-auto w-full max-w-2xl flex-1 space-y-3 overflow-y-auto overflow-x-hidden overscroll-contain px-5 pt-safe pb-2">
+<div className="flex h-dvh max-h-dvh flex-col overflow-hidden surface-light">
+      <main className="scrollbar-hidden mx-auto w-full max-w-lg flex-1 space-y-4 overflow-y-auto overflow-x-hidden overscroll-contain px-5 pt-safe pb-5">
         <header className="flex items-center gap-3 pt-3">
-          <button
+          <Button
             type="button"
             onClick={() => {
               void haptic("light");
@@ -292,11 +294,17 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               void navigate({ to: "/" });
             }}
             aria-label={t("common.back")}
+            variant="outline"
+            size="icon"
             className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:bg-secondary"
           >
             <ArrowLeft className="size-4" />
-          </button>
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground">{t("result.title")}</h1>
+          </Button>
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-semibold text-muted-foreground">Mr. Solar Doc</p>
+            <h1 className="font-display text-[27px] leading-tight font-semibold tracking-normal text-foreground">{t("result.title")}</h1>
+          </div>
+          <img src={appIcon} alt="" className="size-9 shrink-0 object-contain" />
         </header>
 
         {revisionsLeft > 0 ? (
@@ -315,112 +323,111 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
           </div>
         ) : null}
         {/* Group: the system */}
-        <p className="px-1 text-center text-[11px] font-bold tracking-widest text-foreground/60 uppercase">
+        <p className="px-1 text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
           {t("result.groupSystem")}
         </p>
         {/* 1. Recommendation */}
-<section className="glass-primary surface-strong rounded-3xl p-5">
-          <div className="glow-amber -top-16 -right-16 size-48" aria-hidden="true" />
+<section className="border-y border-border py-5">
           <div className="relative">
-            <button
+            <Button
               type="button"
               onClick={() => setShowSystemSizeInfo((open) => !open)}
+              variant="ghost"
+              size="icon"
               aria-label={t("result.systemSizeInfoLabel")}
               aria-expanded={showSystemSizeInfo}
-              className="absolute top-0 right-0 flex size-6 items-center justify-center rounded-full text-white/80 transition-colors hover:text-white"
+              className="absolute top-0 right-0 flex size-6 items-center justify-center rounded-full text-foreground/80 transition-colors hover:text-foreground"
             >
               <CircleAlert className="size-3.5" />
-            </button>
-            <h2 className="flex items-center justify-center gap-2 text-center text-sm font-semibold text-white">
+            </Button>
+            <h2 className="flex items-center justify-center gap-2 text-center text-sm font-semibold text-foreground">
               <Sun className="size-4" /> {t("result.recommendedArray")}
             </h2>
             {showSystemSizeInfo ? (
-              <p className="mt-2 rounded-xl border border-white/15 bg-white/10 p-2.5 text-[11px] leading-relaxed text-white/70">
+              <p className="mt-2 rounded-xl border border-border bg-muted/50 p-2.5 text-[11px] leading-relaxed text-muted-foreground">
                 {t("result.systemSizeInfo")}
               </p>
             ) : null}
-            <div className="mt-2.5 rounded-2xl bg-white/10 p-3 text-center">
-              <p className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+            <div className="mt-2.5 py-3 text-center">
+              <p className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
                 {t("result.panelPowerLabel")}
               </p>
-              <p className="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums">
+              <p className="mt-0.5 font-display text-[44px] leading-tight font-semibold tracking-normal text-foreground tabular-nums">
                 <AnimatedNumber
                   value={result.installedKwp}
                   format={(v) => formatDecimal(v, locale)}
                 />{" "}
-                <span className="text-base font-semibold text-white/80">kWp</span>
+                <span className="text-base font-medium text-muted-foreground">kW</span>
               </p>
-              <p className="text-[11px] text-white/60">
-                {t("result.panelCount", { count: result.panelCount })}
-              </p>
+
 
             </div>
 
             <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl bg-white/10 p-2.5 text-center">
-                <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+              <div className="border-t border-border py-3 text-center">
+                <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
                   <Zap className="size-3" /> {t("result.recommendedInverter")}
                 </p>
-                <p className="mt-0.5 text-lg font-bold text-white tabular-nums">
+                <p className="mt-0.5 text-lg font-bold text-foreground tabular-nums">
                   {formatInverterPower(result, locale)}
                 </p>
               </div>
-              <div className="rounded-2xl bg-white/10 p-2.5 text-center">
-                <p className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+              <div className="border-t border-border py-3 text-center">
+                <p className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
                   {t("result.annualProduction")}
                 </p>
-                <p className="mt-0.5 text-lg font-bold text-white tabular-nums">
+                <p className="mt-0.5 text-lg font-bold text-foreground tabular-nums">
                   <AnimatedNumber
                     value={p.annualProductionKwh}
                     format={(v) => formatNumber(v, locale)}
                   />{" "}
-                  <span className="text-[11px] font-semibold text-white/60">
+                  <span className="text-[11px] font-semibold text-muted-foreground">
                     kWh{t("common.perYear")}
                   </span>
                 </p>
               </div>
             </div>
 
-            <p className="mt-3 text-center text-sm font-bold text-white">
+            <p className="mt-3 text-center text-sm font-bold text-foreground">
               <AnimatedNumber
                 value={p.productionCoveragePercent}
                 format={(v) => t("result.coverage", { percent: formatNumber(v, locale) })}
               />
             </p>
-            <p className="mt-1 text-center text-[11px] leading-relaxed text-white/60">
+            <p className="mt-1 text-center text-[11px] leading-relaxed text-muted-foreground">
               {t("result.coverageNote")}
             </p>
 
 
             {result.notes.includes("minimum-system-size") ? (
-              <p className="mt-1.5 text-center text-[11px] text-white/60">{t("result.minimumSizeNote")}</p>
+              <p className="mt-1.5 text-center text-[11px] text-muted-foreground">{t("result.minimumSizeNote")}</p>
             ) : null}
             {result.notes.includes("consumption-below-minimum") ? (
-              <p className="mt-1.5 text-center text-[11px] text-white/60">
+              <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
                 {t("result.consumptionTooLowNote")}
               </p>
             ) : null}
             {result.notes.includes("limited-by-pv-rule") ? (
-              <p className="mt-1.5 text-center text-[11px] text-white/60">
+              <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
                 {result.pvLimitBinding === "busbar-rule"
                   ? t("result.reasonBusbarLimit")
                   : t("result.reasonPvRuleLimit")}
               </p>
             ) : null}
             {result.busbarBasis ? (
-              <div className="mt-2.5 space-y-1 rounded-2xl bg-white/10 px-3 py-2 text-left">
-                <p className="text-[11px] font-semibold text-white">
+              <div className="mt-2.5 space-y-1 rounded-2xl bg-muted/50 px-3 py-2 text-left">
+                <p className="text-[11px] font-semibold text-foreground">
                   {t("result.panelAssumption.title")}
                 </p>
                 {panelAssumptionLines(result.busbarBasis, t, locale).map((line) => (
-                  <p key={line} className="text-[11px] leading-relaxed text-white/70">
+                  <p key={line} className="text-[11px] leading-relaxed text-muted-foreground">
                     {line}
                   </p>
                 ))}
               </div>
             ) : null}
             {result.aboveSimplifiedProcessLimit && result.simplifiedProcessLimitKw ? (
-              <p className="mt-1.5 text-center text-[11px] text-white/60">
+              <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
                 {t("result.simplifiedProcessNote", {
                   limit: formatDecimal(result.simplifiedProcessLimitKw, locale),
                 })}
@@ -432,13 +439,13 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         </section>
 
 {/* 2. Production */}
-        <section className="rounded-[28px] border border-primary-foreground/20 glass-primary surface-strong p-3.5 text-primary-foreground shadow-hero">
-          <h2 className="mb-3 text-center text-sm font-semibold text-white">
+        <section className="border-t border-border py-4 text-foreground">
+          <h2 className="mb-3 text-center text-sm font-semibold text-foreground">
             {t("result.sectionProduction")}
           </h2>
           {result.consumption.isEstimated ? (
-            <p className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-white/60">
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/80">
+            <p className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-normal text-foreground/80">
                 {t("result.estimatedBadge")}
               </span>
               {t("result.estimatedConsumptionNote")}
@@ -451,7 +458,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             comparison={result.consumption.monthlyKwh}
             productionLabel={t("result.chartProduction")}
             comparisonLabel={t("result.chartConsumption")}
-            onDark
           />
           {clippingNote ? (
             <p className="mt-2 rounded-xl bg-surface-cream/90 px-2.5 py-1.5 text-[10px] leading-snug text-brand-black">
@@ -465,20 +471,20 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         </section>
 
 {/* Group: economics */}
-        <p className="px-1 text-center text-[11px] font-bold tracking-widest text-foreground/60 uppercase">
+        <p className="px-1 text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
           {t("result.groupEconomy")}
         </p>
 {/* 3. What you get out of it — plain numbers, no controls */}
-        <section className="space-y-2.5 rounded-[28px] border border-primary-foreground/20 glass-primary surface-strong p-3.5 text-primary-foreground shadow-hero">
-          <h2 className="text-center text-sm font-semibold text-white">
+        <section className="space-y-2.5 border-t border-border py-4 text-foreground">
+          <h2 className="text-center text-sm font-semibold text-foreground">
             {t("result.sectionEconomy")}
           </h2>
 
-          <div className="rounded-2xl bg-white/10 p-3 text-center">
-            <p className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+          <div className="py-3 text-center">
+            <p className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
               {t("result.annualSavings")}
             </p>
-            <p className="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums">
+            <p className="mt-0.5 font-display text-3xl font-semibold tracking-normal text-foreground tabular-nums">
               {economicValuesMissing ? (
                 "–"
               ) : (
@@ -487,17 +493,17 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   format={(v) => formatCurrency(v, locale, currency)}
                 />
               )}{" "}
-              <span className="text-[11px] font-semibold text-white/60">{t("result.perYear")}</span>
+              <span className="text-[11px] font-semibold text-muted-foreground">{t("result.perYear")}</span>
             </p>
           </div>
 
 
           <dl className="grid grid-cols-2 gap-2">
-            <div className="rounded-2xl bg-white/10 p-2.5 text-center">
-              <dt className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+            <div className="border-t border-border py-3 text-center">
+              <dt className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
                 {t("result.selfConsumption")}
               </dt>
-              <dd className="mt-0.5 text-lg font-bold text-white tabular-nums">
+              <dd className="mt-0.5 text-lg font-bold text-foreground tabular-nums">
                 {selfConsumedMissing ? (
                   "–"
                 ) : (
@@ -507,28 +513,28 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   />
                 )}
               </dd>
-              <dd className="text-[11px] text-white/60">
+              <dd className="text-[11px] text-muted-foreground">
                 {selfConsumptionIsUserSet ? "" : "\u2248 "}
                 {formatNumber(p.selfConsumptionPercent, locale)} % ·{" "}
                 {formatNumber(p.selfConsumptionKwh, locale)} kWh
               </dd>
-              <dd className="text-[10px] text-white/45">
+              <dd className="text-[10px] text-muted-foreground">
                 {selfConsumptionIsUserSet
                   ? t("result.selfConsumptionModeManual")
                   : t("result.selfConsumptionModeAuto")}
               </dd>
               {selfConsumptionIsUserSet ? (
-                <dd className="text-[10px] text-white/45">
+                <dd className="text-[10px] text-muted-foreground">
                   {t("result.selfConsumptionManualProfileNote")}
                 </dd>
               ) : (
-                <dd className="text-[10px] text-white/45">
+                <dd className="text-[10px] text-muted-foreground">
                   {t("result.loadProfileLabel")}:{" "}
                   {t(`result.loadProfile.${result.loadProfileClass ?? "mixed"}`)}
                 </dd>
               )}
               {capNoteKey ? (
-                <dd className="mt-1 text-[10px] leading-snug text-white/60">
+                <dd className="mt-1 text-[10px] leading-snug text-muted-foreground">
                   {t(capNoteKey, {
                     effective: formatNumber(p.selfConsumptionPercent, locale),
                     requested: formatNumber(p.requestedSelfConsumptionPercent, locale),
@@ -537,11 +543,11 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               ) : null}
 
             </div>
-            <div className="rounded-2xl bg-white/10 p-2.5 text-center">
-              <dt className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+            <div className="border-t border-border py-3 text-center">
+              <dt className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
                 {t("result.exported")}
               </dt>
-              <dd className="mt-0.5 text-lg font-bold text-white tabular-nums">
+              <dd className="mt-0.5 text-lg font-bold text-foreground tabular-nums">
                 {exportMissing ? (
                   "–"
                 ) : (
@@ -551,7 +557,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   />
                 )}
               </dd>
-              <dd className="text-[11px] text-white/60">
+              <dd className="text-[11px] text-muted-foreground">
                 {formatNumber(p.exportPercent, locale)} % · {formatNumber(p.exportedKwh, locale)} kWh
               </dd>
             </div>
@@ -559,12 +565,12 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
 
 
           {economicValuesMissing ? (
-            <p className="rounded-xl border border-white/15 bg-white/10 p-2.5 text-[11px] leading-relaxed text-white/70">
+            <p className="rounded-xl border border-border bg-muted/50 p-2.5 text-[11px] leading-relaxed text-muted-foreground">
               {t("result.economicsRequiresPrice")}
             </p>
           ) : null}
           {selfConsumedMissing || exportMissing ? (
-            <div className="space-y-1.5 rounded-xl border border-white/15 bg-white/10 p-2.5 text-[11px] text-white/70">
+            <div className="space-y-1.5 rounded-xl border border-border bg-muted/50 p-2.5 text-[11px] text-muted-foreground">
               {selfConsumedMissing ? <p>{t("result.missingSelfConsumedValue")}</p> : null}
               {exportMissing ? <p>{t("result.missingExportValue")}</p> : null}
             </div>
@@ -574,36 +580,38 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         </section>
 
 {/* 4. Max justifiable investment — its own hero card */}
-<section className="relative rounded-[28px] border border-primary-foreground/20 glass-primary surface-strong p-3.5 text-primary-foreground shadow-hero">
-          <button
+<section className="relative border-y border-border bg-accent/15 px-3 py-5 text-foreground">
+          <Button
             type="button"
             onClick={() => setShowInvestmentInfo((open) => !open)}
+            variant="ghost"
+            size="icon"
             aria-label={t("result.investmentLevelInfoLabel")}
             aria-expanded={showInvestmentInfo}
-            className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-full text-white/80 transition-colors hover:text-white"
+            className="absolute top-3 right-3 flex size-6 items-center justify-center rounded-full text-foreground/80 transition-colors hover:text-foreground"
           >
             <CircleAlert className="size-3.5" />
-          </button>
-<h2 className="text-center text-sm font-semibold text-white">
+          </Button>
+<h2 className="text-center text-sm font-semibold text-foreground">
             {t("result.investmentLevelTitle")}
           </h2>
           {showInvestmentInfo ? (
-            <p className="mt-2 rounded-xl border border-white/15 bg-white/10 p-2.5 text-[11px] leading-relaxed text-white/70">
+            <p className="mt-2 rounded-xl border border-border bg-muted/50 p-2.5 text-[11px] leading-relaxed text-muted-foreground">
               {t("result.investmentLevelInfo")}
             </p>
           ) : null}
-          <p className="mt-0.5 text-center text-[11px] text-white/60">
+          <p className="mt-0.5 text-center text-[11px] text-muted-foreground">
             {t("result.investmentLevelBasis", {
               years: formatNumber(paybackYears, locale),
             })}
           </p>
 
           {economicValuesMissing ? (
-            <p className="mt-1.5 text-center text-[11px] leading-relaxed text-white/70">
+            <p className="mt-1.5 text-center text-[11px] leading-relaxed text-muted-foreground">
               {t("result.missingMarketValues")}
             </p>
           ) : (
-            <p className="mt-1.5 text-center text-3xl font-extrabold tracking-tight text-white">
+            <p className="mt-1.5 text-center font-display text-3xl font-semibold tracking-normal text-foreground">
               <AnimatedNumber
                 value={result.investment.maxInvestmentRounded}
                 format={(v) =>
@@ -617,8 +625,8 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
 
 
           {!economicValuesMissing && result.investmentScenarios.length > 1 ? (
-            <div className="mt-3 rounded-2xl border border-white/15 bg-white/10 p-2.5">
-              <h3 className="text-center text-[12px] font-semibold text-white">
+            <div className="mt-3 border-t border-border pt-3">
+              <h3 className="text-center text-[12px] font-semibold text-foreground">
                 {t("result.paybackScenariosTitle")}
               </h3>
               <dl className="mt-2 space-y-1">
@@ -627,8 +635,8 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                     key={scenario.paybackYears}
                     className={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-[12px] ${
                       scenario.selected
-                        ? "bg-white/20 font-semibold text-white"
-                        : "text-white/70"
+                        ? "bg-accent/25 font-semibold text-foreground"
+                        : "text-muted-foreground"
                     }`}
                   >
                     <dt>
@@ -643,7 +651,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   </div>
                 ))}
               </dl>
-              <p className="mt-2 text-center text-[11px] leading-relaxed text-white/60">
+              <p className="mt-2 text-center text-[11px] leading-relaxed text-muted-foreground">
                 {t("result.paybackScenariosHelp")}
               </p>
             </div>
@@ -651,19 +659,19 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         </section>
 
 {!economicValuesMissing && result.installedKwp > 0 ? (
-  <section className="rounded-[28px] border border-primary-foreground/20 glass-primary surface-strong p-3.5 text-center text-primary-foreground shadow-hero">
-    <p className="text-[11px] font-semibold tracking-wide text-white/60 uppercase">
+  <section className="border-t border-border py-4 text-center text-foreground">
+    <p className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
       {t("result.investmentPerKwLabel")}
     </p>
-    <p className="mt-0.5 text-2xl font-extrabold tracking-tight text-white tabular-nums">
+    <p className="mt-0.5 font-display text-[27px] font-semibold tracking-normal text-foreground tabular-nums">
       {formatCurrency(
         Math.round(result.investment.maxInvestmentRounded / result.installedKwp),
         locale,
         currency,
       )}{" "}
-      <span className="text-[11px] font-semibold text-white/60">/kW</span>
+      <span className="text-[11px] font-semibold text-muted-foreground">/kW</span>
     </p>
-    <p className="mt-1 text-[11px] leading-relaxed text-white/60">
+    <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
       {t("result.investmentPerKwHelp")}
     </p>
 
@@ -678,23 +686,25 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
 
 
         {/* Group: details */}
-        <p className="px-1 text-center text-[11px] font-bold tracking-widest text-foreground/60 uppercase">
+        <p className="px-1 text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
           {t("result.groupDetails")}
         </p>
         {/* 6. Technical details */}
-        <div className="overflow-hidden rounded-[28px] border border-primary-foreground/20 glass-primary surface-strong text-primary-foreground shadow-hero">
-          <button
+        <div className="overflow-hidden border-y border-border bg-card text-card-foreground">
+          <Button
             type="button"
+            variant="ghost"
+            aria-expanded={showDetails}
             onClick={() => setShowDetails((open) => !open)}
-            className="flex w-full items-center justify-between px-3.5 py-3 text-sm font-medium text-white"
+            className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal rounded-none px-3.5 py-4 text-left text-sm font-medium text-foreground"
           >
             {showDetails ? t("result.hideCalculation") : t("result.showCalculation")}
             <ChevronDown
               className={`size-4 transition-transform ${showDetails ? "rotate-180" : ""}`}
             />
-          </button>
+          </Button>
           {showDetails ? (
-            <dl className="divide-y divide-white/10 border-t border-white/10 text-sm">
+            <dl className="divide-y divide-border border-t border-border text-sm">
               {[
                 [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
                 [t("result.panelsUnit"), formatNumber(result.panelCount, locale)],
@@ -769,24 +779,24 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 [t("result.currency"), `${currency} · ${market.countryCode}`],
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4 px-3.5 py-2.5">
-                  <dt className="text-white/60">{label}</dt>
-                  <dd className="text-right font-medium text-white">{value}</dd>
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="text-right font-medium text-foreground">{value}</dd>
                 </div>
               ))}
-              <div className="flex items-start gap-2 px-3.5 py-2.5 text-xs text-white/60">
+              <div className="flex items-start gap-2 px-3.5 py-2.5 text-xs text-muted-foreground">
                 <Info className="mt-0.5 size-3.5 shrink-0" />
                 <span>{t("result.fuseLimitInfo")}</span>
               </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-white/60">
+              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
                 {t("result.selfConsumptionInfo")}
               </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-white/60">
+              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
                 {t("result.priceExplainer")}
               </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-white/60">
+              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
                 {t("result.paybackInfo")}
               </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-white/60">
+              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
                 {t("result.inverterSizingNote")}
               </div>
             </dl>
@@ -827,10 +837,14 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             <Link to="/">{t("common.startOver")}</Link>
           </Button>
 
+
+        </div>
+      </main>
+      <footer className="shrink-0 border-t border-border bg-background px-5 pt-3 pb-safe">
+        <div className="mx-auto w-full max-w-lg">
           <Button
-            className="w-full"
+            className="h-11 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
             size="lg"
-            variant="cta"
             disabled={exporting}
             onClick={() => void handleExport()}
           >
@@ -845,7 +859,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             )}
           </Button>
         </div>
-      </main>
+      </footer>
     </div>
   );
 }
