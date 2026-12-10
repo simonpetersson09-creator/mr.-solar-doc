@@ -225,8 +225,8 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
 
   const chipClass = (active: boolean) =>
     active
-      ? "min-h-11 rounded-2xl px-2 py-2 text-sm font-bold shadow-lg transition-all active:scale-[0.97]"
-      : "min-h-11 rounded-2xl bg-muted px-2 py-2 text-sm font-semibold text-foreground transition-all active:scale-[0.97]";
+      ? "font-display min-h-10 rounded-2xl px-2 py-2 text-[13px] font-extrabold tabular-nums shadow-lg transition-all active:scale-[0.97]"
+      : "font-display min-h-10 rounded-2xl bg-muted px-2 py-2 text-[13px] font-bold tabular-nums text-foreground transition-all active:scale-[0.97]";
   const chipStyle = (active: boolean) =>
     active ? { background: "var(--brand-black)", color: "#fff" } : undefined;
 
@@ -438,12 +438,12 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
         ) : null}
 
         {capacityValid ? (
-          <div className="flex items-center justify-between gap-3 border-t border-border pt-2.5">
-            <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-accent/20 px-3 py-2.5">
+            <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-amber-900">
               <Zap className="size-3.5 shrink-0 text-amber-600" />
               <span className="truncate">{t("fuse.maxAc")}</span>
             </span>
-            <span className="shrink-0 text-sm font-bold text-foreground">
+            <span className="font-display shrink-0 text-base font-extrabold tabular-nums text-foreground">
               {formatDecimal(maxAc, locale, 2)}{" "}
               <span className="text-[11px] font-normal text-muted-foreground">kW</span>
             </span>
