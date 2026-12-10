@@ -30,3 +30,6 @@
 - Privacy diagnostics retain only bounded local step outcomes and sanitized native error codes, never raw errors or consent values; instrumentation rethrows original failures unchanged. Why: TestFlight failures must be identifiable without changing consent decisions or tracking users.
 - The privacy diagnostic panel defaults to hidden and is available only in development or native-confirmed Debug builds; release builds (including TestFlight) and failed build checks keep it hidden. Why: ordinary store users must never see troubleshooting internals, and ad-unit selection must remain independent.
 - iOS creation and sync commands run the privacy/localization patches; SKAdNetwork IDs are a checked-in Google list merged additively into Info.plist. Why: recreated native projects must restore configuration offline without removing custom IDs or touching Android.
+
+- Paywall sizing reads only the pending receipt’s saved local snapshot; never recalculate it or use it to grant access. Why: the preview must match the report being purchased while verification remains authoritative.
+- Supplemental paywall copy is registered from a typed all-language bundle in i18n. Why: compact purchase wording stays complete across supported languages without duplicating store-specific text.

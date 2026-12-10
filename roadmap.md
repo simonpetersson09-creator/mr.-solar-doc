@@ -117,3 +117,7 @@
 ## Annonsintegritet i TestFlight
 - [x] Sparade val visades som okända när UMP-statusen aldrig uppdaterades efter tidig interaktion; uppdateringen körs nu varje start för gratisanvändare.
 - [ ] Bekräfta i ny TestFlight-build att raderna visar sparade val.
+
+## Köpsidans nya utformning
+- [x] Bygg godkänt förslag med ljusa rapport-/Premiumrutor och enbart kW i storleksraden; behåll butiksköp och verifiering.
+- [x] Kontrollera faktisk presentation på mobil/dator med lokal exempelrapport och simulerade butikspriser; 8 riktade tester godkända. Visa bild utan publicering; telefonköp inte testat.

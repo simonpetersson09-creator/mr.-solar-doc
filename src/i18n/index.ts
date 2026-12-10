@@ -1,4 +1,5 @@
 import i18n from "i18next";
+import { paywallDesignTranslations } from "./paywall-design";
 import { hourlyTranslations } from "./hourly";
 import { hourlyProfileTranslations } from "./hourly-profiles";
 import { androidStoreTranslations } from "./android-store";
@@ -112,6 +113,10 @@ if (!i18n.isInitialized) {
   for (const [language, bundle] of Object.entries(resources)) {
     i18n.addResourceBundle(language, "translation", bundle.translation, true, true);
   }
+}
+
+for (const [language, paywallDesign] of Object.entries(paywallDesignTranslations)) {
+  i18n.addResourceBundle(language, "translation", { paywallDesign }, true, true);
 }
 
 for (const [language, hourly] of Object.entries(hourlyTranslations)) {

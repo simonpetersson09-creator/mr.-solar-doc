@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Check, Crown, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Crown, Loader2, Lock, ShieldCheck, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { haptic, isAndroidApp } from "@/services/native-service";
 import { storeTextKey } from "@/i18n/android-store";
@@ -28,6 +28,10 @@ import i18nInstance from "@/i18n";
 import { reportLanguage } from "@/services/solar-report-service";
 import { trackEvent } from "@/services/stats";
 import { createVerificationLock } from "@/lib/verification-lock";
+import { useCalculationStore } from "@/state/calculation-store";
+import { useAppLocale } from "@/hooks/use-app-locale";
+import { formatNumber } from "@/lib/format";
+import appIcon from "@/assets/mr-solar-doc-icon.png";
 
 
 
@@ -54,6 +58,8 @@ function PaywallPage() {
   const queryClient = useQueryClient();
   const pending = usePurchaseStore((s) => s.pending);
   const rememberToken = usePurchaseStore((s) => s.rememberToken);
+  const installedKwp = useCalculationStore((s) => pending ? s.items[pending.id]?.snapshot.result.installedKwp : undefined);
+  const { locale } = useAppLocale();
   const premium = usePremium();
   const unclaimedUnlock = usePurchaseStore((s) => s.unclaimedUnlock);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -321,27 +327,39 @@ function PaywallPage() {
   }
 
   return (
-    <div className="surface-sun flex h-dvh max-h-dvh flex-col overflow-hidden">
+    <div className="surface-light flex h-dvh max-h-dvh flex-col overflow-hidden">
       <main
-        className="scrollbar-hidden mx-auto flex w-full max-w-2xl flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+        className="scrollbar-hidden mx-auto flex w-full max-w-md flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
         style={{ paddingTop: "max(var(--safe-top-min), calc(0.25rem + env(safe-area-inset-top)))" }}
       >
-        <header className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label={t("common.back")}
-            onClick={() => {
-              void haptic("light");
-              void navigate({ to: "/" });
-            }}
-            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-primary text-primary-foreground shadow-lg shadow-primary/40 transition-transform active:scale-90"
-          >
+        <header className="mb-1 flex shrink-0 items-center justify-between gap-3">
+          <Button type="button" size="icon" aria-label={t("common.back")}
+            onClick={() => { void haptic("light"); void navigate({ to: "/" }); }}
+            className="size-8 shrink-0 rounded-full bg-primary text-primary-foreground">
             <ArrowLeft className="size-4" />
-          </button>
-          <h1 className="text-base leading-tight font-semibold text-foreground">
-            {t("paywall.title")}
-          </h1>
+          </Button>
+          <div className="flex min-w-0 items-center gap-2 text-sm font-bold">
+            <img src={appIcon} alt="" className="size-7 shrink-0 object-contain" />
+            <span>Mr. Solar Doc</span>
+          </div>
+          <Check aria-hidden="true" className="size-4 shrink-0 text-success" />
         </header>
+        <div className="shrink-0">
+          <h1 className="font-display text-[27px] leading-[1.12] font-semibold">{t("paywallDesign.title")}</h1>
+          <p className="mt-2 text-[13px] text-muted-foreground">{t("paywallDesign.subtitle")}</p>
+        </div>
+        {typeof installedKwp === "number" && Number.isFinite(installedKwp) ? (
+          <section className="flex shrink-0 items-center justify-between border-b border-border py-2">
+            <div>
+              <p className="text-[11px] font-semibold text-muted-foreground">{t("result.recommendedArray")}</p>
+              <p className="font-display text-[40px] leading-tight font-semibold tabular-nums">
+                {formatNumber(installedKwp, locale, { maximumFractionDigits: 1 })}
+                <span className="ms-2 text-base font-medium text-muted-foreground">kW</span>
+              </p>
+            </div>
+            <Sun aria-hidden="true" className="size-10 text-accent-foreground" />
+          </section>
+        ) : null}
 
         {/* The PDF falls back to English for scripts jsPDF cannot shape. Say so
             before the purchase, not after. */}
@@ -351,92 +369,53 @@ function PaywallPage() {
           </p>
         ) : null}
 
-        {/* Option 1 — one calculation */}
-        <section className="cta-primary flex flex-col gap-3 rounded-3xl p-4 text-primary-foreground">
-          <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-md shadow-accent/40">
-              <Lock className="size-5" />
-            </span>
-            <div className="flex flex-1 flex-col">
-              <p className="text-sm font-bold">{t("paywall.single.title")}</p>
-              <p className="text-xl font-bold tabular-nums">
-                {unlockPrice ?? priceFallback}
-              </p>
-              <p className="text-sm text-primary-foreground/80">{t("paywall.single.body")}</p>
+        <section className="card-elevated flex shrink-0 flex-col gap-3 rounded-2xl border border-border bg-card p-4 text-card-foreground">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="font-display text-lg font-semibold">{t("paywallDesign.report")}</h2>
+              <p className="mt-1 text-[11px] text-muted-foreground">{t("paywall.oneTime")}</p>
             </div>
+            <p className="shrink-0 font-display text-2xl font-semibold tabular-nums">{unlockPrice ?? priceFallback}</p>
           </div>
-          <Button
-            size="lg"
-            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-            disabled={!canBuyUnlock || busy}
-            onClick={() => void handleUnlock()}
-          >
-            {busy && choice === "unlock" ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {busyLabel()}
-              </>
-            ) : !canBuyUnlock && priceLoading ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {t("paywall.priceLoading")}
-              </>
-            ) : (
-              unlockPrice
-                ? t("paywall.single.cta", { price: unlockPrice })
-                : t("paywall.single.ctaNoPrice")
-            )}
-          </Button>
-
-        </section>
-
-        {/* Option 2 — Premium */}
-        <section className="cta-primary flex flex-col gap-3 rounded-3xl border-2 border-accent/70 p-4 text-primary-foreground">
-          <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-md shadow-accent/40">
-              <Crown className="size-5" />
-            </span>
-            <div className="flex flex-1 flex-col">
-              <p className="text-sm font-bold">{t("paywall.premium.title")}</p>
-              <p className="text-xl font-bold tabular-nums">
-                {premiumPrice
-                  ? t("paywall.premium.price", { price: premiumPrice })
-                  : priceFallback}
-              </p>
-              <p className="text-sm text-primary-foreground/80">{t("paywall.premium.body")}</p>
-            </div>
-          </div>
-          <ul className="flex flex-col gap-1.5">
-            {["calculations", "pdf", "result"].map((key) => (
-              <li key={key} className="flex items-start gap-2 text-sm text-primary-foreground/90">
-                <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-                <span>{t(`paywall.premium.includes.${key}`)}</span>
+          <ul className="flex flex-col gap-2">
+            {["result", "pdf", "history"].map((key) => (
+              <li key={key} className="flex items-start gap-2 text-xs leading-relaxed">
+                <Check className="mt-0.5 size-4 shrink-0 text-success" />
+                <span>{t(`paywall.includes.${key}`)}</span>
               </li>
             ))}
           </ul>
-          <Button
-            size="lg"
-            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-            disabled={!canBuyPremium || busy}
-            onClick={() => void handlePremium()}
-          >
-            {busy && choice === "premium" ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {busyLabel()}
-              </>
-            ) : !canBuyPremium && priceLoading ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                {t("paywall.priceLoading")}
-              </>
+          <Button size="lg" className="h-11 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
+            disabled={!canBuyUnlock || busy} onClick={() => void handleUnlock()}>
+            {busy && choice === "unlock" ? (
+              <><Loader2 className="size-4 animate-spin" />{busyLabel()}</>
+            ) : !canBuyUnlock && priceLoading ? (
+              <><Loader2 className="size-4 animate-spin" />{t("paywall.priceLoading")}</>
             ) : (
-              t("paywall.premium.cta")
+              <><Lock className="size-4 shrink-0" />{unlockPrice ? t("paywallDesign.unlock", { price: unlockPrice }) : t("paywallDesign.unlockNoPrice")}</>
             )}
           </Button>
-
-          <p className="text-[11px] text-primary-foreground/70">{t("paywall.premium.renewal")}</p>
         </section>
+
+        <section className="flex shrink-0 flex-col gap-2 rounded-2xl border border-border bg-card px-4 py-3 text-card-foreground">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="flex items-center gap-2 font-display text-base font-semibold">
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground"><Crown className="size-4" /></span>
+              {t("paywall.premium.title")}
+            </h2>
+            <p className="text-xs font-bold tabular-nums">{premiumPrice ? t("paywall.premium.price", { price: premiumPrice }) : priceFallback}</p>
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">{t("paywall.premium.body")}</p>
+          <Button variant="ghost" className="h-auto w-full justify-between rounded-none border-t border-border px-0 pt-3 pb-0 text-xs font-bold hover:bg-transparent"
+            disabled={!canBuyPremium || busy} onClick={() => void handlePremium()}>
+            {busy && choice === "premium" ? (
+              <><Loader2 className="size-4 animate-spin" />{busyLabel()}</>
+            ) : !canBuyPremium && priceLoading ? (
+              <><Loader2 className="size-4 animate-spin" />{t("paywall.priceLoading")}</>
+            ) : (<>{t("paywall.premium.cta")}<ArrowRight className="size-4" /></>)}
+          </Button>
+        </section>
+        <p className="shrink-0 text-center text-[10px] leading-relaxed text-muted-foreground">{t("paywall.premium.renewal")}</p>
 
         {!canAttempt ? (
           <p className="rounded-2xl bg-card px-4 py-3 text-sm text-foreground shadow-sm">
