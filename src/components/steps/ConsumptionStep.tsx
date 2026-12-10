@@ -141,6 +141,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
     applyParsed(parseConsumptionText(importText, { year }));
   };
 
+  const previousAnnualRef = useRef("");
   const annualDisplay = /^\d+$/.test(annual) ? formatNumber(Number(annual), locale) : annual;
   const monthlyFilledCount = monthly.filter((value) => value.trim() !== "").length;
   const monthlyComplete = !useMonthly || monthlyFilledCount === 12;
@@ -246,6 +247,13 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 aria-label={t("consumption.annual")}
                 value={annualDisplay}
                 placeholder="0"
+                onFocus={() => {
+                  previousAnnualRef.current = annual;
+                  setAnnual("");
+                }}
+                onBlur={() => {
+                  if (annual === "" && previousAnnualRef.current) setAnnual(previousAnnualRef.current);
+                }}
                 onChange={(event) =>
                   setAnnual(sanitizeNumericInput(event.target.value).replace(/[\s\u00a0\u202f]/g, ""))
                 }
