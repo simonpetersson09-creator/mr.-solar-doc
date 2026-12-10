@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AdPrivacyButton } from "@/components/AdPrivacyButton";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -12,7 +12,6 @@ import {
   FileText,
   History,
   Loader2,
-  Lock,
   RefreshCw,
   RotateCcw,
   Settings2,
@@ -202,13 +201,15 @@ function SettingsPage() {
     }
   }
 
+  const manageUrl = isAndroidApp() ? MANAGE_SUBSCRIPTION_URL_ANDROID : MANAGE_SUBSCRIPTION_URL;
+
   return (
     <div className="surface-sun flex h-dvh max-h-dvh flex-col overflow-hidden">
       <main
-        className="scrollbar-hidden mx-auto flex w-full max-w-2xl flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+        className="scrollbar-hidden mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 overflow-y-auto overscroll-contain px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
         style={{ paddingTop: "max(var(--safe-top-min), calc(0.25rem + env(safe-area-inset-top)))" }}
       >
-        <header className="flex items-center gap-2 pt-0.5">
+        <header className="flex items-center gap-3 pt-1">
           <button
             type="button"
             aria-label={t("common.back")}
@@ -216,82 +217,83 @@ function SettingsPage() {
               void haptic("light");
               void navigate({ to: "/" });
             }}
-            className="flex size-7 shrink-0 items-center justify-center rounded-full border border-brand-black/22 bg-brand-black text-brand-yellow shadow-lg shadow-brand-black/25 transition-transform active:scale-90"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-black text-brand-yellow shadow-lg shadow-brand-black/25 transition-transform active:scale-90"
           >
-            <ArrowLeft className="size-3" />
+            <ArrowLeft className="size-4" />
           </button>
-          <h1 className="text-base font-bold tracking-tight text-brand-black">
+          <h1 className="text-2xl font-black tracking-tight text-brand-black">
             {t("settings.title")}
           </h1>
         </header>
 
-        {/* Language — always changeable, independent of the analysed country */}
-        <section className="glass-primary rounded-xl p-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-black text-brand-black">{t("settings.language")}</h2>
-            <LanguageSwitcher />
+        {/* 1. Language — a plain row, not a highlighted card */}
+        <RowGroup>
+          <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-3">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-brand-black">{t("settings.language")}</h2>
+              <p className="mt-0.5 text-sm leading-snug text-brand-black/65">{t("settings.languageHint")}</p>
+            </div>
+            <div className="shrink-0">
+              <LanguageSwitcher />
+            </div>
           </div>
-          <p className="mt-1 text-[11px] text-brand-black/70">{t("settings.languageHint")}</p>
-        </section>
+        </RowGroup>
 
-        {/* Premium section */}
+        {/* 2. Premium — the only highlighted card */}
         <section className="flex flex-col gap-2">
-          {/* Premium subscription (primary) */}
-          <div className="glass-primary relative overflow-hidden rounded-xl p-3.5 ring-2 ring-brand-black/15">
-            <div className="relative z-10 flex flex-col gap-1.5">
-              {/* Title + price on one row */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <Crown className="size-4 shrink-0 text-brand-black" />
-                  <h2 className="truncate text-base font-black leading-none text-brand-black">
+          <GroupLabel>{t("settings.plansTitle")}</GroupLabel>
+          <div className="glass-primary relative overflow-hidden rounded-2xl p-5 ring-2 ring-brand-black/15">
+            <div className="relative z-10 flex flex-col gap-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Crown className="size-5 shrink-0 text-brand-black" />
+                  <h2 className="truncate text-xl font-black leading-none text-brand-black">
                     {t("paywall.premium.title")}
                   </h2>
                 </div>
-                <div className="flex shrink-0 flex-col items-end">
-                  <span className="text-[8px] font-bold uppercase tracking-widest text-brand-black/55">
-                    {t("settings.popular")}
-                  </span>
-                  <span className="whitespace-nowrap text-sm font-black tabular-nums text-brand-black">
-                    {premiumPrice
-                      ? t("paywall.premium.price", { price: premiumPrice })
-                      : priceFallback}
-                  </span>
-                </div>
+                {premium.active ? null : (
+                  <div className="flex shrink-0 flex-col items-end">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-brand-black/60">
+                      {t("settings.popular")}
+                    </span>
+                    <span className="whitespace-nowrap text-base font-black tabular-nums text-brand-black">
+                      {premiumPrice
+                        ? t("paywall.premium.price", { price: premiumPrice })
+                        : priceFallback}
+                    </span>
+                  </div>
+                )}
               </div>
-              {/* Benefits */}
-              <ul className="flex flex-col gap-0.5">
+              <ul className="flex flex-col gap-1.5">
                 {["calculations", "pdf", "result"].map((key) => (
-                  <li key={key} className="flex items-start gap-1.5 text-[10px] text-brand-black/85">
-                    <Check className="mt-0.5 size-3 shrink-0 text-brand-black" />
+                  <li key={key} className="flex items-start gap-2 text-sm text-brand-black/85">
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand-black" />
                     <span>{t(`paywall.premium.includes.${key}`)}</span>
                   </li>
                 ))}
               </ul>
-              {/* CTA */}
               {premium.active ? (
-                <div className="flex items-center gap-1.5 rounded-lg bg-brand-black/10 px-2 py-1">
-                  <Crown className="size-3 text-brand-black" />
+                <div className="flex items-center gap-2 rounded-xl bg-brand-black/10 px-3 py-2.5">
+                  <Crown className="size-4 shrink-0 text-brand-black" />
                   <span className="flex flex-col">
-                    <span className="text-[10px] font-bold text-brand-black">
-                      {t("premium.active")}
-                    </span>
-                    <span className="text-[10px] text-brand-black/70">{t("premium.activeHint")}</span>
+                    <span className="text-sm font-bold text-brand-black">{t("premium.active")}</span>
+                    <span className="text-sm text-brand-black/70">{t("premium.activeHint")}</span>
                   </span>
                 </div>
               ) : (
                 <Button
                   disabled={buying || !canBuyPremium}
                   onClick={() => void handleBuyPremium()}
-                  className="h-7 w-full text-xs font-semibold"
+                  className="h-12 w-full text-base font-semibold"
                 >
                   {buying ? (
                     <>
-                      <Loader2 className="size-3 animate-spin" />
+                      <Loader2 className="size-4 animate-spin" />
                       {t(storeTextKey(isAndroidApp(), "purchasing", "paywall.purchasing"))}
                     </>
                   ) : !canBuyPremium && priceLoading ? (
                     <>
-                      <Loader2 className="size-3 animate-spin" />
+                      <Loader2 className="size-4 animate-spin" />
                       {t("paywall.priceLoading")}
                     </>
                   ) : (
@@ -299,32 +301,26 @@ function SettingsPage() {
                   )}
                 </Button>
               )}
-              {/* StoreKit could not deliver the product — neutral, retryable. */}
               {!premium.active && !purchaseError && priceUnavailable ? (
-                <div className="flex flex-col gap-1">
-                  <p role="status" className="text-[10px] font-semibold text-brand-black/75">
+                <div className="flex flex-col gap-2">
+                  <p role="status" className="text-sm font-semibold text-brand-black/75">
                     {t(storeTextKey(isAndroidApp(), "priceUnavailable", "paywall.priceUnavailable"))}
                   </p>
                   {canRetryPrices ? (
-                    <Button
-                      variant="outline"
-                      className="h-7 w-full text-[10px] font-semibold"
-                      onClick={() => store.retry()}
-                    >
+                    <Button variant="outline" className="h-11 w-full text-sm font-semibold" onClick={() => store.retry()}>
                       {t("common.retry")}
                     </Button>
                   ) : null}
                 </div>
               ) : null}
-              {/* Only a real, attempted purchase failure is shown as an error */}
               {!premium.active && purchaseError ? (
-                <div className="flex flex-col gap-1">
-                  <p role="alert" className="text-[10px] font-semibold text-destructive">
+                <div className="flex flex-col gap-2">
+                  <p role="alert" className="text-sm font-semibold text-destructive">
                     {purchaseError}
                   </p>
                   <Button
                     variant="outline"
-                    className="h-7 w-full text-[10px] font-semibold"
+                    className="h-11 w-full text-sm font-semibold"
                     onClick={() => {
                       setPurchaseError(null);
                       store.retry();
@@ -334,108 +330,81 @@ function SettingsPage() {
                   </Button>
                 </div>
               ) : null}
-
-              {/* Centered renewal note */}
-              <p className="text-center text-[10px] leading-snug text-brand-black/60">
-                {t("paywall.premium.renewal")}
-              </p>
+              {premium.active ? null : (
+                <p className="text-center text-sm leading-snug text-brand-black/60">
+                  {t("paywall.premium.renewal")}
+                </p>
+              )}
             </div>
-            <div className="pointer-events-none absolute -right-6 -top-6 size-20 rounded-full border-[8px] border-brand-black/5" />
+            <div className="pointer-events-none absolute -right-8 -top-8 size-24 rounded-full border-[10px] border-brand-black/5" />
           </div>
 
-          {/* One-off unlock */}
-          <div className="glass-primary relative overflow-hidden rounded-xl p-3.5">
-            <div className="relative z-10 flex flex-col gap-1.5">
-              {/* Title + price on one row */}
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="min-w-0 truncate text-base font-black leading-none text-brand-black">
+          {/* 3. One-off unlock — toned down, no inactive button */}
+          <RowGroup>
+            <div className="flex flex-col gap-1 px-4 py-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="min-w-0 truncate text-base font-semibold text-brand-black">
                   {t("paywall.single.title")}
                 </h2>
-                <span className="shrink-0 whitespace-nowrap text-sm font-black tabular-nums text-brand-black">
+                <span className="shrink-0 whitespace-nowrap text-base font-bold tabular-nums text-brand-black">
                   {unlockPrice ?? priceFallback}
                 </span>
               </div>
-              <p className="text-[10px] font-medium text-brand-black/75">
-                {t("paywall.single.body")}
-              </p>
-              <Button disabled className="h-7 w-full text-xs font-semibold">
-                {t("settings.singleCta")}
-              </Button>
-              <p className="text-center text-[10px] leading-snug text-brand-black/60">
-                {t("settings.singleNote")}
-              </p>
+              <p className="text-sm leading-snug text-brand-black/65">{t("settings.singleNote")}</p>
             </div>
-            <div className="pointer-events-none absolute -right-6 -top-6 size-20 rounded-full border-[8px] border-brand-black/5" />
-          </div>
+          </RowGroup>
         </section>
 
-        {/* Settings groups */}
+        {/* 4. Purchases and reports */}
+        <RowGroup>
+          <SettingsRow
+            icon={restoring ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
+            label={t("premium.restore")}
+            disabled={restoring}
+            onClick={() => void handleRestore()}
+          />
+          <SettingsRow
+            icon={<Settings2 className="size-4" />}
+            label={t("premium.manage")}
+            href={manageUrl}
+            onLinkClick={(e) => handleExternalLink(e, manageUrl)}
+          />
+          <SettingsRow
+            icon={<History className="size-4" />}
+            label={t("settings.history")}
+            onClick={() => {
+              void haptic("light");
+              void navigate({ to: "/historik" });
+            }}
+          />
+        </RowGroup>
+
+        {/* 5. About the app */}
         <section className="flex flex-col gap-2">
-          {/* Restore / Manage */}
-          <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              disabled={restoring}
-              onClick={() => void handleRestore()}
-              className="flex w-full items-center justify-between rounded-xl border border-brand-black/10 bg-brand-black/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-black/8 text-brand-black">
-                  {restoring ? (
-                    <Loader2 className="size-3 animate-spin" />
-                  ) : (
-                    <RefreshCw className="size-3" />
-                  )}
-                </span>
-                <span className="text-xs font-semibold text-brand-black">
-                  {t("premium.restore")}
-                </span>
-              </span>
-              <ChevronRight className="size-3 text-brand-black/40" />
-            </button>
-            <a
-              href={isAndroidApp() ? MANAGE_SUBSCRIPTION_URL_ANDROID : MANAGE_SUBSCRIPTION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) =>
-                handleExternalLink(e, isAndroidApp() ? MANAGE_SUBSCRIPTION_URL_ANDROID : MANAGE_SUBSCRIPTION_URL)
-              }
-              className="flex w-full items-center justify-between rounded-xl border border-brand-black/10 bg-brand-black/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-black/8 text-brand-black">
-                  <Settings2 className="size-3" />
-                </span>
-                <span className="text-xs font-semibold text-brand-black">{t("premium.manage")}</span>
-              </span>
-              <ChevronRight className="size-3 text-brand-black/40" />
-            </a>
-          </div>
+          <RowGroup>
+            <SettingsRow
+              icon={<FileText className="size-4" />}
+              label={t("settings.terms")}
+              href={LEGAL_URL}
+              onLinkClick={(e) => handleExternalLink(e, LEGAL_URL)}
+            />
+            <SettingsRow
+              icon={<ShieldCheck className="size-4" />}
+              label={t("settings.privacy")}
+              href={PRIVACY_URL}
+              onLinkClick={(e) => handleExternalLink(e, PRIVACY_URL)}
+            />
+          </RowGroup>
+          <AdPrivacyButton />
+        </section>
 
-          {/* History */}
-          <div className="flex flex-col gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                void haptic("light");
-                void navigate({ to: "/historik" });
-              }}
-              className="flex w-full items-center justify-between rounded-xl border border-brand-black/10 bg-brand-black/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-black/8 text-brand-black">
-                  <History className="size-3" />
-                </span>
-                <span className="text-xs font-semibold text-brand-black">{t("settings.history")}</span>
-              </span>
-              <ChevronRight className="size-3 text-brand-black/40" />
-            </button>
-          </div>
-
-          {/* Start over — clears the wizard answers only */}
-          <div className="flex flex-col gap-1">
-            <button
-              type="button"
+        {/* 6. Start over and delete — last, set apart */}
+        <section className="mt-4 flex flex-col gap-2 border-t border-brand-black/10 pt-6">
+          <RowGroup>
+            <SettingsRow
+              icon={<RotateCcw className="size-4" />}
+              label={confirmReset ? t("settings.resetConfirm") : t("settings.reset")}
+              tone={confirmReset ? "danger" : "default"}
               onClick={() => {
                 if (!confirmReset) {
                   void haptic("light");
@@ -447,65 +416,75 @@ function SettingsPage() {
                 setConfirmReset(false);
                 void navigate({ to: "/" });
               }}
-              className="flex w-full items-center justify-between rounded-xl border border-brand-black/10 bg-brand-black/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-black/8 text-brand-black">
-                  <RotateCcw className="size-3" />
-                </span>
-                <span className={`text-xs font-semibold ${confirmReset ? "text-destructive" : "text-brand-black"}`}>
-                  {confirmReset ? t("settings.resetConfirm") : t("settings.reset")}
-                </span>
-              </span>
-              <ChevronRight className="size-3 text-brand-black/40" />
-            </button>
-            <p className="px-1.5 text-[10px] text-brand-black/60">{t("settings.resetHint")}</p>
-          </div>
-
-          {/* Legal */}
-          <div className="flex flex-col gap-1.5">
-            <a
-              href={LEGAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => handleExternalLink(e, LEGAL_URL)}
-              className="flex w-full items-center justify-between rounded-xl border border-brand-black/10 bg-brand-black/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-black/8 text-brand-black">
-                  <FileText className="size-3" />
-                </span>
-                <span className="text-xs font-semibold text-brand-black">{t("settings.terms")}</span>
-              </span>
-              <ChevronRight className="size-3 text-brand-black/40" />
-            </a>
-            <a
-              href={PRIVACY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => handleExternalLink(e, PRIVACY_URL)}
-              className="flex w-full items-center justify-between rounded-xl border border-brand-black/10 bg-brand-black/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
-            >
-              <span className="flex items-center gap-2">
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-black/8 text-brand-black">
-                  <ShieldCheck className="size-3" />
-                </span>
-                <span className="text-xs font-semibold text-brand-black">{t("settings.privacy")}</span>
-              </span>
-              <ChevronRight className="size-3 text-brand-black/40" />
-            </a>
-            <AdPrivacyButton />
+            />
+          </RowGroup>
+          <p className="px-2 text-sm leading-snug text-brand-black/60">{t("settings.resetHint")}</p>
+          <div className="mt-2">
             <DeleteDataButton />
           </div>
         </section>
 
-        <footer className="pt-0.5 text-center">
-          <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-brand-black/30">
+        <footer className="pt-1 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-black/35">
             Mr. Solar Doc · v{CALCULATION_VERSION}
           </p>
         </footer>
       </main>
     </div>
+  );
+}
+
+function GroupLabel({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="px-2 text-xs font-bold uppercase tracking-widest text-brand-black/55">{children}</h2>
+  );
+}
+
+/** A quiet card holding rows separated by dividers. */
+function RowGroup({ children }: { children: ReactNode }) {
+  return (
+    <div className="shrink-0 divide-y divide-brand-black/10 overflow-hidden rounded-2xl border border-brand-black/10 bg-background/70">
+      {children}
+    </div>
+  );
+}
+
+type SettingsRowProps = {
+  icon: ReactNode;
+  label: string;
+  tone?: "default" | "danger";
+  disabled?: boolean;
+  onClick?: () => void;
+  href?: string;
+  onLinkClick?: (event: { preventDefault: () => void }) => void;
+};
+
+function SettingsRow({ icon, label, tone = "default", disabled, onClick, href, onLinkClick }: SettingsRowProps) {
+  const color = tone === "danger" ? "text-destructive" : "text-brand-black";
+  const className =
+    "flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors active:bg-brand-black/5 disabled:opacity-60";
+  const content = (
+    <>
+      <span className="flex min-w-0 items-center gap-3">
+        <span className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-black/8 ${color}`}>
+          {icon}
+        </span>
+        <span className={`text-base font-semibold ${color}`}>{label}</span>
+      </span>
+      <ChevronRight className="size-5 shrink-0 text-brand-black/35" />
+    </>
+  );
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onLinkClick} className={className}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <button type="button" disabled={disabled} onClick={onClick} className={className}>
+      {content}
+    </button>
   );
 }
 
@@ -540,17 +519,17 @@ function DeleteDataButton() {
         <button
           type="button"
           disabled={busy}
-          className="flex w-full items-center justify-between rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
+          className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-left transition-transform active:scale-[0.98]"
         >
-          <span className="flex items-center gap-2">
-            <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-              {busy ? <Loader2 className="size-3 animate-spin" /> : <Trash2 className="size-3" />}
+          <span className="flex items-center gap-3">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+              {busy ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
             </span>
-            <span className="text-xs font-semibold text-destructive">
+            <span className="text-base font-semibold text-destructive">
               {t("settings.deleteData")}
             </span>
           </span>
-          <ChevronRight className="size-3 text-destructive/50" />
+          <ChevronRight className="size-5 shrink-0 text-destructive/50" />
         </button>
       </AlertDialogTrigger>
       <AlertDialogContent>
