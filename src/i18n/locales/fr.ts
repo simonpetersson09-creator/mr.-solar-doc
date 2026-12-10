@@ -9,15 +9,6 @@ export const fr = {
     tagline: "Dimensionnez votre installation solaire en quelques minutes",
   },
   welcome: {
-    promise: "Découvrez si le solaire est rentable pour votre maison",
-    duration: "Environ 2 minutes",
-    short1Title: "Votre emplacement et votre toit",
-    short1Body: "Combien de soleil reçoit votre toit.",
-    short2Title: "La bonne taille",
-    short2Body: "Selon votre consommation et votre disjoncteur.",
-    short3Title: "Ce qu'elle peut coûter au maximum",
-    short3Body: "Selon la durée d'amortissement choisie.",
-    priceLine: "Rapport complet {{unlock}} · Premium {{premium}}",
     title: "Mr. Solar Doc",
     subtitle:
       "De quelle taille d'installation solaire avez-vous besoin et quelle valeur a-t-elle pour vous ?",
@@ -61,10 +52,6 @@ export const fr = {
     stepOf: "Étape {{current}} sur {{total}}",
   },
   address: {
-    positionError: "Impossible de confirmer cet emplacement. Vérifiez votre connexion et réessayez, ou choisissez une adresse dans les résultats.",
-    selectResult: "Choisissez une adresse dans les résultats pour confirmer l'emplacement.",
-    preparationError: "Impossible de préparer votre rapport. Vos réponses sont enregistrées. Vérifiez votre connexion et réessayez.",
-    preparationTimeout: "La préparation du rapport a pris trop de temps. Vos réponses sont enregistrées. Vérifiez votre connexion et réessayez.",
     title: "Où se trouve la propriété ?",
     subtitle: "Recherchez votre adresse ou touchez directement la carte.",
     placeholder: "Rechercher une adresse, ex. Rue Principale 1, Genève",
