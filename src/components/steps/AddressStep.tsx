@@ -350,12 +350,11 @@ return (
                 void haptic("medium");
                 onNext();
               }}
-className="h-auto flex-1 rounded-[24px] py-4 text-base font-bold shadow-cta"
-              variant="cta"
+className="h-auto flex-1 rounded-[24px] bg-primary py-4 text-base font-bold text-primary-foreground shadow-cta hover:bg-primary/90"
               size="lg"
             >
               {t("common.next")}
-              <ArrowRight className="size-4 text-accent" />
+              <ArrowRight className="size-4" />
             </Button>
           </div>
         </div>
