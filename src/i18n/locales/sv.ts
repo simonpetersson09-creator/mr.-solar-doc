@@ -71,7 +71,7 @@ export const sv = {
   address: {
     title: "Var finns fastigheten?",
     subtitle: "Sök din adress eller tryck direkt på kartan.",
-    placeholder: "Sök gatuadress eller ort",
+    placeholder: "Sök adress, t.ex. Storgatan 1, Uppsala",
     mapHint: "Tryck på kartan för att välja",
     searching: "Söker…",
     noResults: "Inga träffar. Prova en mer exakt adress.",
