@@ -105,7 +105,7 @@ const handleDialChange = (degrees: number) => {
     >
       <div className="relative">
         <RoofDial value={dialValue} onChange={handleDialChange} />
-        <div className="-mt-5 flex justify-center">
+        <div className="mt-2 flex justify-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground shadow-lg">
             {t(`roof.orientations.${nearestOrientation(dialValue)}`)}
             <span className="font-display text-accent tabular-nums">{dialValue}°</span>
@@ -128,7 +128,24 @@ const handleDialChange = (degrees: number) => {
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between">
             <Label className="text-xs text-muted-foreground">{t("roof.tilt")}</Label>
-            <span className="font-display text-xl font-extrabold tabular-nums">{tiltDegrees ?? 30}°</span>
+            <label className="flex items-baseline gap-0.5">
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={90}
+                aria-label={t("roof.tilt")}
+                value={tiltDegrees ?? 30}
+                onChange={(e) => {
+                  const n = Math.round(Number(e.target.value));
+                  if (!Number.isFinite(n)) return;
+                  setRoof(orientation, Math.min(90, Math.max(0, n)), azimuthDegrees);
+                }}
+                onFocus={(e) => e.target.select()}
+                className="font-display w-14 [appearance:textfield] rounded-lg [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none border bg-muted/50 px-1.5 py-0.5 text-right text-xl font-extrabold tabular-nums outline-hidden focus:ring-2 focus:ring-accent"
+              />
+              <span className="font-display text-xl font-extrabold">°</span>
+            </label>
           </div>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {TILT_PRESETS.map((deg) => {
@@ -177,15 +194,15 @@ const handleDialChange = (degrees: number) => {
           </span>
         )}
       </div>
-      <p className="text-center text-[10.5px] leading-snug text-muted-foreground">
-        {query.isError
-          ? pvgisError.kind === "over-sea"
+      {query.isError && (
+        <p className="text-center text-[11px] leading-snug text-muted-foreground">
+          {pvgisError.kind === "over-sea"
             ? t("roof.errorOverSea")
             : pvgisError.kind === "outside-coverage"
               ? t("roof.errorOutsideCoverage")
-              : t("roof.error")
-          : t("roof.disclaimer")}
-      </p>
+              : t("roof.error")}
+        </p>
+      )}
     </StepShell>
   );
 }

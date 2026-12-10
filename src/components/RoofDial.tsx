@@ -72,8 +72,9 @@ export function RoofDial({ value, onChange }: RoofDialProps) {
           <stop offset="1" stopColor="var(--card)" />
         </radialGradient>
         <linearGradient id="roofdial-pv" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3f5f95" />
-          <stop offset="1" stopColor="#1c2c4d" />
+          <stop offset="0" stopColor="#2f4f86" />
+          <stop offset="0.55" stopColor="#1a2d55" />
+          <stop offset="1" stopColor="#0f1c3a" />
         </linearGradient>
         <filter id="roofdial-sh" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0" dy="8" stdDeviation="8" floodOpacity="0.16" />
@@ -91,8 +92,18 @@ export function RoofDial({ value, onChange }: RoofDialProps) {
       <g transform={`rotate(${value - 180} ${C} ${C})`} filter="url(#roofdial-sh)">
         <rect x={C - 48} y={C - 52} width={96} height={104} rx={10} fill="var(--foreground)" opacity="0.9" />
         <line x1={C - 48} y1={C} x2={C + 48} y2={C} stroke="var(--card)" strokeOpacity="0.35" strokeWidth={2} />
-        {[-40, -13, 14].map((dx) => (
-          <rect key={dx} x={C + dx} y={C + 7} width={25} height={38} rx={3} fill="url(#roofdial-pv)" stroke="#a8bde3" strokeWidth={0.8} />
+        {[-41, -12.5, 16].map((dx) => (
+          <g key={dx}>
+            <rect x={C + dx} y={C + 6} width={25.5} height={40} rx={2.5} fill="#cfd6e0" />
+            <rect x={C + dx + 1.5} y={C + 7.5} width={22.5} height={37} rx={1.5} fill="url(#roofdial-pv)" />
+            {[1, 2].map((i) => (
+              <line key={`v${i}`} x1={C + dx + 1.5 + i * 7.5} y1={C + 7.5} x2={C + dx + 1.5 + i * 7.5} y2={C + 44.5} stroke="#8fa8d4" strokeOpacity="0.45" strokeWidth={0.6} />
+            ))}
+            {[1, 2, 3, 4, 5].map((i) => (
+              <line key={`h${i}`} x1={C + dx + 1.5} y1={C + 7.5 + i * 6.17} x2={C + dx + 24} y2={C + 7.5 + i * 6.17} stroke="#8fa8d4" strokeOpacity="0.45" strokeWidth={0.6} />
+            ))}
+            <polygon points={`${C + dx + 1.5},${C + 7.5} ${C + dx + 14},${C + 7.5} ${C + dx + 1.5},${C + 26}`} fill="#ffffff" opacity="0.14" />
+          </g>
         ))}
       </g>
       {/* Sun handle on the ring. */}
