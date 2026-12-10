@@ -52,7 +52,9 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
   const shortMonths = i18n.t("months.short", { returnObjects: true }) as string[];
 
   const [annual, setAnnual] = useState<string>(storedAnnual ? String(storedAnnual) : "");
-  const [useMonthly, setUseMonthly] = useState(Boolean(storedMonthly));
+  const [useMonthly, setUseMonthly] = useState(
+    Boolean(storedMonthly) && storedInputType !== "annual-profile" && storedInputType !== "annual-only",
+  );
   const [monthlyOpen, setMonthlyOpen] = useState(false);
   const [monthly, setMonthly] = useState<string[]>(
     storedMonthly
