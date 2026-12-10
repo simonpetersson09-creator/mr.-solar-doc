@@ -135,6 +135,8 @@ export const fr = {
     errorSource: "PVGIS : {{message}}",
   },
   consumption: {
+    optional: "Facultatif",
+    or: "ou",
     subtitleShort: "C'est sur votre facture. Pas sûr ? Choisissez le cas le plus proche.",
     presets: { apartment: "Appartement", house: "Maison", electricHeating: "Maison + chauffage électrique" },
     validation: {
@@ -145,6 +147,7 @@ export const fr = {
       monthUneven: "Un mois se démarque des autres. Vérifiez-le si cela ne semble pas correct.",
     },
     shape: {
+      optionalTitle: "Répartition sur l'année",
       question:
         "Comment votre consommation électrique est-elle habituellement répartie sur l'année ?",
       help: "Nous utilisons votre réponse pour estimer une répartition mensuelle de votre consommation annuelle.",

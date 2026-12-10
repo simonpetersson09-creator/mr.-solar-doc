@@ -145,6 +145,8 @@ export const hu = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Nem kötelező",
+    or: "vagy",
     subtitleShort: "A számlán szerepel. Nem biztos? Válassza a leghasonlóbbat.",
     presets: { apartment: "Lakás", house: "Családi ház", electricHeating: "Ház + elektromos fűtés" },
     validation: {
@@ -155,6 +157,7 @@ export const hu = {
       monthUneven: "Az egyik hónap kilóg a többi közül. Ellenőrizze, ha ez nem helyes.",
     },
     shape: {
+      optionalTitle: "Eloszlás az év során",
       question: "Hogyan oszlik meg jellemzően a villamosenergia-fogyasztása az év során?",
       help: "A válaszát arra használjuk, hogy megbecsüljük az éves fogyasztás havi eloszlását.",
       previewTitle: "Az Ön becsült fogyasztási profilja",

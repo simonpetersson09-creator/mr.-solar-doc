@@ -134,6 +134,8 @@ export const pl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Opcjonalnie",
+    or: "lub",
     subtitleShort: "Jest na rachunku. Nie wiesz? Wybierz najbardziej podobny dom.",
     presets: { apartment: "Mieszkanie", house: "Dom", electricHeating: "Dom + ogrzewanie elektryczne" },
     validation: {
@@ -144,6 +146,7 @@ export const pl = {
       monthUneven: "Jeden miesiąc odróżnia się od pozostałych. Sprawdź go ponownie, jeśli to nieprawidłowe.",
     },
     shape: {
+      optionalTitle: "Rozkład w ciągu roku",
       question: "Jak zazwyczaj rozkłada się Twoje zużycie energii elektrycznej w ciągu roku?",
       help: "Wykorzystujemy Twoją odpowiedź do oszacowania miesięcznego rozkładu Twojego rocznego zużycia.",
       previewTitle: "Twój szacowany profil zużycia",

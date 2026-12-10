@@ -147,6 +147,8 @@ export const nl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Optioneel",
+    or: "of",
     subtitleShort: "Staat op je rekening. Twijfel? Kies wat op je woning lijkt.",
     presets: { apartment: "Appartement", house: "Woning", electricHeating: "Woning + elektrische verwarming" },
     validation: {
@@ -157,6 +159,7 @@ export const nl = {
       monthUneven: "Eén maand wijkt af van de rest. Controleer deze nog eens als dat niet klopt.",
     },
     shape: {
+      optionalTitle: "Verdeling over het jaar",
       question: "Hoe is je stroomverbruik meestal verdeeld over het jaar?",
       help: "We gebruiken je antwoord om een maandverdeling van je jaarverbruik te schatten.",
       previewTitle: "Je geschatte verbruiksprofiel",

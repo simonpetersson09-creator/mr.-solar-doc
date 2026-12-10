@@ -133,6 +133,8 @@ export const lt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Neprivaloma",
+    or: "arba",
     subtitleShort: "Nurodyta sąskaitoje. Nežinote? Pasirinkite panašiausią.",
     presets: { apartment: "Butas", house: "Namas", electricHeating: "Namas + elektrinis šildymas" },
     validation: {
@@ -143,6 +145,7 @@ export const lt = {
       monthUneven: "Vienas mėnuo išsiskiria iš kitų. Patikrinkite jį dar kartą, jei tai neteisinga.",
     },
     shape: {
+      optionalTitle: "Pasiskirstymas per metus",
       question: "Kaip paprastai pasiskirsto jūsų elektros suvartojimas per metus?",
       help: "Naudojame jūsų atsakymą, kad įvertintume jūsų metinio suvartojimo pasiskirstymą mėnesiais.",
       previewTitle: "Numatomas jūsų suvartojimo profilis",

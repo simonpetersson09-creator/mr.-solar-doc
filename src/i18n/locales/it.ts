@@ -133,6 +133,8 @@ export const it = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Facoltativo",
+    or: "oppure",
     subtitleShort: "È in bolletta. Non sei sicuro? Scegli l'opzione più simile.",
     presets: { apartment: "Appartamento", house: "Casa", electricHeating: "Casa + riscaldamento elettrico" },
     validation: {
@@ -143,6 +145,7 @@ export const it = {
       monthUneven: "Un mese si distingue dagli altri. Ricontrollalo se non è corretto.",
     },
     shape: {
+      optionalTitle: "Distribuzione nell'anno",
       question: "Come si distribuisce solitamente il tuo consumo elettrico durante l'anno?",
       help: "Utilizziamo la tua risposta per stimare una ripartizione mensile del tuo consumo annuo.",
       previewTitle: "Il tuo profilo di consumo stimato",

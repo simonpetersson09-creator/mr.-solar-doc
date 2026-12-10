@@ -145,6 +145,8 @@ export const sr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Opciono",
+    or: "ili",
     subtitleShort: "Piše na računu. Niste sigurni? Izaberite najsličnije.",
     presets: { apartment: "Stan", house: "Kuća", electricHeating: "Kuća + električno grejanje" },
     validation: {
@@ -155,6 +157,7 @@ export const sr = {
       monthUneven: "Један месец одступа од осталих. Проверите га ако то није тачно.",
     },
     shape: {
+      optionalTitle: "Raspodela tokom godine",
       question: "Како је ваша потрошња струје обично распоређена током године?",
       help: "Ваш одговор користимо за процену месечне расподеле ваше годишње потрошње.",
       previewTitle: "Ваш процењени профил потрошње",

@@ -145,6 +145,8 @@ export const en = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Optional",
+    or: "or",
     subtitleShort: "It's on your bill. Not sure? Pick what's closest to your home.",
     presets: { apartment: "Apartment", house: "House", electricHeating: "House + electric heating" },
     validation: {
@@ -155,6 +157,7 @@ export const en = {
       monthUneven: "One month stands out from the rest. Double-check it if that is not correct.",
     },
     shape: {
+      optionalTitle: "Spread over the year",
       question: "How is your electricity use usually spread across the year?",
       help: "We use your answer to estimate a monthly split of your annual consumption.",
       previewTitle: "Your estimated consumption profile",

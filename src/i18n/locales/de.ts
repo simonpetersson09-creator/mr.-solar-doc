@@ -134,6 +134,8 @@ export const de = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Optional",
+    or: "oder",
     subtitleShort: "Steht auf der Stromrechnung. Unsicher? Wähle, was passt.",
     presets: { apartment: "Wohnung", house: "Haus", electricHeating: "Haus + Elektroheizung" },
     validation: {
@@ -144,6 +146,7 @@ export const de = {
       monthUneven: "Ein Monat weicht von den anderen ab. Überprüfe ihn, falls das nicht richtig ist.",
     },
     shape: {
+      optionalTitle: "Verteilung über das Jahr",
       question: "Wie verteilt sich Ihr Stromverbrauch normalerweise über das Jahr?",
       help: "Wir verwenden Ihre Antwort, um eine monatliche Verteilung Ihres Jahresverbrauchs zu schätzen.",
       previewTitle: "Ihr geschätztes Verbrauchsprofil",

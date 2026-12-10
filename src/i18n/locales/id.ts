@@ -138,6 +138,8 @@ export const id = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Opsional",
+    or: "atau",
     subtitleShort: "Tertera di tagihan. Ragu? Pilih yang paling mirip.",
     presets: { apartment: "Apartemen", house: "Rumah", electricHeating: "Rumah + pemanas listrik" },
     validation: {
@@ -148,6 +150,7 @@ export const id = {
       monthUneven: "Satu bulan tampak berbeda dari yang lain. Periksa kembali jika itu tidak benar.",
     },
     shape: {
+      optionalTitle: "Sebaran sepanjang tahun",
       question: "Bagaimana biasanya pemakaian listrik Anda tersebar sepanjang tahun?",
       help: "Kami menggunakan jawaban Anda untuk memperkirakan pembagian bulanan dari konsumsi tahunan Anda.",
       previewTitle: "Profil konsumsi perkiraan Anda",

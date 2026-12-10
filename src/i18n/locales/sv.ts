@@ -145,6 +145,8 @@ export const sv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Valfritt",
+    or: "eller",
     subtitleShort: "Står på elräkningen. Osäker? Välj det som liknar ditt hem.",
     presets: { apartment: "Lägenhet", house: "Villa", electricHeating: "Villa + elvärme" },
     validation: {
@@ -155,6 +157,7 @@ export const sv = {
       monthUneven: "En månad sticker ut från de övriga. Dubbelkolla värdet om det inte stämmer.",
     },
     shape: {
+      optionalTitle: "Fördelning över året",
       question: "Hur brukar din elanvändning vara fördelad över året?",
       help: "Vi använder ditt svar för att uppskatta en månadsfördelning av din årsförbrukning.",
       previewTitle: "Din uppskattade förbrukningsprofil",

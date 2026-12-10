@@ -130,6 +130,8 @@ export const fi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Valinnainen",
+    or: "tai",
     subtitleShort: "Löytyy sähkölaskusta. Epävarma? Valitse kotiasi lähin.",
     presets: { apartment: "Kerrostalo", house: "Omakotitalo", electricHeating: "Omakotitalo + sähkölämmitys" },
     validation: {
@@ -140,6 +142,7 @@ export const fi = {
       monthUneven: "Yksi kuukausi erottuu muista. Tarkista se, jos se ei pidä paikkaansa.",
     },
     shape: {
+      optionalTitle: "Jakautuminen vuoden aikana",
       question: "Miten sähkönkulutuksesi jakaantuu yleensä vuoden aikana?",
       help: "Käytämme vastaustasi arvioidaksemme vuotuisen kulutuksesi kuukausijakauman.",
       previewTitle: "Arvioitu kulutusprofiilisi",

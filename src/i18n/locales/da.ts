@@ -131,6 +131,8 @@ export const da = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Valgfrit",
+    or: "eller",
     subtitleShort: "Står på elregningen. Usikker? Vælg det, der ligner dit hjem.",
     presets: { apartment: "Lejlighed", house: "Villa", electricHeating: "Villa + elvarme" },
     validation: {
@@ -141,6 +143,7 @@ export const da = {
       monthUneven: "En måned skiller sig ud fra de øvrige. Dobbelttjek den, hvis det ikke er korrekt.",
     },
     shape: {
+      optionalTitle: "Fordeling over året",
       question: "Hvordan er dit elforbrug normalt fordelt over året?",
       help: "Vi bruger dit svar til at estimere en månedsfordeling af dit årsforbrug.",
       previewTitle: "Din estimerede forbrugsprofil",

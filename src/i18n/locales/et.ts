@@ -132,6 +132,8 @@ export const et = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Valikuline",
+    or: "või",
     subtitleShort: "See on arvel. Pole kindel? Vali kõige sarnasem.",
     presets: { apartment: "Korter", house: "Eramu", electricHeating: "Eramu + elektriküte" },
     validation: {
@@ -142,6 +144,7 @@ export const et = {
       monthUneven: "Üks kuu erineb teistest. Kontrollige seda, kui see ei ole õige.",
     },
     shape: {
+      optionalTitle: "Jaotus aasta jooksul",
       question: "Kuidas jaotub sinu elektritarbimine tavaliselt aasta lõikes?",
       help: "Kasutame sinu vastust, et hinnata sinu aastatarbimise kuupõhist jaotust.",
       previewTitle: "Sinu hinnanguline tarbimise profiil",

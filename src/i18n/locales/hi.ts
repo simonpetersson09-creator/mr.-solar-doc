@@ -145,6 +145,8 @@ export const hi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "वैकल्पिक",
+    or: "या",
     subtitleShort: "यह बिल पर होता है। पक्का नहीं? अपने घर जैसा चुनें।",
     presets: { apartment: "फ़्लैट", house: "मकान", electricHeating: "मकान + बिजली हीटिंग" },
     validation: {
@@ -155,6 +157,7 @@ export const hi = {
       monthUneven: "एक महीना बाकियों से अलग दिखता है। यदि यह सही नहीं है तो दोबारा जांच लें।",
     },
     shape: {
+      optionalTitle: "साल भर में बँटवारा",
       question: "आपकी बिजली खपत आमतौर पर पूरे साल कैसे बंटी होती है?",
       help: "हम आपके जवाब का उपयोग आपकी वार्षिक खपत का मासिक विभाजन अनुमानित करने के लिए करते हैं।",
       previewTitle: "आपका अनुमानित खपत प्रोफ़ाइल",

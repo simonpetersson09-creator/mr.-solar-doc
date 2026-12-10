@@ -131,6 +131,8 @@ export const cs = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Volitelné",
+    or: "nebo",
     subtitleShort: "Najdete na faktuře. Nevíte? Vyberte nejpodobnější.",
     presets: { apartment: "Byt", house: "Rodinný dům", electricHeating: "Dům + elektrické topení" },
     validation: {
@@ -141,6 +143,7 @@ export const cs = {
       monthUneven: "Jeden měsíc se odlišuje od ostatních. Pokud to není správně, zkontrolujte to znovu.",
     },
     shape: {
+      optionalTitle: "Rozložení během roku",
       question: "Jak je vaše spotřeba elektřiny obvykle rozdělena v průběhu roku?",
       help: "Vaši odpověď použijeme k odhadu měsíčního rozdělení vaší roční spotřeby.",
       previewTitle: "Váš odhadovaný profil spotřeby",

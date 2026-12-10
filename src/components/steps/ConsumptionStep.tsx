@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BarChart3, Building2, CheckCircle2, ChevronRight, FileUp, Home, HousePlug, Loader2, X } from "lucide-react";
+import { ArrowRight, BarChart3, Building2, CheckCircle2, ChevronDown, ChevronRight, FileUp, Home, HousePlug, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -142,6 +142,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
   };
 
   const previousAnnualRef = useRef("");
+  const [shapeOpen, setShapeOpen] = useState(false);
   const annualDisplay = /^\d+$/.test(annual) ? formatNumber(Number(annual), locale) : annual;
   const monthlyFilledCount = monthly.filter((value) => value.trim() !== "").length;
   const monthlyComplete = !useMonthly || monthlyFilledCount === 12;
@@ -310,6 +311,12 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
         ) : null}
 
 
+      </div>
+
+      <div className="flex items-center gap-3 px-2" aria-hidden="true">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-xs font-semibold text-muted-foreground">{t("consumption.or")}</span>
+        <span className="h-px flex-1 bg-border" />
       </div>
 
       {/* ── Upload card ── separate from manual entry ── */}
@@ -547,7 +554,20 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
       </div>
 
       {showEstimatedProfile && estimatedMonthly ? (
-        <div className="surface-light card-elevated space-y-2.5 rounded-3xl px-3.5 py-3.5">
+        <div className="surface-light card-elevated space-y-2.5 rounded-3xl px-3.5 py-3">
+          <button
+            type="button"
+            aria-expanded={shapeOpen}
+            onClick={() => setShapeOpen((open) => !open)}
+            className="flex w-full items-center gap-3 text-left"
+          >
+            <span className="min-w-0 flex-1 text-sm font-bold text-foreground">{t("consumption.shape.optionalTitle")}</span>
+            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+              {t("consumption.optional")}
+            </span>
+            <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${shapeOpen ? "rotate-180" : ""}`} />
+          </button>
+          {shapeOpen ? (<>
           <div>
             <p className="text-xs font-medium text-white">{t("consumption.shape.question")}</p>
             <p className="text-xs text-white/70">{t("consumption.shape.help")}</p>
@@ -583,6 +603,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 : t("consumption.shape.estimatedNote")}
             </p>
           </div>
+          </>) : null}
         </div>
       ) : null}
     </StepShell>

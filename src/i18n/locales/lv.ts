@@ -131,6 +131,8 @@ export const lv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Neobligāti",
+    or: "vai",
     subtitleShort: "Tas ir rēķinā. Neesat drošs? Izvēlieties līdzīgāko.",
     presets: { apartment: "Dzīvoklis", house: "Māja", electricHeating: "Māja + elektriskā apkure" },
     validation: {
@@ -141,6 +143,7 @@ export const lv = {
       monthUneven: "Viens mēnesis izceļas no pārējiem. Pārbaudiet to vēlreiz, ja tas nav pareizi.",
     },
     shape: {
+      optionalTitle: "Sadalījums gada laikā",
       question: "Kā parasti sadalās jūsu elektroenerģijas patēriņš visa gada garumā?",
       help: "Mēs izmantojam jūsu atbildi, lai aplēstu gada patēriņa sadalījumu pa mēnešiem.",
       previewTitle: "Jūsu aplēstais patēriņa profils",

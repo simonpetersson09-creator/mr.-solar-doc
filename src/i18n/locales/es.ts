@@ -146,6 +146,8 @@ export const es = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Opcional",
+    or: "o",
     subtitleShort: "Está en tu factura. ¿No lo sabes? Elige lo más parecido.",
     presets: { apartment: "Piso", house: "Casa", electricHeating: "Casa + calefacción eléctrica" },
     validation: {
@@ -156,6 +158,7 @@ export const es = {
       monthUneven: "Un mes se destaca del resto. Vuelve a comprobarlo si no es correcto.",
     },
     shape: {
+      optionalTitle: "Reparto a lo largo del año",
       question: "¿Cómo se reparte normalmente tu consumo eléctrico a lo largo del año?",
       help: "Usamos tu respuesta para estimar un reparto mensual de tu consumo anual.",
       previewTitle: "Tu perfil de consumo estimado",

@@ -145,6 +145,8 @@ export const tr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "İsteğe bağlı",
+    or: "veya",
     subtitleShort: "Faturanızda yazar. Emin değil misiniz? En yakın olanı seçin.",
     presets: { apartment: "Daire", house: "Müstakil ev", electricHeating: "Ev + elektrikli ısıtma" },
     validation: {
@@ -155,6 +157,7 @@ export const tr = {
       monthUneven: "Bir ay diğerlerinden farklı görünüyor. Doğru değilse tekrar kontrol edin.",
     },
     shape: {
+      optionalTitle: "Yıl içindeki dağılım",
       question: "Elektrik kullanımınız yıl boyunca genellikle nasıl dağılıyor?",
       help: "Yanıtınızı yıllık tüketiminizin aylık dağılımını tahmin etmek için kullanıyoruz.",
       previewTitle: "Tahmini tüketim profiliniz",

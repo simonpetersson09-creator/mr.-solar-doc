@@ -141,6 +141,8 @@ export const he = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "אופציונלי",
+    or: "או",
     subtitleShort: "מופיע בחשבון. לא בטוחים? בחרו את הדומה לביתכם.",
     presets: { apartment: "דירה", house: "בית פרטי", electricHeating: "בית + חימום חשמלי" },
     validation: {
@@ -151,6 +153,7 @@ export const he = {
       monthUneven: "חודש אחד בולט ביחס לשאר. בדוק שוב אם זה אינו נכון.",
     },
     shape: {
+      optionalTitle: "פיזור לאורך השנה",
       question: "כיצד מתפלגת צריכת החשמל שלכם בדרך כלל לאורך השנה?",
       help: "אנו משתמשים בתשובתכם כדי להעריך פיזור חודשי של הצריכה השנתית שלכם.",
       previewTitle: "פרופיל הצריכה המשוער שלכם",

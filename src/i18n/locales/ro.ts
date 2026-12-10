@@ -146,6 +146,8 @@ export const ro = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Opțional",
+    or: "sau",
     subtitleShort: "Apare pe factură. Nu știi? Alege varianta cea mai apropiată.",
     presets: { apartment: "Apartament", house: "Casă", electricHeating: "Casă + încălzire electrică" },
     validation: {
@@ -156,6 +158,7 @@ export const ro = {
       monthUneven: "O lună iese în evidență față de celelalte. Verifică din nou dacă nu este corect.",
     },
     shape: {
+      optionalTitle: "Distribuția pe parcursul anului",
       question: "Cum se distribuie de obicei consumul tău de energie pe parcursul anului?",
       help: "Folosim răspunsul tău pentru a estima o distribuție lunară a consumului anual.",
       previewTitle: "Profilul tău estimat de consum",

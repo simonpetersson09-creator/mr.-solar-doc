@@ -129,6 +129,8 @@ export const sl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    optional: "Neobvezno",
+    or: "ali",
     subtitleShort: "Piše na računu. Niste prepričani? Izberite najbolj podobno.",
     presets: { apartment: "Stanovanje", house: "Hiša", electricHeating: "Hiša + električno ogrevanje" },
     validation: {
@@ -139,6 +141,7 @@ export const sl = {
       monthUneven: "En mesec izstopa od ostalih. Preverite ga, če to ni pravilno.",
     },
     shape: {
+      optionalTitle: "Porazdelitev čez leto",
       question: "Kako je vaša poraba električne energije običajno porazdeljena skozi leto?",
       help: "Vaš odgovor uporabimo za oceno mesečne porazdelitve vaše letne porabe.",
       previewTitle: "Vaš ocenjeni profil porabe",
