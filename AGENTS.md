@@ -11,6 +11,9 @@
 
 ## Architecture rules
 
+- Resolve map coordinates, label and country atomically; ignore superseded requests and require a matching confirmed address before advancing. Why: stale address metadata must never drive a new site's calculation.
+- Bound purchase preparation with a deadline and check cancellation before local receipt writes; retries stay user-triggered. Why: network stalls must release the UI without late results overwriting a newer attempt.
+
 - Purchases (unlock + Premium) are verified server-side only, never trusted from the client. Apple uses `src/lib/apple-iap.server.ts`, Google Play uses `src/lib/google-play.server.ts` (service-account secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`, package `GOOGLE_PLAY_PACKAGE_NAME`). The store switch lives in `purchase-service.ts` (`route()` picks the Google action on Android); both stores share the same product ids in `src/config/purchase.ts` and the same receipt tables (`calculations.store`, `premium_subscriptions.google_purchase_token`).
 - The native app talks to the paywall through the stable REST route `/api/public/purchase`, not server-function RPC ids, because RPC ids drift between bundled builds and the published backend.
 - The Android `store`/token columns must keep their unique index on `premium_subscriptions.google_purchase_token` — the Premium upsert depends on it.

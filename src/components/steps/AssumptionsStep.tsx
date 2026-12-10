@@ -1,5 +1,5 @@
 import { AlertTriangle, ArrowRight, CircleAlert } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -50,13 +50,18 @@ interface AssumptionsStepProps {
   totalSteps: number;
   onBack: () => void;
   onSubmit: () => void;
+  preparationError?: string | null;
 }
 
-export function AssumptionsStep({ totalSteps, onBack, onSubmit }: AssumptionsStepProps) {
+export function AssumptionsStep({ totalSteps, onBack, onSubmit, preparationError }: AssumptionsStepProps) {
   const { t } = useTranslation();
   const { locale } = useAppLocale();
   const { result, outcome, market } = useCalculation();
   const [showExportInfo, setShowExportInfo] = useState(false);
+  const footerRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (preparationError) footerRef.current?.scrollIntoView?.({ block: "end" });
+  }, [preparationError]);
   const setSelfConsumptionShare = useWizardStore((s) => s.setSelfConsumptionShare);
   const resetSelfConsumptionShare = useWizardStore((s) => s.resetSelfConsumptionShare);
   const loadProfileClass = useWizardStore((s) => s.loadProfileClass);
@@ -146,6 +151,8 @@ export function AssumptionsStep({ totalSteps, onBack, onSubmit }: AssumptionsSte
 title={t("result.adjustAssumptions")}
       onBack={onBack}
       footer={
+        <div ref={footerRef}>
+        {preparationError ? <p role="alert" className="mb-3 text-sm text-destructive">{preparationError}</p> : null}
         <Button
 className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
           variant="cta"
@@ -157,9 +164,10 @@ className="h-auto w-full rounded-[24px] py-4 text-base font-bold shadow-cta"
             onSubmit();
           }}
         >
-          {t("fuse.calculate")}
+          {t(preparationError ? "common.retry" : "fuse.calculate")}
           <ArrowRight className="size-4 text-accent" />
         </Button>
+        </div>
       }
     >
       {gridTooSmall ? (

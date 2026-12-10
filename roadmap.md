@@ -1,5 +1,11 @@
 # Roadmap
 
+## Adress och köpförberedelse
+- [x] Rätta ändrad adress, misslyckad kartadress och samtidiga platsval; visa bekräftad plats och återförsök.
+- [x] Begränsa väntan på köpförberedelse och visa begripligt fel med Försök igen utan att tappa svar; släpp även väntskärmen vid fel.
+- [x] Kontrollera samma platsregel i återupptagen guide, soldata, resultat, PDF och historik: dessa läser bekräftad plats eller oförändrad lokal rapport. Webben och telefonen delar köpförberedelsen; kvittofunktionen lagrar ingen plats. Tidigare betalda rapporter och butiksverifiering är orörda.
+- [x] 17 riktade tester godkända; mobilprov med riktig adress, misslyckat kartval, återförsök, hela guiden och tidsgräns följd av rapport i förhandsvisningen. Senaste kontrollen godkänd; inget publicerat. Telefonprov kräver nytt appbygge.
+
 ## Appstartannons på steg 1
 - [x] Låt en sparad guide inte längre avbryta lanceringen: App Open får visas på steg 1 vid kallstart, men bara fram till första interaktionen.
 - [x] Lägg till regressionstest för båda vägarna: 1 585 apptester godkända och build OK; ingen publicering.

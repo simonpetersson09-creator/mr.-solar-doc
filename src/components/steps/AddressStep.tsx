@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ClientOnly, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CircleAlert, Loader2, MapPin, Minus, Plus, Search, Settings, Sun } from "lucide-react";
@@ -14,6 +14,7 @@ import { useWizardStore } from "@/state/wizard-store";
 import { getCurrencyCode, NEUTRAL_CURRENCY_CODE } from "@/config/countries";
 import { haptic, isNativePlatform } from "@/services/native-service";
 import { nativeGeocodingDiagnostic } from "@/services/native-geocoding";
+import { ADDRESS_RESOLUTION_TIMEOUT_MS, withDeadline } from "@/lib/operation-deadline";
 
 const MapPicker = lazy(() => import("@/components/MapPicker"));
 
@@ -35,6 +36,12 @@ export function AddressStep({ totalSteps, onNext }: AddressStepProps) {
 const [map, setMap] = useState<L.Map | null>(null);
   const [mapBusy, setMapBusy] = useState(false);
   const [showAddressInfo, setShowAddressInfo] = useState(false);
+  const [resolvingPosition, setResolvingPosition] = useState(false);
+  const [positionError, setPositionError] = useState(false);
+  const positionRequest = useRef(0);
+  const retryPosition = useRef<{ latitude: number; longitude: number } | null>(null);
+
+  useEffect(() => () => { positionRequest.current += 1; }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(query), 500);
@@ -53,22 +60,35 @@ const [map, setMap] = useState<L.Map | null>(null);
   }, [nativeDiagnostic]);
 
   const handlePositionChange = async (latitude: number, longitude: number) => {
-    const resolved = await resolvePosition(latitude, longitude, language).catch(() => null);
-    // Read the freshest store value: rapid clicks would otherwise mix data
-    // from a stale render.
-    const current = useWizardStore.getState().location;
-    setLocation({
-      address: resolved?.label ?? current?.address ?? "",
-      latitude,
-      longitude,
-      countryCode: resolved?.countryCode ?? current?.countryCode ?? "",
-      region: resolved?.region ?? current?.region ?? "",
-    });
-    if (resolved?.label) {
+    const request = ++positionRequest.current;
+    retryPosition.current = { latitude, longitude };
+    setResolvingPosition(true);
+    setPositionError(false);
+    setShowResults(false);
+    try {
+      const resolved = await withDeadline(
+        () => resolvePosition(latitude, longitude, language),
+        ADDRESS_RESOLUTION_TIMEOUT_MS,
+      );
+      if (request !== positionRequest.current) return;
+      if (!resolved?.label || !resolved.countryCode) throw new Error("UNRESOLVED_POSITION");
+      // Commit coordinates, address and country together, never mix old/new data.
+      setLocation({
+        address: resolved.label,
+        latitude,
+        longitude,
+        countryCode: resolved.countryCode,
+        region: resolved.region,
+      });
       setQuery(resolved.label);
-      setShowResults(false);
+      retryPosition.current = null;
+    } catch {
+      if (request === positionRequest.current) setPositionError(true);
+    } finally {
+      if (request === positionRequest.current) setResolvingPosition(false);
     }
   };
+  const confirmedLocation = Boolean(location && query === location.address && !resolvingPosition && !positionError);
 
   // Any country with a resolvable currency can continue: economics without
   // verified local defaults are entered by the user later in the wizard.
@@ -178,6 +198,10 @@ return (
               <Input
                 value={query}
                 onChange={(event) => {
+                  positionRequest.current += 1;
+                  retryPosition.current = null;
+                  setResolvingPosition(false);
+                  setPositionError(false);
                   setQuery(event.target.value);
                   setShowResults(true);
                 }}
@@ -185,7 +209,7 @@ return (
                 className="h-12 rounded-[18px] border-white/40 bg-white/10 pl-11 pr-10 text-[15px] font-medium text-foreground shadow-sm placeholder:text-muted-foreground focus:border-accent focus:ring-4 focus:ring-accent/30 focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/30"
                 autoComplete="off"
               />
-              {isFetching ? (
+              {isFetching || resolvingPosition ? (
                 <Loader2 className="absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
               ) : null}
 
@@ -197,6 +221,10 @@ return (
                         type="button"
                         className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary"
                         onClick={() => {
+                          positionRequest.current += 1;
+                          retryPosition.current = null;
+                          setResolvingPosition(false);
+                          setPositionError(false);
                           void haptic("light");
                           setLocation({
                             address: suggestion.label,
@@ -217,6 +245,21 @@ return (
                 </ul>
               ) : null}
             </div>
+
+            {resolvingPosition ? <p role="status" className="mt-2 text-sm text-foreground">{t("address.searching")}</p> : null}
+            {positionError ? (
+              <div role="alert" className="mt-2 text-sm text-foreground">
+                <p>{t("address.positionError")}</p>
+                <Button variant="secondary" size="sm" className="mt-2" onClick={() => {
+                  const position = retryPosition.current;
+                  if (position) void handlePositionChange(position.latitude, position.longitude);
+                }}>{t("common.retry")}</Button>
+              </div>
+            ) : confirmedLocation ? (
+              <p className="mt-2 text-sm text-foreground">{t("address.selected")}: {location?.address}</p>
+            ) : query && !showResults ? (
+              <p className="mt-2 text-sm text-foreground">{t("address.selectResult")}</p>
+            ) : null}
 
             {isError ? (
               <div className="mt-2">
@@ -290,8 +333,9 @@ return (
             <Button
               type="button"
               aria-label={t("common.next")}
-              disabled={!location || unsupportedMarket}
+              disabled={!confirmedLocation || unsupportedMarket}
               onClick={() => {
+                if (!confirmedLocation || unsupportedMarket) return;
                 void haptic("medium");
                 onNext();
               }}

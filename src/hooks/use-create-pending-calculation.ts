@@ -14,6 +14,7 @@ import { PRICE_SCENARIO_RATES } from "@/config/constants";
 import { SNAPSHOT_VERSION, type CalculationSnapshot } from "@/lib/calculation-snapshot";
 import { isDevUnlock } from "@/lib/dev-unlock";
 import { fetchFreshPremium } from "@/hooks/use-premium";
+import { PURCHASE_PREPARATION_TIMEOUT_MS, withDeadline } from "@/lib/operation-deadline";
 
 
 /**
@@ -43,13 +44,14 @@ export function useCreatePendingCalculation(): () => Promise<CreateCalculationOu
   const rememberToken = usePurchaseStore((s) => s.rememberToken);
   const queryClient = useQueryClient();
 
-  return useCallback(async () => {
+  return useCallback(() => withDeadline(async (signal) => {
     if (!result) return { ok: false, reused: false, revisionsLeft: 0, premiumActive: false };
 
     // Ask the server right now instead of trusting a cached answer: a stale
     // "not premium" would send a subscriber to the paywall and burn a free
     // recalculation.
     const premiumActive = await fetchFreshPremium(queryClient);
+    signal.throwIfAborted();
 
     const annualPriceChangeRate =
       wizard.priceScenario === "custom"
@@ -93,6 +95,7 @@ export function useCreatePendingCalculation(): () => Promise<CreateCalculationOu
       const claim = await claimRevision({
         data: { id: active.id, accessToken: active.accessToken },
       }).catch(() => null);
+      signal.throwIfAborted();
       if (claim?.granted) {
         saveLocal({
           id: active.id,
@@ -118,7 +121,7 @@ export function useCreatePendingCalculation(): () => Promise<CreateCalculationOu
         accessToken: "dev-local",
       };
     });
-
+    signal.throwIfAborted();
 
     saveLocal({
       id: created.id,
@@ -128,7 +131,7 @@ export function useCreatePendingCalculation(): () => Promise<CreateCalculationOu
     });
     setPending({ id: created.id, accessToken: created.accessToken });
     return { ok: true, reused: false, revisionsLeft: 0, premiumActive };
-  }, [
+  }, PURCHASE_PREPARATION_TIMEOUT_MS), [
     result,
     wizard,
     locale,

@@ -16,6 +16,7 @@ import { useWizardStore } from "@/state/wizard-store";
 import { isValidConnectionCapacity } from "@/config/connection-capacity";
 import { isDevUnlock } from "@/lib/dev-unlock";
 import { WelcomePage } from "@/components/WelcomePage";
+import { OperationTimeoutError, withDeadline } from "@/lib/operation-deadline";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,6 +40,8 @@ function WizardPage() {
   // "Simulerar"-overlay while step 5's calculation runs (Mr. Battery Doc-style).
   const [simulating, setSimulating] = useState(false);
   const [simDone, setSimDone] = useState(false);
+  const [preparationError, setPreparationError] = useState<string | null>(null);
+  const preparing = useRef(false);
   const hasStarted = useWizardStore((s) => s.hasStarted);
   const setStarted = useWizardStore((s) => s.setStarted);
   // Country never drives the UI language; only technical/economic profiles.
@@ -71,6 +74,59 @@ function WizardPage() {
     lastTracked.current = step;
     trackEvent("step_view", step);
   }, [hasStarted, step]);
+
+  const handleCalculate = async () => {
+    if (preparing.current) return;
+    preparing.current = true;
+    trackEvent("calculate", 5);
+    setPreparationError(null);
+    setSimulating(true);
+    setSimDone(false);
+    const startedAt = Date.now();
+    const finish = (to: "/resultat" | "/betalning") => {
+      setSimDone(true);
+      window.setTimeout(() => {
+        preparing.current = false;
+        void navigate({ to });
+      }, 480);
+    };
+    try {
+      const created = await createPending();
+      const wait = 1200 - (Date.now() - startedAt);
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+      if (!created.ok) {
+        setSimulating(false);
+        setSimDone(false);
+        preparing.current = false;
+        setPreparationError(i18n.t("result.calculationUnavailable"));
+        return;
+      }
+      if (created.reused) {
+        toast.success(i18n.t("result.revisionUsed", { left: created.revisionsLeft }));
+        finish("/resultat");
+        return;
+      }
+      const pending = usePurchaseStore.getState().pending;
+      if ((created.premiumActive || isDevUnlock()) && pending) {
+        usePurchaseStore.getState().rememberToken(pending);
+        // Entitlement remains server-verified; history marking cannot leave the UI stuck.
+        if (created.premiumActive) {
+          await withDeadline(() => unlockCalculationWithPremium({
+            data: { ...pending, deviceId: usePurchaseStore.getState().ensureDeviceId() },
+          }), 8_000).catch(() => null);
+        }
+        finish("/resultat");
+        return;
+      }
+      finish("/betalning");
+    } catch (error) {
+      setSimulating(false);
+      setSimDone(false);
+      preparing.current = false;
+      setPreparationError(i18n.t(error instanceof OperationTimeoutError
+        ? "address.preparationTimeout" : "address.preparationError"));
+    }
+  };
 
   if (!hasStarted) {
     return (
@@ -114,63 +170,9 @@ function WizardPage() {
       <SimulatingOverlay active={simulating} done={simDone} />
       <AssumptionsStep
         totalSteps={TOTAL_STEPS}
+        preparationError={preparationError}
         onBack={() => setStep(4)}
-        onSubmit={() => {
-          void (async () => {
-            trackEvent("calculate", 5);
-            setSimulating(true);
-            setSimDone(false);
-            // Keep the ring visible long enough to read as a real simulation.
-            const startedAt = Date.now();
-            const minShowMs = 1200;
-            // Let the ring visibly reach 100 % before leaving the page.
-            const finish = (to: "/resultat" | "/betalning") => {
-              setSimDone(true);
-              window.setTimeout(() => void navigate({ to }), 480);
-            };
-            try {
-              const created = await createPending();
-              const wait = minShowMs - (Date.now() - startedAt);
-              if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-              if (!created.ok) {
-                // The engine had no usable result (e.g. the cached solar data was
-                // dropped): say so instead of leaving a dead button.
-                setSimulating(false);
-                setSimDone(false);
-                toast.error(i18n.t("result.calculationUnavailable"));
-                return;
-              }
-              // A free recalculation on an already paid calculation opens directly.
-              if (created.reused) {
-                toast.success(
-                  i18n.t("result.revisionUsed", { left: created.revisionsLeft }),
-                );
-                finish("/resultat");
-                return;
-              }
-              // Premium (and dev bypass) skip the paywall: the calculation opens
-              // directly. Uses the server-fresh entitlement from the call above.
-              const pending = usePurchaseStore.getState().pending;
-              if ((created.premiumActive || isDevUnlock()) && pending) {
-                usePurchaseStore.getState().rememberToken(pending);
-                // Mark the receipt as paid via Premium so it shows up in history.
-                // The server re-checks the entitlement; failure never blocks.
-                if (created.premiumActive) {
-                  await unlockCalculationWithPremium({
-                    data: { ...pending, deviceId: usePurchaseStore.getState().ensureDeviceId() },
-                  }).catch(() => null);
-                }
-                finish("/resultat");
-                return;
-              }
-              finish("/betalning");
-            } catch (error) {
-              setSimulating(false);
-              setSimDone(false);
-              throw error;
-            }
-          })();
-        }}
+        onSubmit={() => void handleCalculate()}
       />
     </>
   );

@@ -24,6 +24,7 @@ export function SimulatingOverlay({ active, done }: SimulatingOverlayProps) {
 
   useEffect(() => {
     if (active) setVisible(true);
+    if (!active && !done) setVisible(false);
     if (done) {
       const id = window.setTimeout(() => setVisible(false), 520);
       return () => window.clearTimeout(id);
