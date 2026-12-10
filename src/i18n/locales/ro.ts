@@ -184,6 +184,7 @@ export const ro = {
       },
     },
     upload: {
+      fastest: "Cel mai rapid",
       rowTitle: "Citește factura în locul meu",
       rowHint: "PDF, Excel sau fotografie – completăm noi",
       yearQuestion: "Fișierul conține mai mulți ani. Care an doriți să folosiți?",

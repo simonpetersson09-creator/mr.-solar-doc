@@ -186,6 +186,7 @@ export const nl = {
       },
     },
     upload: {
+      fastest: "Snelst",
       rowTitle: "Lees mijn rekening voor me uit",
       rowHint: "PDF, Excel of foto – wij vullen het in",
       yearQuestion: "Het bestand bevat meerdere jaren. Welk jaar wil je gebruiken?",

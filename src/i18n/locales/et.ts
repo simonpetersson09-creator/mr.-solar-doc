@@ -170,6 +170,7 @@ export const et = {
       },
     },
     upload: {
+      fastest: "Kiireim",
       rowTitle: "Loe arve minu eest",
       rowHint: "PDF, Excel või foto – täidame ise",
       yearQuestion: "Fail sisaldab mitut aastat. Millist aastat soovite kasutada?",

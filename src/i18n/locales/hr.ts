@@ -184,6 +184,7 @@ export const hr = {
       },
     },
     upload: {
+      fastest: "Najbrže",
       rowTitle: "Očitaj račun umjesto mene",
       rowHint: "PDF, Excel ili fotografija – mi ispunimo",
       yearQuestion: "Datoteka sadrži više godina. Koju godinu želite koristiti?",

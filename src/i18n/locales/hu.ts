@@ -183,6 +183,7 @@ export const hu = {
       },
     },
     upload: {
+      fastest: "Leggyorsabb",
       rowTitle: "Olvassa le helyettem a számlát",
       rowHint: "PDF, Excel vagy fotó – kitöltjük",
       yearQuestion: "A fájl több évet tartalmaz. Melyik évet szeretné használni?",

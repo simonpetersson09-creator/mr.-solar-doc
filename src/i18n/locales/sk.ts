@@ -169,6 +169,7 @@ export const sk = {
       },
     },
     upload: {
+      fastest: "Najrýchlejšie",
       rowTitle: "Prečítať faktúru za mňa",
       rowHint: "PDF, Excel alebo foto – vyplníme za vás",
       yearQuestion: "Súbor obsahuje viac rokov. Ktorý rok chcete použiť?",

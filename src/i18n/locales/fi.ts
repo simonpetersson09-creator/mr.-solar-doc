@@ -168,6 +168,7 @@ export const fi = {
       },
     },
     upload: {
+      fastest: "Nopein",
       rowTitle: "Lue sähkölasku puolestani",
       rowHint: "PDF, Excel tai kuva – täytämme puolestasi",
       yearQuestion: "Tiedostossa on useita vuosia. Minkä vuoden haluat käyttää?",

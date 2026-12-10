@@ -268,7 +268,12 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
               <span className="font-sans text-sm font-bold text-muted-foreground">{t("units.kwhPerYear")}</span>
             </p>
           )}
-          <p className="mt-1.5 text-xs text-muted-foreground">{t("consumption.manual.presetsHint")}</p>
+          {!useMonthly ? (
+            <p className="mt-1.5 flex items-center justify-center gap-1 text-xs text-muted-foreground">
+              {valid ? <CheckCircle2 aria-hidden="true" className="size-3.5 text-emerald-600" /> : null}
+              {t("consumption.manual.presetsHint")}
+            </p>
+          ) : null}
         </div>
 
         {!useMonthly ? (
@@ -330,7 +335,10 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
             <FileUp className="size-[18px]" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-foreground">{t("consumption.upload.rowTitle")}</span>
+            <span className="block text-sm font-bold text-foreground">{t("consumption.upload.rowTitle")}{" "}
+              <span className="ml-1 rounded-full bg-accent px-1.5 py-0.5 align-middle text-[10px] font-bold text-accent-foreground">
+                {t("consumption.upload.fastest")}
+              </span></span>
             <span className="block text-xs leading-snug text-muted-foreground">{t("consumption.upload.rowHint")}</span>
           </span>
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" />

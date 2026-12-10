@@ -183,6 +183,7 @@ export const hi = {
       },
     },
     upload: {
+      fastest: "सबसे तेज़",
       rowTitle: "मेरे लिए बिल पढ़ें",
       rowHint: "PDF, Excel या फ़ोटो – हम भर देंगे",
       yearQuestion: "फ़ाइल में कई वर्ष हैं। आप कौन सा वर्ष उपयोग करना चाहते हैं?",

@@ -169,6 +169,7 @@ export const da = {
       },
     },
     upload: {
+      fastest: "Hurtigst",
       rowTitle: "Aflæs elregningen for mig",
       rowHint: "PDF, Excel eller foto – vi udfylder",
       yearQuestion: "Filen indeholder flere år. Hvilket år vil du bruge?",

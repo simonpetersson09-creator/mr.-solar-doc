@@ -173,6 +173,7 @@ export const pl = {
       },
     },
     upload: {
+      fastest: "Najszybciej",
       rowTitle: "Odczytaj rachunek za mnie",
       rowHint: "PDF, Excel lub zdjęcie – uzupełnimy za Ciebie",
       yearQuestion: "Plik zawiera kilka lat. Którego roku chcesz użyć?",

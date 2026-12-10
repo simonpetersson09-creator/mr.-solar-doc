@@ -171,6 +171,7 @@ export const it = {
       },
     },
     upload: {
+      fastest: "Più veloce",
       rowTitle: "Leggi la bolletta per me",
       rowHint: "PDF, Excel o foto – compiliamo noi",
       yearQuestion: "Il file contiene più anni. Quale anno vuoi usare?",

@@ -175,6 +175,7 @@ export const id = {
       default: { title: "Saya tidak tahu", description: "Gunakan profil perkiraan normal." },
     },
     upload: {
+      fastest: "Tercepat",
       rowTitle: "Bacakan tagihan untuk saya",
       rowHint: "PDF, Excel atau foto – kami isi",
       yearQuestion: "Berkas berisi beberapa tahun. Tahun mana yang ingin Anda gunakan?",

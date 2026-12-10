@@ -183,6 +183,7 @@ export const tr = {
       },
     },
     upload: {
+      fastest: "En hızlı",
       rowTitle: "Faturamı benim için oku",
       rowHint: "PDF, Excel veya fotoğraf – biz dolduralım",
       yearQuestion: "Dosya birden fazla yıl içeriyor. Hangi yılı kullanmak istiyorsunuz?",

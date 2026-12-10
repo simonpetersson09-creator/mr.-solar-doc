@@ -183,6 +183,7 @@ export const en = {
       },
     },
     upload: {
+      fastest: "Fastest",
       rowTitle: "Read my bill for me",
       rowHint: "PDF, Excel or photo – we fill it in",
       yearQuestion: "The file contains several years. Which year do you want to use?",

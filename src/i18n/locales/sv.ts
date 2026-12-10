@@ -183,6 +183,7 @@ export const sv = {
       },
     },
     upload: {
+      fastest: "Snabbast",
       rowTitle: "Läs av elräkningen åt mig",
       rowHint: "PDF, Excel eller foto – vi fyller i åt dig",
       yearQuestion: "Filen innehåller flera år. Vilket år vill du använda?",

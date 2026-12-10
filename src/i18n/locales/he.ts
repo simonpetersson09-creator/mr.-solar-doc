@@ -179,6 +179,7 @@ export const he = {
       },
     },
     upload: {
+      fastest: "הכי מהיר",
       rowTitle: "קראו את החשבון בשבילי",
       rowHint: "PDF, Excel או צילום – אנחנו נמלא",
       yearQuestion: "הקובץ מכיל כמה שנים. באיזו שנה להשתמש?",

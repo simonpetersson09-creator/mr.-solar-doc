@@ -176,6 +176,7 @@ export const fr = {
       },
     },
     upload: {
+      fastest: "Le plus rapide",
       rowTitle: "Lire ma facture pour moi",
       rowHint: "PDF, Excel ou photo – on remplit pour vous",
       yearQuestion: "Le fichier contient plusieurs années. Quelle année voulez-vous utiliser ?",

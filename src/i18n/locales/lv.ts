@@ -170,6 +170,7 @@ export const lv = {
       },
     },
     upload: {
+      fastest: "Ātrākais",
       rowTitle: "Nolasīt rēķinu manā vietā",
       rowHint: "PDF, Excel vai foto – aizpildīsim",
       yearQuestion: "Failā ir vairāki gadi. Kuru gadu vēlaties izmantot?",

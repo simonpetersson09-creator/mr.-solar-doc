@@ -172,6 +172,7 @@ export const de = {
       },
     },
     upload: {
+      fastest: "Am schnellsten",
       rowTitle: "Stromrechnung für mich auslesen",
       rowHint: "PDF, Excel oder Foto – wir tragen es ein",
       yearQuestion: "Die Datei enthält mehrere Jahre. Welches Jahr möchten Sie verwenden?",

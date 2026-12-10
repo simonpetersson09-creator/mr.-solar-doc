@@ -172,6 +172,7 @@ export const lt = {
       },
     },
     upload: {
+      fastest: "Greičiausia",
       rowTitle: "Perskaityk sąskaitą už mane",
       rowHint: "PDF, Excel ar nuotrauka – užpildysime",
       yearQuestion: "Faile yra keli metai. Kuriuos metus norite naudoti?",

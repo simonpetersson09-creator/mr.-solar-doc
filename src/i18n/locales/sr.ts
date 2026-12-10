@@ -183,6 +183,7 @@ export const sr = {
       },
     },
     upload: {
+      fastest: "Najbrže",
       rowTitle: "Očitaj račun umesto mene",
       rowHint: "PDF, Excel ili fotografija – mi popunimo",
       yearQuestion: "Датотека садржи више година. Коју годину желите да користите?",

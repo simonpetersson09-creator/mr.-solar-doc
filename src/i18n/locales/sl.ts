@@ -167,6 +167,7 @@ export const sl = {
       },
     },
     upload: {
+      fastest: "Najhitreje",
       rowTitle: "Preberi račun namesto mene",
       rowHint: "PDF, Excel ali fotografija – izpolnimo mi",
       yearQuestion: "Datoteka vsebuje več let. Katero leto želite uporabiti?",

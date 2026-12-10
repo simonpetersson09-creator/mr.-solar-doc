@@ -185,6 +185,7 @@ export const es = {
       },
     },
     upload: {
+      fastest: "Lo más rápido",
       rowTitle: "Leer mi factura por mí",
       rowHint: "PDF, Excel o foto – lo rellenamos",
       yearQuestion: "El archivo contiene varios años. ¿Qué año quieres usar?",
