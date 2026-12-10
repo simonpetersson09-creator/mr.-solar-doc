@@ -14,8 +14,26 @@ function isPreviewHost(hostname: string): boolean {
   return hostname.startsWith("id-preview--") && hostname.endsWith(".lovable.app");
 }
 
+/**
+ * Preview-only: opening any page with `?visaLas=1` shows the real paywall for
+ * the rest of that browser tab, so the locked view can be inspected.
+ */
+function previewLockRequested(): boolean {
+  try {
+    if (new URLSearchParams(location.search).get("visaLas") === "1") {
+      sessionStorage.setItem("mrsd-show-lock", "1");
+    }
+    return sessionStorage.getItem("mrsd-show-lock") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function isDevUnlock(): boolean {
+  if (typeof location === "undefined" || typeof location.hostname !== "string") {
+    return import.meta.env.DEV === true;
+  }
+  if (previewLockRequested()) return false;
   if (import.meta.env.DEV === true) return true;
-  if (typeof location === "undefined" || typeof location.hostname !== "string") return false;
   return isPreviewHost(location.hostname);
 }
