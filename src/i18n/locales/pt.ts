@@ -673,7 +673,7 @@ evenHelp: "Consumo aproximadamente igual ao longo do dia.",
     failed: "Não foi possível concluir a compra. Não lhe foi cobrado nada.",
     retry:
       "Não conseguimos confirmar a compra neste momento. Nada se perde — desbloqueia automaticamente assim que a ligação voltar a funcionar.",
-    appOnly: "A compra é feita na app com a sua conta Apple e não está disponível no navegador.",
+    appOnly: "A compra é feita na app através da App Store ou do Google Play e não está disponível no navegador.",
     appleNote: "Gerido pela App Store.",
     reportInEnglish: "O relatório em PDF é fornecido em inglês.",
   },

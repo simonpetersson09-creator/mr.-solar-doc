@@ -976,8 +976,7 @@ evenHelp: "Consommation à peu près identique jour et nuit.",
     failed: "L'achat n'a pas pu être finalisé. Vous n'avez pas été débité.",
     retry:
       "Nous n'avons pas pu confirmer l'achat pour le moment. Rien n'est perdu — il se débloquera automatiquement dès que la connexion sera rétablie.",
-    appOnly:
-      "L'achat se fait dans l'application avec votre compte Apple et n'est pas disponible dans le navigateur.",
+    appOnly: "L'achat se fait dans l'application via l'App Store ou Google Play et n'est pas disponible dans le navigateur.",
     appleNote: "Géré par l'App Store.",
     reportInEnglish: "Le rapport PDF est fourni en anglais.",
     priceLoading: "Récupération du prix…",

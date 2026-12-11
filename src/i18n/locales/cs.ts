@@ -962,8 +962,7 @@ evenHelp: "Přibližně stejná spotřeba po celý den.",
     failed: "Nákup se nepodařilo dokončit. Nebyla vám naúčtována žádná částka.",
     retry:
       "Nákup se teď nepodařilo potvrdit. Nic není ztraceno — automaticky se odemkne, jakmile bude připojení opět fungovat.",
-    appOnly:
-      "Nákup se provádí v aplikaci pomocí vašeho účtu Apple a v prohlížeči není k dispozici.",
+    appOnly: "Nákup probíhá v aplikaci přes App Store nebo Google Play a v prohlížeči není dostupný.",
     appleNote: "Zajišťuje App Store.",
     reportInEnglish: "PDF report je vytvořen v angličtině.",
     priceLoading: "Načítání ceny…",

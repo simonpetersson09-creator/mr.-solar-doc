@@ -963,7 +963,7 @@ evenHelp: "Omtrent samme forbrug hele døgnet.",
     failed: "Købet kunne ikke gennemføres. Du er ikke blevet opkrævet.",
     retry:
       "Vi kunne ikke bekræfte købet lige nu. Intet går tabt — det låses automatisk op, når forbindelsen virker igen.",
-    appOnly: "Købet foretages i appen med din Apple-konto og er ikke tilgængeligt i browseren.",
+    appOnly: "Købet foretages i appen via App Store eller Google Play og er ikke tilgængeligt i browseren.",
     appleNote: "Håndteres af App Store.",
     reportInEnglish: "PDF-rapporten leveres på engelsk.",
     priceLoading: "Henter pris…",

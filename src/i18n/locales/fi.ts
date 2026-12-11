@@ -961,8 +961,7 @@ evenHelp: "Saman verran kulutusta ympäri vuorokauden.",
     failed: "Ostoa ei voitu suorittaa loppuun. Sinulta ei ole veloitettu.",
     retry:
       "Emme voineet vahvistaa ostosta juuri nyt. Mikään ei ole hukassa — se avautuu automaattisesti, kun yhteys toimii jälleen.",
-    appOnly:
-      "Ostos tehdään sovelluksessa Apple-tunnuksellasi eikä se ole käytettävissä selaimessa.",
+    appOnly: "Osto tehdään sovelluksessa App Storen tai Google Playn kautta, eikä se ole käytettävissä selaimessa.",
     appleNote: "App Storen hoitama.",
     reportInEnglish: "PDF-raportti toimitetaan englanniksi.",
     priceLoading: "Haetaan hintaa…",

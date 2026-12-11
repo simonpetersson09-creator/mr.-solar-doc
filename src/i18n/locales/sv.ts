@@ -670,7 +670,7 @@ export const sv = {
     failed: "Köpet kunde inte genomföras. Inget belopp har dragits.",
     retry:
       "Vi kunde inte bekräfta köpet just nu. Du har inte förlorat något – köpet bekräftas automatiskt när anslutningen fungerar igen.",
-    appOnly: "Köpet görs i appen med ditt Apple-konto och är inte tillgängligt i webbläsaren.",
+    appOnly: "Köpet görs i appen via App Store eller Google Play och är inte tillgängligt i webbläsaren.",
     appleNote: "Köpet hanteras av App Store.",
     reportInEnglish: "PDF-rapporten levereras på engelska.",
   },

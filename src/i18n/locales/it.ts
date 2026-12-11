@@ -969,8 +969,7 @@ evenHelp: "Consumo più o meno uguale nell’arco delle 24 ore.",
     failed: "Non è stato possibile completare l'acquisto. Non ti è stato addebitato nulla.",
     retry:
       "Al momento non siamo riusciti a confermare l'acquisto. Non hai perso nulla — si sbloccherà automaticamente non appena la connessione tornerà disponibile.",
-    appOnly:
-      "L'acquisto viene effettuato nell'app con il tuo account Apple e non è disponibile nel browser.",
+    appOnly: "L'acquisto si effettua nell'app tramite l'App Store o Google Play e non è disponibile nel browser.",
     appleNote: "Gestito dall'App Store.",
     reportInEnglish: "Il report PDF viene fornito in inglese.",
     priceLoading: "Caricamento del prezzo…",

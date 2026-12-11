@@ -660,8 +660,7 @@ evenHelp: "Konsumsi kurang lebih sama sepanjang hari.",
     failed: "Pembelian tidak dapat diselesaikan. Anda tidak dikenakan biaya.",
     retry:
       "Kami tidak dapat mengonfirmasi pembelian saat ini. Tidak ada yang hilang — akan terbuka otomatis begitu koneksi berfungsi kembali.",
-    appOnly:
-      "Pembelian dilakukan di aplikasi dengan akun Apple Anda dan tidak tersedia di browser.",
+    appOnly: "Pembelian dilakukan di aplikasi melalui App Store atau Google Play dan tidak tersedia di browser.",
     appleNote: "Ditangani oleh App Store.",
     reportInEnglish: "Laporan PDF disediakan dalam bahasa Inggris.",
   },

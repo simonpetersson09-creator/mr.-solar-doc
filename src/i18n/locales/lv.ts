@@ -963,7 +963,7 @@ evenHelp: "Aptuveni vienāds patēriņš visu diennakti.",
     failed: "Pirkumu nevarēja pabeigt. No jums nekas nav iekasēts.",
     retry:
       "Pašlaik neizdevās apstiprināt pirkumu. Nekas nav pazaudēts — tas atbloķēsies automātiski, tiklīdz savienojums atjaunosies.",
-    appOnly: "Pirkums tiek veikts lietotnē ar jūsu Apple kontu un nav pieejams pārlūkā.",
+    appOnly: "Pirkums tiek veikts lietotnē caur App Store vai Google Play un nav pieejams pārlūkā.",
     appleNote: "To nodrošina App Store.",
     reportInEnglish: "PDF atskaite tiek sagatavota angļu valodā.",
     priceLoading: "Notiek cenas ielāde…",

@@ -975,8 +975,7 @@ evenHelp: "Mniej więcej takie samo zużycie przez całą dobę.",
     failed: "Nie udało się zrealizować zakupu. Nie zostałeś obciążony opłatą.",
     retry:
       "Nie mogliśmy teraz potwierdzić zakupu. Nic nie zostało utracone — odblokuje się automatycznie, gdy połączenie znów zadziała.",
-    appOnly:
-      "Zakup jest realizowany w aplikacji za pomocą Twojego konta Apple i nie jest dostępny w przeglądarce.",
+    appOnly: "Zakup odbywa się w aplikacji przez App Store lub Google Play i nie jest dostępny w przeglądarce.",
     appleNote: "Obsługiwane przez App Store.",
     reportInEnglish: "Raport PDF jest dostarczany w języku angielskim.",
     priceLoading: "Pobieranie ceny…",

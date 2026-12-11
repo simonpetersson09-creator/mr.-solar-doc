@@ -974,8 +974,7 @@ evenHelp: "Etwa gleicher Verbrauch rund um die Uhr.",
     failed: "Der Kauf konnte nicht abgeschlossen werden. Es wurde dir nichts berechnet.",
     retry:
       "Wir konnten den Kauf gerade nicht bestätigen. Es geht nichts verloren — er wird automatisch freigeschaltet, sobald die Verbindung wieder funktioniert.",
-    appOnly:
-      "Der Kauf erfolgt in der App mit deinem Apple-Konto und ist im Browser nicht verfügbar.",
+    appOnly: "Der Kauf erfolgt in der App über den App Store oder Google Play und ist im Browser nicht verfügbar.",
     appleNote: "Wird vom App Store abgewickelt.",
     reportInEnglish: "Der PDF-Bericht wird auf Englisch erstellt.",
     priceLoading: "Preis wird geladen…",

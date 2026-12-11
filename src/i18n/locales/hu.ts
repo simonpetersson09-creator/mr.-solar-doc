@@ -675,7 +675,7 @@ evenHelp: "Nagyjából azonos fogyasztás a nap egészében.",
     failed: "A vásárlás nem sikerült. Nem terheltük meg.",
     retry:
       "Most nem tudtuk megerősíteni a vásárlást. Semmi sem veszett el – automatikusan feloldódik, amint a kapcsolat helyreáll.",
-    appOnly: "A vásárlás az alkalmazásban, az Apple-fiókjával történik, böngészőben nem érhető el.",
+    appOnly: "A vásárlás az alkalmazásban, az App Store-on vagy a Google Playen keresztül történik, böngészőben nem érhető el.",
     appleNote: "Az App Store kezeli.",
     reportInEnglish: "A PDF-jelentés angol nyelven készül.",
   },

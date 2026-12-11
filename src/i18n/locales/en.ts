@@ -667,8 +667,7 @@ evenHelp: "About the same consumption around the clock.",
     failed: "The purchase could not be completed. You have not been charged.",
     retry:
       "We could not confirm the purchase right now. Nothing is lost — it unlocks automatically once the connection works again.",
-    appOnly:
-      "The purchase is made in the app with your Apple account and is not available in the browser.",
+    appOnly: "The purchase is made in the app via the App Store or Google Play and isn't available in the browser.",
     appleNote: "Handled by the App Store.",
     reportInEnglish: "The PDF report is delivered in English.",
   },

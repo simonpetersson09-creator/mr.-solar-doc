@@ -675,8 +675,7 @@ evenHelp: "Consum aproximativ egal pe tot parcursul zilei.",
     failed: "Achiziția nu a putut fi finalizată. Nu ai fost taxat.",
     retry:
       "Nu am putut confirma achiziția acum. Nimic nu se pierde — se deblochează automat de îndată ce conexiunea funcționează din nou.",
-    appOnly:
-      "Achiziția se face în aplicație cu contul tău Apple și nu este disponibilă în browser.",
+    appOnly: "Achiziția se face în aplicație prin App Store sau Google Play și nu este disponibilă în browser.",
     appleNote: "Gestionat de App Store.",
     reportInEnglish: "Raportul PDF este furnizat în limba engleză.",
   },

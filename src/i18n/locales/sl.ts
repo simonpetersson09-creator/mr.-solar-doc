@@ -959,7 +959,7 @@ evenHelp: "Približno enaka poraba ves dan.",
     failed: "Nakupa ni bilo mogoče dokončati. Ni vam bilo nič zaračunano.",
     retry:
       "Trenutno nismo mogli potrditi nakupa. Nič ni izgubljeno — samodejno se bo odklenil, ko bo povezava spet delovala.",
-    appOnly: "Nakup se izvede v aplikaciji z vašim Apple računom in ni na voljo v brskalniku.",
+    appOnly: "Nakup poteka v aplikaciji prek App Store ali Google Play in ni na voljo v brskalniku.",
     appleNote: "Obravnava App Store.",
     reportInEnglish: "Poročilo PDF je v angleščini.",
     priceLoading: "Pridobivanje cene…",

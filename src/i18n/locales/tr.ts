@@ -672,7 +672,7 @@ evenHelp: "Gün boyunca yaklaşık aynı tüketim.",
     failed: "Satın alım tamamlanamadı. Sizden herhangi bir ücret alınmadı.",
     retry:
       "Satın alımı şu anda doğrulayamadık. Hiçbir şey kaybolmadı — bağlantı tekrar çalıştığında otomatik olarak açılacaktır.",
-    appOnly: "Satın alım, Apple hesabınızla uygulama içinde yapılır ve tarayıcıda kullanılamaz.",
+    appOnly: "Satın alma uygulamada App Store veya Google Play üzerinden yapılır ve tarayıcıda kullanılamaz.",
     appleNote: "App Store tarafından işlenir.",
     reportInEnglish: "PDF raporu İngilizce olarak sunulur.",
   },

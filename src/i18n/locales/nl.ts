@@ -678,8 +678,7 @@ evenHelp: "Ongeveer hetzelfde verbruik over de hele dag.",
     failed: "De aankoop kon niet worden voltooid. Er is niets in rekening gebracht.",
     retry:
       "We konden de aankoop nu niet bevestigen. Er gaat niets verloren — deze wordt automatisch ontgrendeld zodra de verbinding weer werkt.",
-    appOnly:
-      "De aankoop wordt in de app gedaan met je Apple-account en is niet beschikbaar in de browser.",
+    appOnly: "De aankoop verloopt in de app via de App Store of Google Play en is niet beschikbaar in de browser.",
     appleNote: "Wordt afgehandeld door de App Store.",
     reportInEnglish: "Het PDF-rapport wordt in het Engels geleverd.",
   },

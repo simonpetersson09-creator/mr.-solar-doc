@@ -978,7 +978,7 @@ evenHelp: "Umbes sama tarbimine ööpäev läbi.",
     failed: "Ostu ei õnnestunud lõpule viia. Teilt ei võetud tasu.",
     retry:
       "Praegu ei õnnestunud ostu kinnitada. Miski pole kadunud — see avaneb automaatselt, kui ühendus taastub.",
-    appOnly: "Ost tehakse rakenduses teie Apple kontoga ega ole brauseris saadaval.",
+    appOnly: "Ost tehakse rakenduses App Store'i või Google Play kaudu ega ole brauseris saadaval.",
     appleNote: "Käsitleb App Store.",
     reportInEnglish: "PDF-aruanne esitatakse inglise keeles.",
     priceLoading: "Hinna laadimine…",

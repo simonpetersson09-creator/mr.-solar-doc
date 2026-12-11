@@ -968,7 +968,7 @@ evenHelp: "Maždaug vienodas suvartojimas visą parą.",
     failed: "Pirkimo nepavyko užbaigti. Iš jūsų nebuvo nuskaičiuota jokia suma.",
     retry:
       "Šiuo metu nepavyko patvirtinti pirkimo. Niekas nedingo — jis atsirakins automatiškai, kai tik atsistatys ryšys.",
-    appOnly: "Pirkimas atliekamas programėlėje su jūsų Apple paskyra ir naršyklėje neprieinamas.",
+    appOnly: "Pirkimas atliekamas programėlėje per App Store arba Google Play ir naršyklėje negalimas.",
     appleNote: "Tvarko App Store.",
     reportInEnglish: "PDF ataskaita pateikiama anglų kalba.",
     priceLoading: "Gaunama kaina…",
