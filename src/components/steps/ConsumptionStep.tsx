@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BarChart3, CalendarRange, CheckCircle2, ChevronDown, ChevronRight, FileUp, Loader2, X } from "lucide-react";
+import { ArrowRight, CalendarRange, CheckCircle2, ChevronDown, ChevronRight, FileUp, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,11 +45,10 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
   const shortMonths = i18n.t("months.short", { returnObjects: true }) as string[];
 
   const [annual, setAnnual] = useState<string>(storedAnnual ? String(storedAnnual) : "");
-  const [useMonthly, setUseMonthly] = useState(
-    Boolean(storedMonthly) && storedInputType !== "annual-profile" && storedInputType !== "annual-only",
-  );
-  const [monthlyOpen, setMonthlyOpen] = useState(false);
-  const [entryMode, setEntryMode] = useState<"annual" | "monthly">("annual");
+  const initialUseMonthly =
+    Boolean(storedMonthly) && storedInputType !== "annual-profile" && storedInputType !== "annual-only";
+  const [useMonthly, setUseMonthly] = useState(initialUseMonthly);
+  const [entryMode, setEntryMode] = useState<"annual" | "monthly">(initialUseMonthly ? "monthly" : "annual");
   const [monthly, setMonthly] = useState<string[]>(
     storedMonthly
       ? storedMonthly.map((value) => String(value))
@@ -100,7 +99,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
     if (parsed.monthly) {
       setMonthly(parsed.monthly.map((value) => (value === null ? "" : String(value))));
       setUseMonthly(true);
-      setMonthlyOpen(true);
+      setEntryMode("monthly");
       setOrigin("imported");
       setMonthlyEdited(false);
       setAnnual(String(parsed.annual ?? Math.round(parsed.monthlySum ?? 0)));
@@ -211,6 +210,13 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 origin,
                 isEstimatedConsumption(origin) ? shape : null,
               );
+            } else if (
+              storedInputType === "annual-profile" &&
+              storedMonthly &&
+              storedAnnual === effectiveAnnual &&
+              (storedShape ?? "default") === shape
+            ) {
+              setConsumption(storedAnnual, storedMonthly, "annual-profile", shape);
             } else {
               // Store whole kWh per month — the estimate is a rough split of
               // the annual figure, so keep it integer and avoid decimal noise.
@@ -230,57 +236,81 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
         </Button>
       }
     >
-      {entryMode !== "annual" ? (
-        <Button variant="ghost" className="h-auto justify-start whitespace-normal text-sm" onClick={() => {
-          setEntryMode("annual");
-          setMonthlyOpen(false);
-          setUseMonthly(false);
-        }}>
-          {t("consumption.smart.changeMethod")}
-        </Button>
-      ) : null}
-      {/* ── Manual entry card ── */}
+      <div
+        role="tablist"
+        aria-label={t("consumption.title")}
+        className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1"
+      >
+        <button
+          id="annual-tab"
+          type="button"
+          role="tab"
+          aria-selected={entryMode === "annual"}
+          onClick={() => {
+            void haptic("light");
+            setEntryMode("annual");
+            setUseMonthly(false);
+          }}
+          className={`font-display min-h-10 rounded-full px-3 py-2 text-xs font-bold transition-all ${
+            entryMode === "annual"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          {t("consumption.annual")}
+        </button>
+        <button
+          id="monthly-tab"
+          type="button"
+          role="tab"
+          aria-selected={entryMode === "monthly"}
+          onClick={() => {
+            void haptic("light");
+            setEntryMode("monthly");
+            setUseMonthly(true);
+          }}
+          className={`font-display min-h-10 rounded-full px-3 py-2 text-xs font-bold transition-all ${
+            entryMode === "monthly"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          {t("consumption.monthlyTitle")}
+        </button>
+      </div>
+      {/* ── Annual entry tab ── */}
       {entryMode === "annual" ? (<>
       <div className="surface-light card-elevated space-y-3 rounded-[28px] px-4 pt-4 pb-3">
         <div className="text-center">
           <Label htmlFor="annual" className="justify-center text-sm font-semibold text-foreground">
             {t("consumption.manual.eyebrow")}
           </Label>
-          {!useMonthly ? (
-            <div className="mt-3 flex min-h-20 items-center gap-2 rounded-2xl border-2 border-border bg-card px-4 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
-              <input
-                id="annual"
-                type="text"
-                inputMode="decimal"
-                aria-label={t("consumption.annual")}
-                value={annualDisplay}
-                placeholder="0"
-                onFocus={() => {
-                  previousAnnualRef.current = annual;
-                  setAnnual("");
-                }}
-                onBlur={() => {
-                  if (annual === "" && previousAnnualRef.current) setAnnual(previousAnnualRef.current);
-                }}
-                onChange={(event) =>
-                  setAnnual(sanitizeNumericInput(event.target.value).replace(/[\s\u00a0\u202f]/g, ""))
-                }
-                className="font-display w-full min-w-0 flex-1 bg-transparent text-start text-[2.5rem] leading-tight font-bold tracking-tight tabular-nums text-foreground caret-primary outline-hidden placeholder:text-muted-foreground/40"
-              />
-              <span className="shrink-0 text-xs font-semibold text-muted-foreground">{t("units.kwhPerYear")}</span>
-            </div>
-          ) : (
-            <p className="font-display mt-1 text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums">
-              {formatNumber(monthlyTotal, locale)}{" "}
-              <span className="font-sans text-sm font-bold text-muted-foreground">{t("units.kwhPerYear")}</span>
-            </p>
-          )}
-          {!useMonthly ? (
-            <p className="mt-1.5 flex items-center justify-center gap-1 text-xs text-muted-foreground">
-              {valid ? <CheckCircle2 aria-hidden="true" className="size-3.5 text-emerald-600" /> : null}
-              {t("consumption.manual.presetsHint")}
-            </p>
-          ) : null}
+          <div className="mt-3 flex min-h-20 items-center gap-2 rounded-2xl border-2 border-border bg-card px-4 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
+            <input
+              id="annual"
+              type="text"
+              inputMode="decimal"
+              aria-label={t("consumption.annual")}
+              value={annualDisplay}
+              placeholder="0"
+              onFocus={() => {
+                previousAnnualRef.current = annual;
+                setAnnual("");
+              }}
+              onBlur={() => {
+                if (annual === "" && previousAnnualRef.current) setAnnual(previousAnnualRef.current);
+              }}
+              onChange={(event) =>
+                setAnnual(sanitizeNumericInput(event.target.value).replace(/[\s\u00a0\u202f]/g, ""))
+              }
+              className="font-display w-full min-w-0 flex-1 bg-transparent text-start text-[2.5rem] leading-tight font-bold tracking-tight tabular-nums text-foreground caret-primary outline-hidden placeholder:text-muted-foreground/40"
+            />
+            <span className="shrink-0 text-xs font-semibold text-muted-foreground">{t("units.kwhPerYear")}</span>
+          </div>
+          <p className="mt-1.5 flex items-center justify-center gap-1 text-xs text-muted-foreground">
+            {valid ? <CheckCircle2 aria-hidden="true" className="size-3.5 text-emerald-600" /> : null}
+            {t("consumption.manual.presetsHint")}
+          </p>
         </div>
 
         {validationKey ? (
@@ -295,51 +325,51 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
 
       </div>
 
-      <div className="flex items-center gap-3 px-2" aria-hidden="true">
-        <span className="h-px flex-1 bg-border" />
-        <span className="text-xs font-semibold text-muted-foreground">{t("consumption.or")}</span>
-        <span className="h-px flex-1 bg-border" />
-      </div>
-
-      </>) : null}
-      {/* ── Monthly entry ── */}
-      {entryMode === "annual" || monthlyOpen ? (
-      <div className="surface-light card-elevated space-y-3 rounded-3xl px-3.5 py-3">
-        <Button
-          type="button"
-          variant="ghost"
-          id="monthly-toggle"
-          aria-expanded={monthlyOpen}
-          onClick={() => {
-            void haptic("light");
-            if (!monthlyOpen) {
-              setEntryMode("monthly");
-              setMonthlyOpen(true);
-              setUseMonthly(true);
-            } else {
-              setEntryMode("annual");
-              setMonthlyOpen(false);
-              if (monthlyFilledCount < 12) setUseMonthly(false);
-            }
-          }}
-          className="flex h-auto w-full items-center gap-3 whitespace-normal p-0 text-left hover:bg-transparent"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
-            <BarChart3 className="size-[18px]" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-foreground">{t("consumption.manual.monthlyRowTitle")}</span>
-            <span className="block text-xs leading-snug text-muted-foreground">
-              {t("consumption.manual.monthlyRowHint")}
+      {showEstimatedProfile && estimatedMonthly ? (
+        <div className="space-y-2.5">
+          <Button
+            type="button"
+            variant="ghost"
+            aria-expanded={shapeOpen}
+            onClick={() => setShapeOpen((open) => !open)}
+            className="card-elevated flex h-auto w-full items-center gap-3 whitespace-normal rounded-3xl bg-card px-3.5 py-3 text-left hover:bg-muted"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
+              <CalendarRange className="size-[18px]" />
             </span>
-          </span>
-          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
-            {t("consumption.optional")}
-          </span>
-          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${monthlyOpen ? "rotate-180" : ""}`} />
-        </Button>
-        {monthlyOpen ? (<>
-      <div className="relative flex flex-col gap-3 border-t border-border pt-3">
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-foreground">{t("consumption.shape.optionalTitle")}</span>
+              <span className="block text-xs leading-snug text-muted-foreground">
+                {t(`consumption.shape.${shape}.title`)}
+              </span>
+            </span>
+            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+              {t("consumption.optional")}
+            </span>
+            <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${shapeOpen ? "rotate-180" : ""}`} />
+          </Button>
+          {shapeOpen ? (<>
+            <div>
+              <p className="text-xs text-muted-foreground">{t("consumption.shape.help")}</p>
+            </div>
+
+            <ConsumptionShapePicker
+              value={shape}
+              onChange={(next) => {
+                void haptic("light");
+                setShape(next);
+              }}
+              marketDefaultWeights={market.defaultConsumptionWeights}
+              latitude={location?.latitude ?? null}
+            />
+          </>) : null}
+        </div>
+      ) : null}
+      </>) : null}
+      {/* ── Monthly entry tab ── */}
+      {entryMode === "monthly" ? (
+      <div className="surface-light card-elevated space-y-3 rounded-[28px] px-4 py-3.5">
+      <div className="relative flex flex-col gap-3">
         <Button
           type="button"
           variant="ghost"
@@ -548,57 +578,18 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 <span className="text-[11px] font-normal text-muted-foreground">{t("units.kwhPerYear")}</span>
               </p>
             </div>
+            {validationKey ? (
+              <p
+                role="alert"
+                className={monthShapeUneven ? "text-xs text-foreground" : "text-xs text-destructive"}
+              >
+                {t(validationKey, { min: MIN_ANNUAL_KWH, max: MAX_ANNUAL_KWH })}
+              </p>
+            ) : null}
           </div>) : (<p className="rounded-xl bg-muted px-3 py-2 text-sm font-semibold">{formatNumber(effectiveAnnual, locale)} {t("units.kwhPerYear")}</p>)}
-          </>) : null}
 
       </div>
 
-      ) : null}
-      {entryMode === "annual" && showEstimatedProfile && estimatedMonthly ? (
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-3 px-2">
-            <span className="h-px flex-1 bg-border" aria-hidden="true" />
-            <span className="text-xs font-semibold text-muted-foreground">{t("consumption.optional")}</span>
-            <span className="h-px flex-1 bg-border" aria-hidden="true" />
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            aria-expanded={shapeOpen}
-            onClick={() => setShapeOpen((open) => !open)}
-            className="card-elevated flex h-auto w-full items-center gap-3 whitespace-normal rounded-3xl bg-card px-3.5 py-3 text-left hover:bg-muted"
-          >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
-              <CalendarRange className="size-[18px]" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-foreground">{t("consumption.shape.optionalTitle")}</span>
-              <span className="block text-xs leading-snug text-muted-foreground">
-                {t(`consumption.shape.${shape}.title`)}
-              </span>
-            </span>
-            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
-              {t("consumption.optional")}
-            </span>
-            <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${shapeOpen ? "rotate-180" : ""}`} />
-          </Button>
-          {shapeOpen ? (<>
-          <div>
-            <p className="text-xs text-muted-foreground">{t("consumption.shape.help")}</p>
-          </div>
-
-          <ConsumptionShapePicker
-            value={shape}
-            onChange={(next) => {
-              void haptic("light");
-              setShape(next);
-            }}
-            marketDefaultWeights={market.defaultConsumptionWeights}
-            latitude={location?.latitude ?? null}
-          />
-
-          </>) : null}
-        </div>
       ) : null}
     </StepShell>
   );

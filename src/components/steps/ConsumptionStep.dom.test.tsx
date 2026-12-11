@@ -20,12 +20,10 @@ describe("consumption origin through navigation and persistence", () => {
   it("keeps monthly entries when changing methods and saves their exact total", () => {
     useWizardStore.setState({ annualConsumptionKwh: null, monthlyConsumptionKwh: null, consumptionInputType: "annual-only" });
     open();
-    const monthlyToggle = document.getElementById("monthly-toggle");
-    if (!monthlyToggle) throw new Error("Missing monthly toggle");
-    fireEvent.click(monthlyToggle);
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.monthlyTitle" }));
     screen.getAllByRole("textbox").forEach((el) => fireEvent.change(el, { target: { value: "1000" } }));
-    fireEvent.click(screen.getByRole("button", { name: "consumption.smart.changeMethod" }));
-    fireEvent.click(monthlyToggle);
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.annual" }));
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.monthlyTitle" }));
     next();
     expect(useWizardStore.getState().annualConsumptionKwh).toBe(12000);
     expect(useWizardStore.getState().monthlyConsumptionKwh).toEqual(Array(12).fill(1000));
@@ -44,7 +42,9 @@ describe("consumption origin through navigation and persistence", () => {
 
   it("keeps generated values and origin on revisit, toggle, Next and reload", () => {
     let view = open();
-    fireEvent.click(document.getElementById("monthly-toggle")!); fireEvent.click(document.getElementById("monthly-toggle")!); next();
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.monthlyTitle" }));
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.annual" }));
+    next();
     expect(useWizardStore.getState().consumptionInputType).toBe("annual-profile");
     expect(useWizardStore.getState().monthlyConsumptionKwh).toEqual(months);
     expect(useWizardStore.getState().annualConsumptionKwh).toBe(8469);
@@ -57,7 +57,7 @@ describe("consumption origin through navigation and persistence", () => {
   it("one edited generated month stays partially estimated after saving and reloading", () => {
     open();
     expect(screen.queryAllByRole("textbox").filter((el) => el.id !== "annual")).toHaveLength(0);
-    fireEvent.click(document.getElementById("monthly-toggle")!);
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.monthlyTitle" }));
     const firstMonth = screen.getAllByRole("textbox")[0];
     if (!firstMonth) throw new Error("Missing month input");
     fireEvent.change(firstMonth, { target: { value: "800" } }); next();
@@ -73,8 +73,6 @@ describe("consumption origin through navigation and persistence", () => {
   it("marks an edited imported series as manually edited through save and reload", () => {
     useWizardStore.setState({ consumptionInputType: "imported", monthlyConsumptionKwh: months });
     open();
-    expect(screen.queryAllByRole("textbox").filter((el) => el.id !== "annual")).toHaveLength(0);
-    fireEvent.click(document.getElementById("monthly-toggle")!);
     const firstMonth = screen.getAllByRole("textbox")[0];
     if (!firstMonth) throw new Error("Missing month input");
     fireEvent.change(firstMonth, { target: { value: "900" } }); next();
@@ -96,7 +94,8 @@ describe("consumption origin through navigation and persistence", () => {
   });
   it("a new complete manual series is actual, but empty months block Next", () => {
     useWizardStore.setState({ monthlyConsumptionKwh: null, consumptionInputType: "annual-only" });
-    open(); fireEvent.click(document.getElementById("monthly-toggle")!);
+    open();
+    fireEvent.click(screen.getByRole("tab", { name: "consumption.monthlyTitle" }));
     expect((screen.getByRole("button", { name: "common.next" }) as HTMLButtonElement).disabled).toBe(true);
     screen.getAllByRole("textbox").forEach(el => fireEvent.change(el, { target: { value: "800" } })); next();
     expect(useWizardStore.getState().consumptionInputType).toBe("monthly-manual");
