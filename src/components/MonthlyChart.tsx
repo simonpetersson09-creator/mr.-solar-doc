@@ -48,19 +48,23 @@ export function MonthlyChart({
             key={labels[index]}
             className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
           >
-            <span className={`w-full text-center text-[10px] tabular-nums ${textClass}`}>
+            <span
+              className={`chart-value-fade w-full text-center text-[10px] tabular-nums ${textClass}`}
+              style={{ animationDelay: `${index * 90 + 350}ms` }}
+            >
               {compactNumber(value, locale)}
             </span>
             <div className="flex h-32 w-full items-end justify-center gap-0.5">
               <div
-                className={`rounded-t-md transition-all ${onDark ? "chart-bar-production" : "bg-accent"} ${hasComparison ? "w-1/2" : "w-full"}`}
-                style={{ height: `${Math.max((value / max) * 100, 2)}%` }}
+                className={`chart-bar-grow rounded-t-md ${onDark ? "chart-bar-production" : "bg-accent"} ${hasComparison ? "w-1/2" : "w-full"}`}
+                style={{ height: `${Math.max((value / max) * 100, 2)}%`, animationDelay: `${index * 90}ms` }}
               />
               {hasComparison ? (
                 <div
-                  className={`w-1/2 rounded-t-md transition-all ${onDark ? "chart-bar-consumption" : "bg-muted-foreground/60"}`}
+                  className={`chart-bar-grow w-1/2 rounded-t-md ${onDark ? "chart-bar-consumption" : "bg-muted-foreground/60"}`}
                   style={{
                     height: `${Math.max(((comparison![index] ?? 0) / max) * 100, 2)}%`,
+                    animationDelay: `${index * 90 + 45}ms`,
                   }}
                 />
               ) : null}

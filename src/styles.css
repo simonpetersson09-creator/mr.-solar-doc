@@ -775,3 +775,10 @@ html[data-native="true"] {
   html[data-web] .web-desktop-frame .h-screen,
   html[data-web] .web-desktop-frame .h-dvh { height: 100%; }
 }
+
+/* Monthly chart: bars grow from the bottom one by one, left to right. */
+@keyframes chart-bar-grow { from { transform: scaleY(0); } 70% { transform: scaleY(1.04); } to { transform: scaleY(1); } }
+@keyframes chart-value-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.chart-bar-grow { transform-origin: bottom; animation: chart-bar-grow 650ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.chart-value-fade { animation: chart-value-fade 400ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .chart-bar-grow, .chart-value-fade { animation: none; } }
