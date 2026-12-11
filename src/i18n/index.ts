@@ -1,4 +1,5 @@
 import i18n from "i18next";
+import { step5Translations } from "./step5";
 import { paywallDesignTranslations } from "./paywall-design";
 import { hourlyTranslations } from "./hourly";
 import { hourlyProfileTranslations } from "./hourly-profiles";
@@ -113,6 +114,10 @@ if (!i18n.isInitialized) {
   for (const [language, bundle] of Object.entries(resources)) {
     i18n.addResourceBundle(language, "translation", bundle.translation, true, true);
   }
+}
+
+for (const [language, step5] of Object.entries(step5Translations)) {
+  i18n.addResourceBundle(language, "translation", { step5 }, true, true);
 }
 
 for (const [language, paywallDesign] of Object.entries(paywallDesignTranslations)) {

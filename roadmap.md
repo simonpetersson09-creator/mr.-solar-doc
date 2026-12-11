@@ -1,5 +1,10 @@
 # Roadmap
 
+## Tydligare steg 5
+- [x] Lyft dygnsval och återbetalningstid; fäll ihop elvärden, egenanvändning och elprisutveckling utan ändrade beräkningsregler.
+- [x] Visa enkla prisförklaringar och förifyllt land; öppna prisfält först på uttryckligt val och översätt nya texter till 29 språk.
+- [x] 73 riktade tester godkända; svenska mobil-/datorvyer kontrollerade med egna elpriser, hopfällning och byte av elprisantagande. Beräkningsknappen är aktiv i det genomgångna exemplet; inget publicerat.
+
 ## Granskning efter designändringarna
 - [x] Kontrollera samtliga 29 språk, 795 registrerade text-/listposter och ersättningsvärden; inga saknade poster. Lägg till 58 bestående tester för tilläggstexter och listor.
 - [x] Hela testsviten: 1 610 tester godkända; ytterligare 58 språkregistreringstester och 16 native-patchtester godkända. Guide med riktig adress/PVGIS, 15 000 kWh, 20 A, resultat, detaljer, PDF och omladdning fungerar utan sidfel. Separat månadsprov: 12 × 1 000 = 12 000 kWh. 20 separata mobilvyer på engelska, tyska, franska och hebreiska samt datorvy kontrollerade.
