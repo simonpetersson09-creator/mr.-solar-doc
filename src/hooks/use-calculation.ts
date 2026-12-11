@@ -28,6 +28,8 @@ export function useCalculation(): {
   /** Broken invariants, when the engine refused to produce a result. */
   issues: CalculationIssue[];
   market: ReturnType<typeof getMarketConfig>;
+  /** False while the hourly series is still loading; the final result may still change. */
+  hourlySettled: boolean;
 } {
   const location = useWizardStore((s) => s.location);
   const resource = useWizardStore((s) => s.resource);
@@ -220,5 +222,6 @@ export function useCalculation(): {
     outcome,
     issues: outcome?.status === "validation-error" ? outcome.issues : [],
     market,
+    hourlySettled: hourly.fetchStatus === "idle",
   };
 }

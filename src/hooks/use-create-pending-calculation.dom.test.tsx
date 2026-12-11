@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({ premium: vi.fn(), create: vi.fn(), claim: vi.f
 vi.mock("@tanstack/react-query", () => ({ useQueryClient: () => ({}) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "sv" } }) }));
 vi.mock("@/hooks/use-app-locale", () => ({ useAppLocale: () => ({ locale: "sv-SE" }) }));
-vi.mock("@/hooks/use-calculation", () => ({ useCalculation: () => ({ result: { economics: { currency: "SEK" } } }) }));
+vi.mock("@/hooks/use-calculation", () => ({ useCalculation: () => ({ result: { economics: { currency: "SEK" } }, hourlySettled: true }) }));
 vi.mock("@/hooks/use-premium", () => ({ fetchFreshPremium: mocks.premium }));
 vi.mock("@/services/purchase-service", () => ({ startPendingCalculation: mocks.create, claimRevision: mocks.claim }));
 vi.mock("@/state/calculation-store", () => ({ useCalculationStore: (selector: (state: { save: typeof mocks.save }) => unknown) => selector({ save: mocks.save }) }));
@@ -25,11 +25,11 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe("bounded purchase preparation", () => {
-  it("ends a stalled Premium check after 20 seconds without creating a receipt", async () => {
+  it("ends a stalled Premium check after 32 seconds without creating a receipt", async () => {
     mocks.premium.mockImplementation(() => new Promise(() => {}));
     const { result } = renderHook(useCreatePendingCalculation);
     const checked = expect(result.current()).rejects.toBeInstanceOf(OperationTimeoutError);
-    await vi.advanceTimersByTimeAsync(20_000);
+    await vi.advanceTimersByTimeAsync(32_000);
     await checked;
     expect(mocks.create).not.toHaveBeenCalled();
     expect(mocks.save).not.toHaveBeenCalled();
@@ -39,7 +39,7 @@ describe("bounded purchase preparation", () => {
     mocks.create.mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
     const { result } = renderHook(useCreatePendingCalculation);
     const checked = expect(result.current()).rejects.toBeInstanceOf(OperationTimeoutError);
-    await vi.advanceTimersByTimeAsync(20_000);
+    await vi.advanceTimersByTimeAsync(32_000);
     await checked;
     expect(mocks.save).not.toHaveBeenCalled();
     await expect(result.current()).resolves.toMatchObject({ ok: true, premiumActive: false });
@@ -54,7 +54,7 @@ describe("bounded purchase preparation", () => {
     mocks.claim.mockImplementation(() => new Promise(() => {}));
     const { result } = renderHook(useCreatePendingCalculation);
     const checked = expect(result.current()).rejects.toBeInstanceOf(OperationTimeoutError);
-    await vi.advanceTimersByTimeAsync(20_000);
+    await vi.advanceTimersByTimeAsync(32_000);
     await checked;
     expect(usePurchaseStore.getState().active).toEqual(paid);
     expect(mocks.create).not.toHaveBeenCalled();

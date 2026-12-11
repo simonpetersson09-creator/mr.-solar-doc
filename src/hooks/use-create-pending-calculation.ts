@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import {
@@ -32,8 +32,17 @@ export interface CreateCalculationOutcome {
   premiumActive: boolean;
 }
 
+/** Longest wait for hourly data before saving the result with clipping marked as not modelled. */
+const HOURLY_WAIT_MS = 12_000;
+
 export function useCreatePendingCalculation(): () => Promise<CreateCalculationOutcome> {
-  const { result } = useCalculation();
+  const { result: liveResult, hourlySettled } = useCalculation();
+  // Refs so the purchase waits for the hourly data and saves the final result,
+  // not the one captured when the button was pressed.
+  const resultRef = useRef(liveResult);
+  resultRef.current = liveResult;
+  const settledRef = useRef(hourlySettled);
+  settledRef.current = hourlySettled;
   const { locale } = useAppLocale();
   const { i18n } = useTranslation();
   const wizard = useWizardStore();
@@ -45,6 +54,12 @@ export function useCreatePendingCalculation(): () => Promise<CreateCalculationOu
   const queryClient = useQueryClient();
 
   return useCallback(() => withDeadline(async (signal) => {
+    const waitStart = Date.now();
+    while (!settledRef.current && Date.now() - waitStart < HOURLY_WAIT_MS) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      signal.throwIfAborted();
+    }
+    const result = resultRef.current;
     if (!result) return { ok: false, reused: false, revisionsLeft: 0, premiumActive: false };
 
     // Ask the server right now instead of trusting a cached answer: a stale
@@ -132,7 +147,6 @@ export function useCreatePendingCalculation(): () => Promise<CreateCalculationOu
     setPending({ id: created.id, accessToken: created.accessToken });
     return { ok: true, reused: false, revisionsLeft: 0, premiumActive };
   }, PURCHASE_PREPARATION_TIMEOUT_MS), [
-    result,
     wizard,
     locale,
     i18n.language,

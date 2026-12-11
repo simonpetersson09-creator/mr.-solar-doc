@@ -22,5 +22,5 @@ export function withDeadline<T>(
   return Promise.race([operation(controller.signal), timeout]).finally(() => clearTimeout(timer));
 }
 
-export const PURCHASE_PREPARATION_TIMEOUT_MS = 20_000;
+export const PURCHASE_PREPARATION_TIMEOUT_MS = 32_000;
 export const ADDRESS_RESOLUTION_TIMEOUT_MS = 15_000;
