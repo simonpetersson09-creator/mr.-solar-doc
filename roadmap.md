@@ -1,5 +1,9 @@
 # Roadmap
 
+## Ta bort hårda handläggningsgränser
+- [x] Ta bort hårda landstak för SE/DE/AT/DK och Danmarks historiska 11 kW-information; behåll anslutnings- och fasbegränsningar.
+- [x] 107 riktade tester godkända, inklusive alla 43 landsprofiler och rekommendationer över de fyra borttagna taken; typkontroll godkänd. Inget publicerat, ingen fysisk telefonkontroll.
+
 ## Årsfält och kvalitetskontroll av alla länder
 - [x] Ta bort de tre bostadssnabbvalen, gör årsfältet tydligt och ta bort skuggningstexten från steg 5.
 - [x] Alla 29 språk har kompletta registrerade texter och ersättningsvärden; lettisk grammatik och ett blandalfabetiskt serbiskt ord rättade. Ingen professionell modersmålsgranskning.

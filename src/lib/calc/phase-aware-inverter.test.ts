@@ -139,7 +139,8 @@ describe("PV rules see the electrical service", () => {
       rules: getPvConnectionRules("DE"),
       serviceType: "three-phase",
     });
-    expect(three.maxPvAcKw).toBe(30);
+    expect(three.maxPvAcKw).toBe(43.5);
+    expect(three.simplifiedProcessLimitKw).toBe(30);
   });
 
   it("reports the GB G98 threshold without enforcing it", () => {

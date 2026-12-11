@@ -6,12 +6,11 @@
  *   connection capacity  = how much power the connection can carry (A/kVA/kW)
  *   pv connection rules  = how much PV the country allows on that connection
  *
- * The two are unrelated regulatory concepts. A 25 A three-phase connection
- * (17.3 kW) may sit in a market that only permits 11 kW of PV without an
- * extended study — and a market with a 43.5 kW simplified limit does not let a
- * 16 A connection carry 43.5 kW. The sizing ceiling is therefore always the
- * MINIMUM of the two, and the engine is told which one is binding so the UI
- * and the PDF can explain the real reason to the consumer.
+ * Physical connection capacity and verified technical PV constraints are
+ * enforced together. Administrative process or classification thresholds are
+ * informational only: they must never silently shrink the recommendation.
+ * The engine is told which technical constraint binds so the UI and PDF can
+ * explain the real reason to the consumer.
  *
  * Nothing here may be derived from the connection size, and the calculation
  * engine must never contain country-specific numbers.
@@ -116,10 +115,8 @@ const VERIFIED_PV_CONNECTION_RULES: Record<
   string,
   Omit<PvConnectionRules, "countryCode" | "status">
 > = {
-  // Sweden: micro-production is defined by a 100 A / 43.5 kW connection point;
-  // above that the normal (fee-bearing) production connection process applies.
+  // Sweden: 43.5 kW is a micro-production classification, not a national AC cap.
   SE: verified({
-    maxPvAcKw: 43.5,
     simplifiedProcessLimitKw: 43.5,
     noteKeys: ["pvRules.se.microproduction"],
   }),
@@ -127,25 +124,21 @@ const VERIFIED_PV_CONNECTION_RULES: Record<
   // connection; larger plants take the full connection assessment. Single-phase
   // feed-in is limited to 4.6 kVA (VDE-AR-N 4105 unbalanced-load limit).
   DE: verified({
-    maxPvAcKw: 30,
     maxPvAcKwByService: { "single-phase": 4.6, "two-phase": 4.6 },
     simplifiedProcessLimitKw: 30,
     noteKeys: ["pvRules.de.simplified"],
   }),
-  // Austria: simplified notification up to 20 kW peak on a consumer connection.
+  // Austria: ElWG §96 simplifies notification up to 20 kW net-effective power.
   // The same 4.6 kVA unbalanced-load limit applies to single-phase feed-in.
   AT: verified({
-    maxPvAcKw: 20,
     maxPvAcKwByService: { "single-phase": 4.6, "two-phase": 4.6 },
     simplifiedProcessLimitKw: 20,
     noteKeys: ["pvRules.at.simplified"],
   }),
-  // Denmark: consumer plants are handled up to 11 kW under the simple scheme,
-  // and that ceiling is what a consumer installation may be sized against.
+  // Denmark: the historical 11 kW category is neither a national AC cap nor
+  // a verified current simplified-process threshold. Local approval still applies.
   DK: verified({
-    maxPvAcKw: 11,
-    simplifiedProcessLimitKw: 11,
-    noteKeys: ["pvRules.dk.simplified"],
+    noteKeys: [],
   }),
   // United Kingdom: no national kW cap, but G98 gives fast-track connection at
   // 16 A/phase (3.68 kW single-phase, 11.04 kW three-phase); above that a G99

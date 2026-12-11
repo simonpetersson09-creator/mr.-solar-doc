@@ -8,8 +8,8 @@ import type { CalculationInput } from "@/lib/calc/types";
 
 describe("getPvConnectionRules", () => {
   it("returns verified rules for verified markets", () => {
-    expect(getPvConnectionRules("SE")).toMatchObject({ status: "verified", maxPvAcKw: 43.5 });
-    expect(getPvConnectionRules("DE")).toMatchObject({ status: "verified", maxPvAcKw: 30 });
+    expect(getPvConnectionRules("SE")).toMatchObject({ status: "verified", maxPvAcKw: null });
+    expect(getPvConnectionRules("DE")).toMatchObject({ status: "verified", maxPvAcKw: null });
   });
 
   it("never invents a ceiling for unknown countries", () => {
@@ -20,13 +20,14 @@ describe("getPvConnectionRules", () => {
 });
 
 describe("resolvePvPowerLimit", () => {
-  it("keeps the two concepts separate and picks the lower ceiling", () => {
+  it("reports Sweden's classification without enforcing it as an AC ceiling", () => {
     const se = resolvePvPowerLimit({
       connectionCapacityKw: 110,
       rules: getPvConnectionRules("SE"),
     });
-    expect(se.maxPvAcKw).toBe(43.5);
-    expect(se.binding).toBe("pv-rule");
+    expect(se.maxPvAcKw).toBe(110);
+    expect(se.binding).toBe("connection-capacity");
+    expect(se.simplifiedProcessLimitKw).toBe(43.5);
     expect(se.connectionCapacityKw).toBe(110);
   });
 
@@ -46,6 +47,26 @@ describe("resolvePvPowerLimit", () => {
     });
     expect(zz.maxPvAcKw).toBe(63);
     expect(zz.rulesStatus).toBe("generic");
+  });
+
+  it.each([
+    ["SE", 43.5], ["DE", 30], ["AT", 20], ["DK", null],
+  ] as const)("%s: process thresholds never replace physical connection capacity", (country, threshold) => {
+    const rules = getPvConnectionRules(country);
+    expect(rules.maxPvAcKw).toBeNull();
+    for (const connectionCapacityKw of [7, 60]) {
+      const limit = resolvePvPowerLimit({ connectionCapacityKw, rules, serviceType: "three-phase" });
+      expect(limit.maxPvAcKw).toBe(connectionCapacityKw);
+      expect(limit.binding).toBe("connection-capacity");
+      expect(limit.simplifiedProcessLimitKw).toBe(threshold);
+    }
+    if (country === "DK") expect(rules.noteKeys).not.toContain("pvRules.dk.simplified");
+  });
+
+  it.each(["DE", "AT"])("%s: still enforces the existing single-phase limit", (country) => {
+    const limit = resolvePvPowerLimit({ connectionCapacityKw: 10, rules: getPvConnectionRules(country), serviceType: "single-phase" });
+    expect(limit.maxPvAcKw).toBe(4.6);
+    expect(limit.binding).toBe("service-pv-rule");
   });
 });
 
@@ -68,6 +89,20 @@ function input(overrides: Partial<CalculationInput["electrical"]>): CalculationI
 type CalculationResultInput = CalculationInput;
 
 describe("engine respects the PV rule ceiling", () => {
+  it.each([
+    ["SE", 43.5], ["DE", 30], ["AT", 20], ["DK", 11],
+  ] as const)("%s: can recommend above the removed country cap", (country, oldCap) => {
+    const limit = resolvePvPowerLimit({ connectionCapacityKw: 60, rules: getPvConnectionRules(country), serviceType: "three-phase" });
+    const fixture = input({ maxAcPowerKw: 60, serviceType: "three-phase", pvPowerLimitKw: limit.maxPvAcKw, pvLimitBinding: limit.binding, simplifiedProcessLimitKw: limit.simplifiedProcessLimitKw });
+    fixture.location.countryCode = country;
+    fixture.consumption = { annualKwh: 300000, monthlyKwh: Array(12).fill(25000) };
+    const result = calculateSolarSystem(fixture);
+    expect(result.inverterKw).toBeGreaterThan(oldCap);
+    expect(result.inverterKw).toBeLessThanOrEqual(60);
+    expect(result.pvLimitBinding).toBe("connection-capacity");
+    expect(result.aboveSimplifiedProcessLimit).toBe(country !== "DK");
+  });
+
   it("caps the inverter at the permitted PV power, not the connection", () => {
     const result = calculateSolarSystem(
       input({ pvPowerLimitKw: 43.5, pvLimitBinding: "pv-rule", pvRulesStatus: "verified" }),
