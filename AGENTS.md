@@ -33,3 +33,4 @@
 
 - Paywall sizing reads only the pending receipt’s saved local snapshot; never recalculate it or use it to grant access. Why: the preview must match the report being purchased while verification remains authoritative.
 - Supplemental paywall copy is registered from a typed all-language bundle in i18n. Why: compact purchase wording stays complete across supported languages without duplicating store-specific text.
+- Browser PDF exports must attempt blob downloads in preview iframes except Safari, which retains the viewer fallback. Why: iframe embedding alone does not mean downloads are blocked.

@@ -171,12 +171,13 @@ export async function shareFile(request: ShareFileRequest): Promise<ShareOutcome
     }
   }
 
-  // Inside a sandboxed iframe (the Lovable preview) an <a download> click and a
-  // popup are both dropped, and a blob: URL cannot be loaded from the sandboxed
-  // document either, so the file is handed back as a data: URL the caller can
-  // render in-app.
+  // Preview permits downloads in Chromium/Firefox. Only Safari's sandbox
+  // blocks them; retain its in-app viewer fallback without blocking other
+  // desktop browsers just because the app runs inside an iframe.
   const inIframe = window.self !== window.top;
-  if (inIframe) {
+  const safari = /Safari/i.test(navigator.userAgent) &&
+    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/i.test(navigator.userAgent);
+  if (inIframe && safari) {
     const dataUrl = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result));

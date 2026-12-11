@@ -131,3 +131,7 @@
 ## Resultatsidans utformning
 - [x] Anpassa rapporten till köpsidan och steg 3–5 med ljusa ytor, tydliga siffror och fast PDF-knapp; behåll beräkning och köpskydd.
 - [x] Mobil- och datorvisning kontrollerad med lokalt beräknat exempel; detaljer öppnas och PDF-knappen körs utan synliga fel. 37 riktade tester godkända; inget publicerat eller telefonköp testat.
+
+## PDF-nedladdning i preview
+- [x] Tillåt direkt PDF-nedladdning i datorns förhandsvisning; bevara Safaris visningsalternativ och befintliga telefonflöden.
+- [x] PDF-knappen laddar ner en giltig åttasidig PDF i en inbäddad Chromium-vy utan sidfel; 15 riktade tester godkända.
