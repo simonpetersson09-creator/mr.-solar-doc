@@ -9,6 +9,8 @@ export const pt = {
     tagline: "Dimensione o seu sistema solar em poucos minutos",
   },
   welcome: {
+    coverageLanguages: "{{count}} idiomas",
+    coverageGrid: "Definições de rede para {{count}} países",
     title: "Mr. Solar Doc",
     subtitle: "Que tamanho de sistema solar precisa e qual o seu valor para si?",
     capacityNote: "Suporta sistemas até 500 kW de potência",

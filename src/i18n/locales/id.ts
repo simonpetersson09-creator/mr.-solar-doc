@@ -6,6 +6,8 @@ export const id = {
   },
   app: { name: "Mr. Solar Doc", tagline: "Hitung ukuran sistem solar Anda dalam beberapa menit" },
   welcome: {
+    coverageLanguages: "{{count}} bahasa",
+    coverageGrid: "Pengaturan jaringan untuk {{count}} negara",
     title: "Mr. Solar Doc",
     subtitle: "Seberapa besar instalasi surya yang Anda butuhkan dan apa nilainya bagi Anda?",
     capacityNote: "Mendukung sistem hingga 500 kW daya",

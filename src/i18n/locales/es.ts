@@ -9,6 +9,8 @@ export const es = {
     tagline: "Dimensiona tu instalación solar en pocos minutos",
   },
   welcome: {
+    coverageLanguages: "{{count}} idiomas",
+    coverageGrid: "Ajustes de red para {{count}} países",
     title: "Mr. Solar Doc",
     subtitle: "¿Qué tamaño de instalación solar necesitas y qué valor tiene para ti?",
     capacityNote: "Admite sistemas de hasta 500 kW de potencia",

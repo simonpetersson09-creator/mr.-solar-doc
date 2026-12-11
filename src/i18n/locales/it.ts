@@ -9,6 +9,8 @@ export const it = {
     tagline: "Dimensiona il tuo impianto solare in pochi minuti",
   },
   welcome: {
+    coverageLanguages: "{{count}} lingue",
+    coverageGrid: "Impostazioni di rete per {{count}} paesi",
     title: "Mr. Solar Doc",
     subtitle: "Di quale dimensione di impianto solare hai bisogno e quanto vale per te?",
     capacityNote: "Supporta impianti fino a 500 kW di potenza",

@@ -9,6 +9,8 @@ export const cs = {
     tagline: "Navrhněte si fotovoltaickou elektrárnu za pár minut",
   },
   welcome: {
+    coverageLanguages: "{{count}} jazyků",
+    coverageGrid: "Nastavení sítě pro {{count}} zemí",
     title: "Mr. Solar Doc",
     subtitle: "Jak velkou solární instalaci potřebujete a kolik za ni stojí?",
     capacityNote: "Podporuje systémy až do 500 kW výkonu",

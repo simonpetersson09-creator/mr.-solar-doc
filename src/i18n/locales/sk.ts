@@ -9,6 +9,8 @@ export const sk = {
     tagline: "Nadimenzujte si svoju fotovoltickú elektráreň za pár minút",
   },
   welcome: {
+    coverageLanguages: "{{count}} jazykov",
+    coverageGrid: "Nastavenia siete pre {{count}} krajín",
     title: "Mr. Solar Doc",
     subtitle: "Akú veľkosť solárnej inštalácie potrebujete a čo je vám cena?",
     capacityNote: "Podporuje systémy až do 500 kW výkonu",

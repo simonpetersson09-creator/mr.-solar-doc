@@ -9,6 +9,8 @@ export const nl = {
     tagline: "Bereken je zonnesysteem in een paar minuten",
   },
   welcome: {
+    coverageLanguages: "{{count}} talen",
+    coverageGrid: "Netinstellingen voor {{count}} landen",
     title: "Mr. Solar Doc",
     subtitle: "Hoe groot moet uw zonnepanelensysteem zijn en wat is het u waard?",
     capacityNote: "Ondersteunt systemen tot 500 kW vermogen",

@@ -9,6 +9,8 @@ export const hr = {
     tagline: "Dimenzionirajte svoj solarni sustav u nekoliko minuta",
   },
   welcome: {
+    coverageLanguages: "{{count}} jezika",
+    coverageGrid: "Postavke mreže za {{count}} zemlje",
     title: "Mr. Solar Doc",
     subtitle: "Koju veličinu solarnog sustava trebate i koliko vrijedi za vas?",
     capacityNote: "Podržava sustave do 500 kW snage",

@@ -9,6 +9,8 @@ export const ro = {
     tagline: "Dimensionează sistemul tău solar în câteva minute",
   },
   welcome: {
+    coverageLanguages: "{{count}} de limbi",
+    coverageGrid: "Setări de rețea pentru {{count}} de țări",
     title: "Mr. Solar Doc",
     subtitle: "Ce dimensiune de sistem solar aveți nevoie și cât valorează pentru dvs.?",
     capacityNote: "Acceptă sisteme de până la 500 kW putere",

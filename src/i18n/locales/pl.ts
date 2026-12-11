@@ -9,6 +9,8 @@ export const pl = {
     tagline: "Wymiaruj swoją instalację fotowoltaiczną w kilka minut",
   },
   welcome: {
+    coverageLanguages: "{{count}} języków",
+    coverageGrid: "Ustawienia sieci dla {{count}} krajów",
     title: "Mr. Solar Doc",
     subtitle: "Jak dużej instalacji słonecznej potrzebujesz i ile jest dla ciebie warta?",
     capacityNote: "Obsługuje instalacje do 500 kW mocy",

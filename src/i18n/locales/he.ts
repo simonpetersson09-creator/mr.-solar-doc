@@ -9,6 +9,8 @@ export const he = {
     tagline: "תכננו את מערכת הסולארית שלכם בכמה דקות",
   },
   welcome: {
+    coverageLanguages: "{{count}} שפות",
+    coverageGrid: "הגדרות רשת עבור {{count}} מדינות",
     title: "Mr. Solar Doc",
     subtitle: "איזה גודל של מערכת סולארית אתה צריך ומה היא שווה עבורך?",
     capacityNote: "תומך במערכות עד 500 kW הספק",

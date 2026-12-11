@@ -9,6 +9,8 @@ export const sv = {
     tagline: "Dimensionera din solcellsanläggning på några minuter",
   },
   welcome: {
+    coverageLanguages: "{{count}} språk",
+    coverageGrid: "Nätinställningar för {{count}} länder",
     title: "Mr. Solar Doc",
     subtitle: "Hur stor solcellsanläggning behöver du och vad är den värd för dig?",
     capacityNote: "Stödjer anläggningar upp till 500 kW effekt",

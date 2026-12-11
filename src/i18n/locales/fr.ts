@@ -9,6 +9,8 @@ export const fr = {
     tagline: "Dimensionnez votre installation solaire en quelques minutes",
   },
   welcome: {
+    coverageLanguages: "{{count}} langues",
+    coverageGrid: "Paramètres du réseau pour {{count}} pays",
     title: "Mr. Solar Doc",
     subtitle:
       "De quelle taille d'installation solaire avez-vous besoin et quelle valeur a-t-elle pour vous ?",

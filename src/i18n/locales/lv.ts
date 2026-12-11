@@ -9,6 +9,8 @@ export const lv = {
     tagline: "Daudās minūtēs izmēriet savu saules elektrostaciju",
   },
   welcome: {
+    coverageLanguages: "{{count}} valodas",
+    coverageGrid: "Tīkla iestatījumi {{count}} valstīm",
     title: "Mr. Solar Doc",
     subtitle: "Cik liela saules sistēma jums nepieciešama un kāda tā vērtība jums?",
     capacityNote: "Atbalsta sistēmas līdz 500 kW jaudai",

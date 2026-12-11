@@ -9,6 +9,8 @@ export const lt = {
     tagline: "Apskaičiuokite savo saulės elektrinės dydį per kelias minutes",
   },
   welcome: {
+    coverageLanguages: "{{count}} kalbos",
+    coverageGrid: "Tinklo nustatymai {{count}} šalims",
     title: "Mr. Solar Doc",
     subtitle: "Kokio dydžio saulės sistemą jums reikia ir kiek ji verta?",
     capacityNote: "Palaiko sistemas iki 500 kW galios",

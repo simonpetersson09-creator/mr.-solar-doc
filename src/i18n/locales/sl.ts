@@ -9,6 +9,8 @@ export const sl = {
     tagline: "Dimenzionirajte svojo sončno elektrarno v nekaj minutah",
   },
   welcome: {
+    coverageLanguages: "{{count}} jezikov",
+    coverageGrid: "Omrežne nastavitve za {{count}} držav",
     title: "Mr. Solar Doc",
     subtitle: "Kako velik solarni sistem potrebujete in koliko je vreden za vas?",
     capacityNote: "Podpira sisteme do 500 kW moči",

@@ -9,6 +9,8 @@ export const de = {
     tagline: "Dimensionieren Sie Ihre Photovoltaikanlage in wenigen Minuten",
   },
   welcome: {
+    coverageLanguages: "{{count}} Sprachen",
+    coverageGrid: "Netzeinstellungen für {{count}} Länder",
     title: "Mr. Solar Doc",
     subtitle: "Wie groß muss Ihre Solaranlage sein und was ist sie Ihnen wert?",
     capacityNote: "Unterstützt Anlagen bis 500 kW Leistung",

@@ -9,6 +9,8 @@ export const hi = {
     tagline: "अपना सोलर सिस्टम कुछ ही मिनटों में साइज़ करें",
   },
   welcome: {
+    coverageLanguages: "{{count}} भाषाएँ",
+    coverageGrid: "{{count}} देशों के लिए ग्रिड सेटिंग्स",
     title: "Mr. Solar Doc",
     subtitle: "आपको कितने आकार का सौर संयंत्र चाहिए और यह आपके लिए कितना मूल्यवान है?",
     capacityNote: "500 kW क्षमता तक के सिस्टम का समर्थन करता है",

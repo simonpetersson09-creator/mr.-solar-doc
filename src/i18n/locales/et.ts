@@ -9,6 +9,8 @@ export const et = {
     tagline: "Mõõduta oma päikesesüsteem mõne minutiga",
   },
   welcome: {
+    coverageLanguages: "{{count}} keelt",
+    coverageGrid: "Võrguseaded {{count}} riigi jaoks",
     title: "Mr. Solar Doc",
     subtitle: "Kui suurt päikeseppaigaldust vajate ja mis väärtus see teile on?",
     capacityNote: "Toetab süsteeme kuni 500 kW võimsusega",

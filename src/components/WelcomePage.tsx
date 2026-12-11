@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Clock, FileText, Sun } from "lucide-react";
+import { ArrowRight, BarChart3, Clock, FileText, Globe2, Languages, Sun } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { haptic } from "@/services/native-service";
@@ -79,6 +79,18 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
             {t("welcome.lead")}
           </p>
         </section>
+
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10.5px] font-semibold text-muted-foreground">
+          <span className="inline-flex items-center gap-1">
+            <Languages className="size-3.5 shrink-0" aria-hidden="true" />
+            {t("welcome.coverageLanguages", { count: 29 })}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1">
+            <Globe2 className="size-3.5 shrink-0" aria-hidden="true" />
+            {t("welcome.coverageGrid", { count: 43 })}
+          </span>
+        </div>
 
         <section
           aria-label={t("welcome.previewEyebrow")}

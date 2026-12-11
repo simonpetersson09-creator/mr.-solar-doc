@@ -9,6 +9,8 @@ export const no = {
     tagline: "Dimensjoner solcelleanlegget ditt på noen minutter",
   },
   welcome: {
+    coverageLanguages: "{{count}} språk",
+    coverageGrid: "Nettinnstillinger for {{count}} land",
     title: "Mr. Solar Doc",
     subtitle: "Hvor stort solcelleanlegg trenger du og hva er det verdt for deg?",
     capacityNote: "Støtter anlegg opptil 500 kW effekt",

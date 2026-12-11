@@ -6,6 +6,8 @@ export const uk = {
   },
   app: { name: "Mr. Solar Doc", tagline: "Розрахуйте свою сонячну систему за кілька хвилин" },
   welcome: {
+    coverageLanguages: "{{count}} мов",
+    coverageGrid: "Налаштування мережі для {{count}} країн",
     title: "Mr. Solar Doc",
     subtitle: "Якого розміру сонячної системи вам потрібно і скільки вона варта для вас?",
     capacityNote: "Підтримує системи до 500 kW потужності",

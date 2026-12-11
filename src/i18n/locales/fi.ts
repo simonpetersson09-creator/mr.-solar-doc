@@ -9,6 +9,8 @@ export const fi = {
     tagline: "Mitoita aurinkosähköjärjestelmäsi muutamassa minuutissa",
   },
   welcome: {
+    coverageLanguages: "{{count}} kieltä",
+    coverageGrid: "Verkkoasetukset {{count}} maalle",
     title: "Mr. Solar Doc",
     subtitle: "Kuinka suuren aurinkovoimalan tarvitset ja mikä on sen arvo sinulle?",
     capacityNote: "Tukee järjestelmiä jopa 500 kW tehoon",

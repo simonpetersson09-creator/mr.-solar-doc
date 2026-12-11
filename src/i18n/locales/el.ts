@@ -9,6 +9,8 @@ export const el = {
     tagline: "Διαστασιολογήστε το φωτοβολταϊκό σας σύστημα σε λίγα λεπτά",
   },
   welcome: {
+    coverageLanguages: "{{count}} γλώσσες",
+    coverageGrid: "Ρυθμίσεις δικτύου για {{count}} χώρες",
     title: "Mr. Solar Doc",
     subtitle: "Τι μέγεθος ηλιακού συστήματος χρειάζεστε και τι αξία έχει για εσάς;",
     capacityNote: "Υποστηρίζει συστήματα έως 500 kW ισχύος",

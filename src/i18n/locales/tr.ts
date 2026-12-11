@@ -9,6 +9,8 @@ export const tr = {
     tagline: "Güneş enerjisi sisteminizi birkaç dakikada boyutlandırın",
   },
   welcome: {
+    coverageLanguages: "{{count}} dil",
+    coverageGrid: "{{count}} ülke için şebeke ayarları",
     title: "Mr. Solar Doc",
     subtitle: "Ne büyüklükte bir güneş sistemine ihtiyacınız var ve sizin için değeri ne?",
     capacityNote: "500 kW'a kadar güçte sistemleri destekler",

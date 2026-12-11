@@ -9,6 +9,8 @@ export const en = {
     tagline: "Size your solar system in a few minutes",
   },
   welcome: {
+    coverageLanguages: "{{count}} languages",
+    coverageGrid: "Grid settings for {{count}} countries",
     title: "Mr. Solar Doc",
     subtitle: "How big a solar system do you need, and what is it worth to you?",
     capacityNote: "Supports systems up to 500 kW power",

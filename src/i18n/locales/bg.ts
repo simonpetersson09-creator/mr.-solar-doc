@@ -9,6 +9,8 @@ export const bg = {
     tagline: "Оразмерете соларната си система за няколко минути",
   },
   welcome: {
+    coverageLanguages: "{{count}} езика",
+    coverageGrid: "Мрежови настройки за {{count}} държави",
     title: "Mr. Solar Doc",
     subtitle: "Какъв размер слънчева инсталация ви трябва и колко струва за вас?",
     capacityNote: "Поддържа системи до 500 kW мощност",

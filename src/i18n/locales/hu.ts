@@ -9,6 +9,8 @@ export const hu = {
     tagline: "Méretezze napelemrendszerét néhány perc alatt",
   },
   welcome: {
+    coverageLanguages: "{{count}} nyelv",
+    coverageGrid: "Hálózati beállítások {{count}} országra",
     title: "Mr. Solar Doc",
     subtitle: "Mekkora napelemes rendszert kell, és mennyit ér Önnek?",
     capacityNote: "Akár 500 kW teljesítményű rendszereket is támogat",
