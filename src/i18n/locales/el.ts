@@ -159,8 +159,8 @@ export const el = {
       monthUneven: "Ένας μήνας ξεχωρίζει από τους υπόλοιπους. Ελέγξτε τον ξανά αν αυτό δεν είναι σωστό.",
     },
     shape: {
-      optionalTitle: "Κατανομή μέσα στο έτος",
-      question: "Πώς κατανέμεται συνήθως η κατανάλωση ρεύματός σας κατά τη διάρκεια του έτους;",
+      optionalTitle: "Ποια εποχή χρησιμοποιείτε το περισσότερο ρεύμα;",
+      question: "Ποια εποχή χρησιμοποιείτε το περισσότερο ρεύμα;",
       help: "Χρησιμοποιούμε την απάντησή σας για να εκτιμήσουμε τη μηνιαία κατανομή της ετήσιας κατανάλωσής σας.",
       previewTitle: "Το εκτιμώμενο προφίλ κατανάλωσής σας",
       estimatedBadge: "Εκτίμηση",
@@ -332,7 +332,7 @@ export const el = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Πότε καταναλώνετε το περισσότερο ρεύμα;",
+    loadProfileQuestion: "Ποια ώρα της ημέρας χρησιμοποιείτε το περισσότερο ρεύμα;",
     loadProfileHelp:
       "Δεν είστε βέβαιοι; Επιλέξτε μικτό. Η επιλογή μας βοηθά να εκτιμήσουμε πόση ηλιακή ενέργεια χρησιμοποιείτε άμεσα.",
     loadProfileNote: "Τυπική παραδοχή, όχι μετρημένη κατανάλωση ούτε ωριαία προσομοίωση.",

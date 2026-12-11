@@ -149,8 +149,8 @@ export const id = {
       monthUneven: "Satu bulan tampak berbeda dari yang lain. Periksa kembali jika itu tidak benar.",
     },
     shape: {
-      optionalTitle: "Sebaran sepanjang tahun",
-      question: "Bagaimana biasanya pemakaian listrik Anda tersebar sepanjang tahun?",
+      optionalTitle: "Pada musim apa Anda paling banyak memakai listrik?",
+      question: "Pada musim apa Anda paling banyak memakai listrik?",
       help: "Kami menggunakan jawaban Anda untuk memperkirakan pembagian bulanan dari konsumsi tahunan Anda.",
       previewTitle: "Profil konsumsi perkiraan Anda",
       estimatedBadge: "Perkiraan",
@@ -318,7 +318,7 @@ export const id = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kapan Anda paling banyak memakai listrik?",
+    loadProfileQuestion: "Pada waktu apa dalam sehari Anda paling banyak memakai listrik?",
     loadProfileHelp:
       "Tidak yakin? Pilih campuran. Pilihan ini membantu kami memperkirakan berapa banyak listrik surya yang Anda pakai langsung.",
     loadProfileNote: "Asumsi standar, bukan konsumsi terukur atau simulasi per jam.",

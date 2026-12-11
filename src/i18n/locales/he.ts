@@ -152,8 +152,8 @@ export const he = {
       monthUneven: "חודש אחד בולט ביחס לשאר. בדוק שוב אם זה אינו נכון.",
     },
     shape: {
-      optionalTitle: "פיזור לאורך השנה",
-      question: "כיצד מתפלגת צריכת החשמל שלכם בדרך כלל לאורך השנה?",
+      optionalTitle: "באיזו עונה אתם משתמשים בהכי הרבה חשמל?",
+      question: "באיזו עונה אתם משתמשים בהכי הרבה חשמל?",
       help: "אנו משתמשים בתשובתכם כדי להעריך פיזור חודשי של הצריכה השנתית שלכם.",
       previewTitle: "פרופיל הצריכה המשוער שלכם",
       estimatedBadge: "משוער",
@@ -321,7 +321,7 @@ export const he = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "מתי אתה משתמש בהכי הרבה חשמל?",
+    loadProfileQuestion: "באילו שעות של היום אתם משתמשים בהכי הרבה חשמל?",
     loadProfileHelp:
       "לא בטוח? בחר מעורב. הבחירה עוזרת לנו להעריך כמה חשמל סולארי אתה צורך ישירות.",
     loadProfileNote: "הנחת ברירת מחדל, לא צריכה נמדדת ולא סימולציה שעתית.",

@@ -145,8 +145,8 @@ export const pl = {
       monthUneven: "Jeden miesiąc odróżnia się od pozostałych. Sprawdź go ponownie, jeśli to nieprawidłowe.",
     },
     shape: {
-      optionalTitle: "Rozkład w ciągu roku",
-      question: "Jak zazwyczaj rozkłada się Twoje zużycie energii elektrycznej w ciągu roku?",
+      optionalTitle: "W której porze roku zużywasz najwięcej energii elektrycznej?",
+      question: "W której porze roku zużywasz najwięcej energii elektrycznej?",
       help: "Wykorzystujemy Twoją odpowiedź do oszacowania miesięcznego rozkładu Twojego rocznego zużycia.",
       previewTitle: "Twój szacowany profil zużycia",
       estimatedBadge: "Szacowany",
@@ -315,7 +315,7 @@ export const pl = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kiedy zużywasz najwięcej energii?",
+    loadProfileQuestion: "O jakiej porze dnia zużywasz najwięcej energii elektrycznej?",
     loadProfileHelp:
       "Nie masz pewności? Wybierz mieszany. Wybór pomaga oszacować, ile energii ze słońca zużywasz bezpośrednio.",
     loadProfileNote: "Założenie standardowe, nie zmierzone zużycie ani symulacja godzinowa.",

@@ -157,8 +157,8 @@ export const pt = {
       monthUneven: "Um mês destaca-se dos restantes. Confirme se está correto.",
     },
     shape: {
-      optionalTitle: "Distribuição ao longo do ano",
-      question: "Como se distribui normalmente o seu consumo elétrico ao longo do ano?",
+      optionalTitle: "Em que estação do ano consome mais eletricidade?",
+      question: "Em que estação do ano consome mais eletricidade?",
       help: "Usamos a sua resposta para estimar uma distribuição mensal do seu consumo anual.",
       previewTitle: "O seu perfil de consumo estimado",
       estimatedBadge: "Estimado",
@@ -329,7 +329,7 @@ export const pt = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Quando consome mais eletricidade?",
+    loadProfileQuestion: "Em que altura do dia consome mais eletricidade?",
     loadProfileHelp:
       "Não tem certeza? Escolha misto. A escolha ajuda-nos a estimar quanta energia solar usa diretamente.",
     loadProfileNote: "Pressuposto padrão, não consumo medido nem simulação horária.",

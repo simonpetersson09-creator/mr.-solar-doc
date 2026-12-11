@@ -156,8 +156,8 @@ export const en = {
       monthUneven: "One month stands out from the rest. Double-check it if that is not correct.",
     },
     shape: {
-      optionalTitle: "Spread over the year",
-      question: "How is your electricity use usually spread across the year?",
+      optionalTitle: "In which season do you use the most electricity?",
+      question: "In which season do you use the most electricity?",
       help: "We use your answer to estimate a monthly split of your annual consumption.",
       previewTitle: "Your estimated consumption profile",
       estimatedBadge: "Estimated",
@@ -325,7 +325,7 @@ export const en = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "When do you use the most electricity?",
+    loadProfileQuestion: "At what time of day do you use the most electricity?",
     loadProfileHelp:
       "Not sure? Choose mixed. Your choice helps us estimate how much solar electricity you use directly.",
     loadProfileNote: "Standard assumption, not measured consumption or an hourly simulation.",

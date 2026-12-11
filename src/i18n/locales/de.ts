@@ -145,8 +145,8 @@ export const de = {
       monthUneven: "Ein Monat weicht von den anderen ab. Überprüfe ihn, falls das nicht richtig ist.",
     },
     shape: {
-      optionalTitle: "Verteilung über das Jahr",
-      question: "Wie verteilt sich Ihr Stromverbrauch normalerweise über das Jahr?",
+      optionalTitle: "In welcher Jahreszeit verbrauchen Sie am meisten Strom?",
+      question: "In welcher Jahreszeit verbrauchen Sie am meisten Strom?",
       help: "Wir verwenden Ihre Antwort, um eine monatliche Verteilung Ihres Jahresverbrauchs zu schätzen.",
       previewTitle: "Ihr geschätztes Verbrauchsprofil",
       estimatedBadge: "Geschätzt",
@@ -316,7 +316,7 @@ export const de = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Wann verbrauchen Sie am meisten Strom?",
+    loadProfileQuestion: "Zu welcher Tageszeit verbrauchen Sie am meisten Strom?",
     loadProfileHelp:
       "Unsicher? Wählen Sie gemischt. Die Auswahl hilft uns zu schätzen, wie viel Solarstrom Sie direkt nutzen.",
     loadProfileNote: "Pauschale Annahme, kein gemessener Verbrauch und keine Stundensimulation.",

@@ -142,8 +142,8 @@ export const sk = {
       monthUneven: "Jeden mesiac sa odlišuje od ostatných. Ak to nie je správne, skontrolujte to.",
     },
     shape: {
-      optionalTitle: "Rozloženie počas roka",
-      question: "Ako sa zvyčajne rozdeľuje vaša spotreba elektriny počas roka?",
+      optionalTitle: "V ktorom ročnom období spotrebujete najviac elektriny?",
+      question: "V ktorom ročnom období spotrebujete najviac elektriny?",
       help: "Vašu odpoveď použijeme na odhad mesačného rozdelenia vašej ročnej spotreby.",
       previewTitle: "Váš odhadovaný profil spotreby",
       estimatedBadge: "Odhadované",
@@ -311,7 +311,7 @@ export const sk = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kedy spotrebujete najviac elektriny?",
+    loadProfileQuestion: "V ktorú dennú dobu spotrebujete najviac elektriny?",
     loadProfileHelp:
       "Nie ste si istí? Vyberte zmiešaný. Voľba nám pomôže odhadnúť, koľko solárnej elektriny spotrebujete priamo.",
     loadProfileNote: "Štandardný predpoklad, nie meraná spotreba ani hodinová simulácia.",

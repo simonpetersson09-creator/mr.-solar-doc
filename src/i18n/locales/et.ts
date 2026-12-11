@@ -143,8 +143,8 @@ export const et = {
       monthUneven: "Üks kuu erineb teistest. Kontrollige seda, kui see ei ole õige.",
     },
     shape: {
-      optionalTitle: "Jaotus aasta jooksul",
-      question: "Kuidas jaotub sinu elektritarbimine tavaliselt aasta lõikes?",
+      optionalTitle: "Millisel aastaajal kasutad kõige rohkem elektrit?",
+      question: "Millisel aastaajal kasutad kõige rohkem elektrit?",
       help: "Kasutame sinu vastust, et hinnata sinu aastatarbimise kuupõhist jaotust.",
       previewTitle: "Sinu hinnanguline tarbimise profiil",
       estimatedBadge: "Hinnanguline",
@@ -312,7 +312,7 @@ export const et = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Millal tarbite kõige rohkem elektrit?",
+    loadProfileQuestion: "Millisel kellaajal kasutad kõige rohkem elektrit?",
     loadProfileHelp:
       "Pole kindel? Valige segatud. Valik aitab hinnata, kui palju päikeseelektrit kasutate otse.",
     loadProfileNote: "Standardeeldus, mitte mõõdetud tarbimine ega tunnipõhine simulatsioon.",

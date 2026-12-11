@@ -157,8 +157,8 @@ export const ro = {
       monthUneven: "O lună iese în evidență față de celelalte. Verifică din nou dacă nu este corect.",
     },
     shape: {
-      optionalTitle: "Distribuția pe parcursul anului",
-      question: "Cum se distribuie de obicei consumul tău de energie pe parcursul anului?",
+      optionalTitle: "În ce anotimp consumați cea mai multă energie electrică?",
+      question: "În ce anotimp consumați cea mai multă energie electrică?",
       help: "Folosim răspunsul tău pentru a estima o distribuție lunară a consumului anual.",
       previewTitle: "Profilul tău estimat de consum",
       estimatedBadge: "Estimat",
@@ -326,7 +326,7 @@ export const ro = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Când consumați cea mai multă energie electrică?",
+    loadProfileQuestion: "În ce moment al zilei consumați cea mai multă energie electrică?",
     loadProfileHelp:
       "Nu sunteți sigur? Alegeți mixt. Alegerea ne ajută să estimăm cât din energia solară folosiți direct.",
     loadProfileNote: "Ipoteză standard, nu consum măsurat și nici simulare orară.",

@@ -149,8 +149,8 @@ export const uk = {
       monthUneven: "Один місяць вирізняється серед інших. Перевірте його ще раз, якщо це не так.",
     },
     shape: {
-      optionalTitle: "Розподіл протягом року",
-      question: "Як зазвичай розподіляється ваше споживання електроенергії протягом року?",
+      optionalTitle: "У яку пору року ви споживаєте найбільше електроенергії?",
+      question: "У яку пору року ви споживаєте найбільше електроенергії?",
       help: "Ми використовуємо вашу відповідь, щоб оцінити помісячний розподіл вашого річного споживання.",
       previewTitle: "Ваш очікуваний профіль споживання",
       estimatedBadge: "Оцінка",
@@ -317,7 +317,7 @@ export const uk = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Коли ви споживаєте найбільше електроенергії?",
+    loadProfileQuestion: "У який час доби ви споживаєте найбільше електроенергії?",
     loadProfileHelp:
       "Не впевнені? Виберіть змішаний. Вибір допомагає оцінити, скільки сонячної електроенергії ви споживаєте напряму.",
     loadProfileNote: "Стандартне припущення, а не виміряне споживання чи погодинна симуляція.",

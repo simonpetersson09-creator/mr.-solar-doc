@@ -156,8 +156,8 @@ export const hu = {
       monthUneven: "Az egyik hónap kilóg a többi közül. Ellenőrizze, ha ez nem helyes.",
     },
     shape: {
-      optionalTitle: "Eloszlás az év során",
-      question: "Hogyan oszlik meg jellemzően a villamosenergia-fogyasztása az év során?",
+      optionalTitle: "Melyik évszakban használja a legtöbb áramot?",
+      question: "Melyik évszakban használja a legtöbb áramot?",
       help: "A válaszát arra használjuk, hogy megbecsüljük az éves fogyasztás havi eloszlását.",
       previewTitle: "Az Ön becsült fogyasztási profilja",
       estimatedBadge: "Becsült",
@@ -326,7 +326,7 @@ export const hu = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Mikor használja a legtöbb áramot?",
+    loadProfileQuestion: "Melyik napszakban használja a legtöbb áramot?",
     loadProfileHelp:
       "Nem biztos? Válassza a vegyes lehetőséget. A választás segít megbecsülni, mennyi napenergiát használ fel közvetlenül.",
     loadProfileNote: "Átlagos feltételezés, nem mért fogyasztás és nem óránkénti szimuláció.",

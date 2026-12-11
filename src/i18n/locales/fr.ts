@@ -146,9 +146,8 @@ export const fr = {
       monthUneven: "Un mois se démarque des autres. Vérifiez-le si cela ne semble pas correct.",
     },
     shape: {
-      optionalTitle: "Répartition sur l'année",
-      question:
-        "Comment votre consommation électrique est-elle habituellement répartie sur l'année ?",
+      optionalTitle: "À quelle saison consommez-vous le plus d’électricité ?",
+      question: "À quelle saison consommez-vous le plus d’électricité ?",
       help: "Nous utilisons votre réponse pour estimer une répartition mensuelle de votre consommation annuelle.",
       previewTitle: "Votre profil de consommation estimé",
       estimatedBadge: "Estimée",
@@ -320,7 +319,7 @@ export const fr = {
       large: "Un service de {{service}} A est souvent réparti sur plusieurs panneaux. Le panneau n'ayant pas été indiqué, le calcul suppose provisoirement que l'installation solaire se raccorde à un panneau avec disjoncteur principal de {{main}} A. Il ne suppose ni un seul panneau de {{service}} A ni deux panneaux distincts.",
       notMax: "Il s'agit de la limite pour le mode de raccordement supposé, pas de la plus grande installation solaire possible. D'autres solutions peuvent offrir une autre capacité selon l'évaluation de votre installateur. Faites confirmer les données du panneau par votre installateur.",
     },
-    loadProfileQuestion: "Quand consommez-vous le plus d'électricité ?",
+    loadProfileQuestion: "À quel moment de la journée consommez-vous le plus d’électricité ?",
     loadProfileHelp:
       "Vous hésitez ? Choisissez mixte. Ce choix nous aide à estimer la part de solaire que vous consommez directement.",
     loadProfileNote: "Hypothèse standard, ni consommation mesurée ni simulation horaire.",

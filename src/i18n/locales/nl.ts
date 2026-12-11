@@ -158,8 +158,8 @@ export const nl = {
       monthUneven: "Eén maand wijkt af van de rest. Controleer deze nog eens als dat niet klopt.",
     },
     shape: {
-      optionalTitle: "Verdeling over het jaar",
-      question: "Hoe is je stroomverbruik meestal verdeeld over het jaar?",
+      optionalTitle: "In welk seizoen gebruikt u de meeste stroom?",
+      question: "In welk seizoen gebruikt u de meeste stroom?",
       help: "We gebruiken je antwoord om een maandverdeling van je jaarverbruik te schatten.",
       previewTitle: "Je geschatte verbruiksprofiel",
       estimatedBadge: "Geschat",
@@ -328,7 +328,7 @@ export const nl = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Wanneer gebruikt u de meeste stroom?",
+    loadProfileQuestion: "Op welk moment van de dag gebruikt u de meeste stroom?",
     loadProfileHelp:
       "Niet zeker? Kies gemengd. Uw keuze helpt ons te schatten hoeveel zonnestroom u direct gebruikt.",
     loadProfileNote: "Standaardaanname, geen gemeten verbruik of uursimulatie.",

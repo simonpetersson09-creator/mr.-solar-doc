@@ -575,12 +575,13 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
       </div>
 
       {showEstimatedProfile && estimatedMonthly ? (
-        <div className="surface-light card-elevated space-y-2.5 rounded-3xl px-3.5 py-3">
-          <button
+        <div className="space-y-2.5">
+          <Button
             type="button"
+            variant="ghost"
             aria-expanded={shapeOpen}
             onClick={() => setShapeOpen((open) => !open)}
-            className="flex w-full items-center gap-3 text-left"
+            className="card-elevated flex h-auto w-full items-center gap-3 whitespace-normal rounded-3xl bg-card px-3.5 py-3 text-left hover:bg-muted"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
               <CalendarRange className="size-[18px]" />
@@ -591,15 +592,14 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 {t(`consumption.shape.${shape}.title`)}
               </span>
             </span>
-            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
               {t("consumption.optional")}
             </span>
             <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${shapeOpen ? "rotate-180" : ""}`} />
-          </button>
+          </Button>
           {shapeOpen ? (<>
           <div>
-            <p className="text-xs font-medium text-white">{t("consumption.shape.question")}</p>
-            <p className="text-xs text-white/70">{t("consumption.shape.help")}</p>
+            <p className="text-xs text-muted-foreground">{t("consumption.shape.help")}</p>
           </div>
 
           <ConsumptionShapePicker
@@ -610,13 +610,12 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
             }}
             marketDefaultWeights={market.defaultConsumptionWeights}
             latitude={location?.latitude ?? null}
-            onDark={false}
           />
 
-          <div className="border-t border-white/15 pt-2.5">
+          <div className="border-t border-border pt-2.5">
             <div className="mb-1.5 flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-white">{t("consumption.shape.previewTitle")}</p>
-              <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/70">
+              <p className="text-xs font-medium text-foreground">{t("consumption.shape.previewTitle")}</p>
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
                 {t("consumption.shape.estimatedBadge")}
               </span>
             </div>
@@ -626,7 +625,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
               locale={locale}
               onDark={false}
             />
-            <p className="mt-2 text-[11px] leading-snug text-white/60">
+            <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
               {shape === "default"
                 ? t("consumption.shape.defaultNote")
                 : t("consumption.shape.estimatedNote")}

@@ -156,8 +156,8 @@ export const hi = {
       monthUneven: "एक महीना बाकियों से अलग दिखता है। यदि यह सही नहीं है तो दोबारा जांच लें।",
     },
     shape: {
-      optionalTitle: "साल भर में बँटवारा",
-      question: "आपकी बिजली खपत आमतौर पर पूरे साल कैसे बंटी होती है?",
+      optionalTitle: "आप किस मौसम में सबसे ज़्यादा बिजली इस्तेमाल करते हैं?",
+      question: "आप किस मौसम में सबसे ज़्यादा बिजली इस्तेमाल करते हैं?",
       help: "हम आपके जवाब का उपयोग आपकी वार्षिक खपत का मासिक विभाजन अनुमानित करने के लिए करते हैं।",
       previewTitle: "आपका अनुमानित खपत प्रोफ़ाइल",
       estimatedBadge: "अनुमानित",
@@ -324,7 +324,7 @@ export const hi = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "आप सबसे ज़्यादा बिजली कब इस्तेमाल करते हैं?",
+    loadProfileQuestion: "आप दिन के किस समय सबसे ज़्यादा बिजली इस्तेमाल करते हैं?",
     loadProfileHelp:
       "पक्का नहीं? मिश्रित चुनें। यह चुनाव हमें अनुमान लगाने में मदद करता है कि आप कितनी सौर बिजली सीधे उपयोग करते हैं।",
     loadProfileNote: "मानक अनुमान, न मापी गई खपत और न घंटेवार सिमुलेशन।",

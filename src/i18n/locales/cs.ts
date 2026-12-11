@@ -142,8 +142,8 @@ export const cs = {
       monthUneven: "Jeden měsíc se odlišuje od ostatních. Pokud to není správně, zkontrolujte to znovu.",
     },
     shape: {
-      optionalTitle: "Rozložení během roku",
-      question: "Jak je vaše spotřeba elektřiny obvykle rozdělena v průběhu roku?",
+      optionalTitle: "Ve kterém ročním období spotřebováváte nejvíce elektřiny?",
+      question: "Ve kterém ročním období spotřebováváte nejvíce elektřiny?",
       help: "Vaši odpověď použijeme k odhadu měsíčního rozdělení vaší roční spotřeby.",
       previewTitle: "Váš odhadovaný profil spotřeby",
       estimatedBadge: "Odhadováno",
@@ -311,7 +311,7 @@ export const cs = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kdy spotřebováváte nejvíce elektřiny?",
+    loadProfileQuestion: "V kterou denní dobu spotřebováváte nejvíce elektřiny?",
     loadProfileHelp:
       "Nejste si jistí? Zvolte smíšený. Volba nám pomůže odhadnout, kolik solární elektřiny spotřebujete přímo.",
     loadProfileNote: "Standardní předpoklad, nikoli měřená spotřeba ani hodinová simulace.",

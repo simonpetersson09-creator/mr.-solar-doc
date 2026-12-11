@@ -140,8 +140,8 @@ export const sl = {
       monthUneven: "En mesec izstopa od ostalih. Preverite ga, če to ni pravilno.",
     },
     shape: {
-      optionalTitle: "Porazdelitev čez leto",
-      question: "Kako je vaša poraba električne energije običajno porazdeljena skozi leto?",
+      optionalTitle: "V katerem letnem času porabite največ elektrike?",
+      question: "V katerem letnem času porabite največ elektrike?",
       help: "Vaš odgovor uporabimo za oceno mesečne porazdelitve vaše letne porabe.",
       previewTitle: "Vaš ocenjeni profil porabe",
       estimatedBadge: "Ocenjeno",
@@ -309,7 +309,7 @@ export const sl = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kdaj porabite največ elektrike?",
+    loadProfileQuestion: "V katerem delu dneva porabite največ elektrike?",
     loadProfileHelp:
       "Niste prepričani? Izberite mešano. Izbira nam pomaga oceniti, koliko sončne elektrike porabite neposredno.",
     loadProfileNote: "Standardna predpostavka, ne izmerjena poraba niti urna simulacija.",

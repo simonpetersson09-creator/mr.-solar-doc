@@ -142,8 +142,8 @@ export const lv = {
       monthUneven: "Viens mēnesis izceļas no pārējiem. Pārbaudiet to vēlreiz, ja tas nav pareizi.",
     },
     shape: {
-      optionalTitle: "Sadalījums gada laikā",
-      question: "Kā parasti sadalās jūsu elektroenerģijas patēriņš visa gada garumā?",
+      optionalTitle: "Kurā gadalaikā patērējat visvairāk elektrības?",
+      question: "Kurā gadalaikā patērējat visvairāk elektrības?",
       help: "Mēs izmantojam jūsu atbildi, lai aplēstu gada patēriņa sadalījumu pa mēnešiem.",
       previewTitle: "Jūsu aplēstais patēriņa profils",
       estimatedBadge: "Aplēsts",
@@ -312,7 +312,7 @@ export const lv = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kad patērējat visvairāk elektrības?",
+    loadProfileQuestion: "Kurā diennakts laikā patērējat visvairāk elektrības?",
     loadProfileHelp:
       "Neesat pārliecināts? Izvēlieties jauktu. Izvēle palīdz novērtēt, cik daudz saules elektrības izmantojat tieši.",
     loadProfileNote: "Standarta pieņēmums, nevis izmērīts patēriņš vai stundu simulācija.",

@@ -135,3 +135,7 @@
 ## PDF-nedladdning i preview
 - [x] Tillåt direkt PDF-nedladdning i datorns förhandsvisning; bevara Safaris visningsalternativ och befintliga telefonflöden.
 - [x] PDF-knappen laddar ner en giltig åttasidig PDF i en inbäddad Chromium-vy utan sidfel; 15 riktade tester godkända.
+
+## Tydligare årstids- och dygnsval
+- [x] Ge årstidsvalen samma tvåkolumnsdesign som dygnsvalen; behåll hopfällning, sparade val och beräkning.
+- [x] Förtydliga rubriker på alla 29 språk; svensk mobilvy och sparat årstidsval kontrollerade, 76 riktade tester godkända.

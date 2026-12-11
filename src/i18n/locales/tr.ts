@@ -156,8 +156,8 @@ export const tr = {
       monthUneven: "Bir ay diğerlerinden farklı görünüyor. Doğru değilse tekrar kontrol edin.",
     },
     shape: {
-      optionalTitle: "Yıl içindeki dağılım",
-      question: "Elektrik kullanımınız yıl boyunca genellikle nasıl dağılıyor?",
+      optionalTitle: "Hangi mevsimde en çok elektrik kullanıyorsunuz?",
+      question: "Hangi mevsimde en çok elektrik kullanıyorsunuz?",
       help: "Yanıtınızı yıllık tüketiminizin aylık dağılımını tahmin etmek için kullanıyoruz.",
       previewTitle: "Tahmini tüketim profiliniz",
       estimatedBadge: "Tahmini",
@@ -326,7 +326,7 @@ export const tr = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "En çok elektriği ne zaman kullanıyorsunuz?",
+    loadProfileQuestion: "Günün hangi saatlerinde en çok elektrik kullanıyorsunuz?",
     loadProfileHelp:
       "Emin değil misiniz? Karışık seçin. Seçiminiz güneş elektriğinin ne kadarını doğrudan kullandığınızı tahmin etmemize yardımcı olur.",
     loadProfileNote: "Standart varsayım; ölçülmüş tüketim veya saatlik simülasyon değildir.",

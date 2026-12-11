@@ -142,8 +142,8 @@ export const da = {
       monthUneven: "En måned skiller sig ud fra de øvrige. Dobbelttjek den, hvis det ikke er korrekt.",
     },
     shape: {
-      optionalTitle: "Fordeling over året",
-      question: "Hvordan er dit elforbrug normalt fordelt over året?",
+      optionalTitle: "På hvilken årstid bruger du mest strøm?",
+      question: "På hvilken årstid bruger du mest strøm?",
       help: "Vi bruger dit svar til at estimere en månedsfordeling af dit årsforbrug.",
       previewTitle: "Din estimerede forbrugsprofil",
       estimatedBadge: "Estimeret",
@@ -311,7 +311,7 @@ export const da = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Hvornår bruger du mest strøm?",
+    loadProfileQuestion: "Hvornår på døgnet bruger du mest strøm?",
     loadProfileHelp:
       "Usikker? Vælg blandet. Valget hjælper os med at vurdere, hvor meget solstrøm du bruger direkte.",
     loadProfileNote: "Standardantagelse, ikke målt forbrug eller en timesimulering.",

@@ -141,8 +141,8 @@ export const fi = {
       monthUneven: "Yksi kuukausi erottuu muista. Tarkista se, jos se ei pidä paikkaansa.",
     },
     shape: {
-      optionalTitle: "Jakautuminen vuoden aikana",
-      question: "Miten sähkönkulutuksesi jakaantuu yleensä vuoden aikana?",
+      optionalTitle: "Minä vuodenaikana käytät eniten sähköä?",
+      question: "Minä vuodenaikana käytät eniten sähköä?",
       help: "Käytämme vastaustasi arvioidaksemme vuotuisen kulutuksesi kuukausijakauman.",
       previewTitle: "Arvioitu kulutusprofiilisi",
       estimatedBadge: "Arvioitu",
@@ -310,7 +310,7 @@ export const fi = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Milloin käytät eniten sähköä?",
+    loadProfileQuestion: "Mihin vuorokaudenaikaan käytät eniten sähköä?",
     loadProfileHelp:
       "Etkö ole varma? Valitse sekoitettu. Valinta auttaa arvioimaan, kuinka paljon aurinkosähköä käytät suoraan.",
     loadProfileNote: "Vakio-oletus, ei mitattu kulutus eikä tuntisimulaatio.",

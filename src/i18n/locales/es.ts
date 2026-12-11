@@ -157,8 +157,8 @@ export const es = {
       monthUneven: "Un mes se destaca del resto. Vuelve a comprobarlo si no es correcto.",
     },
     shape: {
-      optionalTitle: "Reparto a lo largo del año",
-      question: "¿Cómo se reparte normalmente tu consumo eléctrico a lo largo del año?",
+      optionalTitle: "¿En qué estación del año consumes más electricidad?",
+      question: "¿En qué estación del año consumes más electricidad?",
       help: "Usamos tu respuesta para estimar un reparto mensual de tu consumo anual.",
       previewTitle: "Tu perfil de consumo estimado",
       estimatedBadge: "Estimado",
@@ -328,7 +328,7 @@ export const es = {
       large: "Un servicio de {{service}} A suele estar repartido en más de un panel. No se indicó el panel, por lo que el cálculo supone de forma preliminar que la instalación solar se conecta a un panel con interruptor principal de {{main}} A. No supone un único panel de {{service}} A ni dos paneles separados.",
       notMax: "Este es el límite para el método de conexión supuesto, no el mayor sistema solar posible. Otras soluciones pueden dar otra capacidad según la evaluación de su instalador. Pida a su instalador que confirme los datos del panel.",
     },
-    loadProfileQuestion: "¿Cuándo consumes más electricidad?",
+    loadProfileQuestion: "¿A qué hora del día consumes más electricidad?",
     loadProfileHelp:
       "¿No lo sabes? Elige mixto. La elección nos ayuda a estimar cuánta energía solar usas directamente.",
     loadProfileNote: "Supuesto estándar, no consumo medido ni simulación horaria.",

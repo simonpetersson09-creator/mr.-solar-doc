@@ -144,8 +144,8 @@ export const lt = {
       monthUneven: "Vienas mėnuo išsiskiria iš kitų. Patikrinkite jį dar kartą, jei tai neteisinga.",
     },
     shape: {
-      optionalTitle: "Pasiskirstymas per metus",
-      question: "Kaip paprastai pasiskirsto jūsų elektros suvartojimas per metus?",
+      optionalTitle: "Kuriuo metų laiku suvartojate daugiausia elektros?",
+      question: "Kuriuo metų laiku suvartojate daugiausia elektros?",
       help: "Naudojame jūsų atsakymą, kad įvertintume jūsų metinio suvartojimo pasiskirstymą mėnesiais.",
       previewTitle: "Numatomas jūsų suvartojimo profilis",
       estimatedBadge: "Numatoma",
@@ -314,7 +314,7 @@ export const lt = {
       large: "A {{service}} A service is often split over more than one panel. The panel was not stated, so the calculation preliminarily assumes that the solar connects to a panel with a {{main}} A main breaker. It does not assume a single {{service}} A panel or two separate panels.",
       notMax: "This is the limit for the assumed connection method, not the largest possible solar system. Other solutions can give a different capacity after your installer's assessment. Have your installer confirm the panel details.",
     },
-    loadProfileQuestion: "Kada suvartojate daugiausia elektros?",
+    loadProfileQuestion: "Kuriuo paros metu suvartojate daugiausia elektros?",
     loadProfileHelp:
       "Nesate tikri? Pasirinkite mišrų. Pasirinkimas padeda įvertinti, kiek saulės elektros suvartojate tiesiogiai.",
     loadProfileNote: "Standartinė prielaida, o ne išmatuotas vartojimas ar valandinė simuliacija.",

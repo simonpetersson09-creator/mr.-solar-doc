@@ -156,8 +156,8 @@ export const sv = {
       monthUneven: "En månad sticker ut från de övriga. Dubbelkolla värdet om det inte stämmer.",
     },
     shape: {
-      optionalTitle: "Fördelning över året",
-      question: "Hur brukar din elanvändning vara fördelad över året?",
+      optionalTitle: "Vilken årstid använder du mest el?",
+      question: "Vilken årstid använder du mest el?",
       help: "Vi använder ditt svar för att uppskatta en månadsfördelning av din årsförbrukning.",
       previewTitle: "Din uppskattade förbrukningsprofil",
       estimatedBadge: "Uppskattad",
@@ -325,7 +325,7 @@ export const sv = {
       large: "En anslutning på {{service}} A är ofta uppdelad på flera centraler. Centralen angavs inte, så kalkylen antar preliminärt att solcellerna ansluts till en central med {{main}} A huvudbrytare. Den antar varken en enda central på {{service}} A eller två separata centraler.",
       notMax: "Det här är gränsen för det antagna anslutningssättet, inte största möjliga solcellsanläggning. Andra lösningar kan ge annan kapacitet efter installatörens bedömning. Låt installatören bekräfta uppgifterna om elcentralen.",
     },
-    loadProfileQuestion: "När använder du mest el?",
+    loadProfileQuestion: "När på dygnet använder du mest el?",
     loadProfileHelp:
       "Osäker? Välj blandat. Valet hjälper oss att uppskatta hur mycket solel du använder direkt.",
     loadProfileNote: "Schablonantagande, inte uppmätt förbrukning eller en timsimulering.",
