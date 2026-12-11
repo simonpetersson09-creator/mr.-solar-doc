@@ -55,7 +55,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
     Boolean(storedMonthly) && storedInputType !== "annual-profile" && storedInputType !== "annual-only",
   );
   const [monthlyOpen, setMonthlyOpen] = useState(false);
-  const [entryMode, setEntryMode] = useState<"annual" | "monthly" | "upload">("annual");
+  const [entryMode, setEntryMode] = useState<"annual" | "monthly">("annual");
   const [presetsOpen, setPresetsOpen] = useState(false);
   const [presetEstimate, setPresetEstimate] = useState(false);
   const [monthly, setMonthly] = useState<string[]>(
@@ -88,7 +88,6 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
    * take the app down — show the retry state instead.
    */
   const openFilePicker = () => {
-    setEntryMode("upload");
     try {
       fileInputRef.current?.click();
     } catch {
@@ -348,9 +347,44 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
       </div>
 
       </>) : null}
-      {/* ── Upload card ── separate from manual entry ── */}
-      {entryMode !== "monthly" ? (
-      <div className="surface-light card-elevated relative flex flex-col gap-3 rounded-3xl px-3.5 py-3">
+      {/* ── Monthly entry ── */}
+      {entryMode === "annual" || monthlyOpen ? (
+      <div className="surface-light card-elevated space-y-3 rounded-3xl px-3.5 py-3">
+        <Button
+          type="button"
+          variant="ghost"
+          id="monthly-toggle"
+          aria-expanded={monthlyOpen}
+          onClick={() => {
+            void haptic("light");
+            if (!monthlyOpen) {
+              setEntryMode("monthly");
+              setMonthlyOpen(true);
+              setUseMonthly(true);
+            } else {
+              setEntryMode("annual");
+              setMonthlyOpen(false);
+              if (monthlyFilledCount < 12) setUseMonthly(false);
+            }
+          }}
+          className="flex h-auto w-full items-center gap-3 whitespace-normal p-0 text-left hover:bg-transparent"
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
+            <BarChart3 className="size-[18px]" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-foreground">{t("consumption.manual.monthlyRowTitle")}</span>
+            <span className="block text-xs leading-snug text-muted-foreground">
+              {t("consumption.manual.monthlyRowHint")}
+            </span>
+          </span>
+          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
+            {t("consumption.optional")}
+          </span>
+          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${monthlyOpen ? "rotate-180" : ""}`} />
+        </Button>
+        {monthlyOpen ? (<>
+      <div className="relative flex flex-col gap-3 border-t border-border pt-3">
         <Button
           type="button"
           variant="ghost"
@@ -513,45 +547,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
         />
       </div>
 
-      ) : null}
-      {/* ── Monthly entry ── */}
-      {entryMode !== "upload" || useMonthly ? (
-      <div className="surface-light card-elevated space-y-3 rounded-3xl px-3.5 py-3">
-        <Button
-          type="button"
-          variant="ghost"
-          id="monthly-toggle"
-          aria-expanded={monthlyOpen}
-          onClick={() => {
-            void haptic("light");
-            if (!monthlyOpen) {
-              setEntryMode("monthly");
-              setMonthlyOpen(true);
-              setUseMonthly(true);
-            } else {
-              setEntryMode("annual");
-              setMonthlyOpen(false);
-              if (monthlyFilledCount < 12) setUseMonthly(false);
-            }
-          }}
-          className="flex h-auto w-full items-center gap-3 whitespace-normal p-0 text-left hover:bg-transparent"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
-            <BarChart3 className="size-[18px]" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-foreground">{t("consumption.manual.monthlyRowTitle")}</span>
-            <span className="block text-xs leading-snug text-muted-foreground">
-              {t("consumption.manual.monthlyRowHint")}
-            </span>
-          </span>
-          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground">
-            {t("consumption.optional")}
-          </span>
-          <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${monthlyOpen ? "rotate-180" : ""}`} />
-        </Button>
-        {useMonthly && monthlyOpen ? (
-          <div className="space-y-2.5 border-t border-border pt-3">
+          {useMonthly ? (<div className="space-y-2.5 border-t border-border pt-3">
             <div className="flex items-baseline justify-between gap-2">
               <p className="text-xs font-medium text-foreground">{t("consumption.monthlyTitle")}</p>
               <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
@@ -597,8 +593,8 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 <span className="text-[11px] font-normal text-muted-foreground">{t("units.kwhPerYear")}</span>
               </p>
             </div>
-          </div>
-        ) : null}
+          </div>) : (<p className="rounded-xl bg-muted px-3 py-2 text-sm font-semibold">{formatNumber(effectiveAnnual, locale)} {t("units.kwhPerYear")}</p>)}
+          </>) : null}
 
       </div>
 

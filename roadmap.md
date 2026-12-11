@@ -144,3 +144,7 @@
 - [x] Lyft årsförbrukningen, fäll ihop snabbvalen och visa endast valt inmatningssätt med möjlighet att byta.
 - [x] Behåll valfri årstidsfråga efter giltigt årsvärde och ta bort dess stora förhandsdiagram.
 - [x] Nya texter på alla 29 språk; manuell inmatning, uppskattning, byte mellan sätt och ofullständig import kontrollerade i mobilvy; 73 tester godkända.
+
+## Elräkning i månadsvyn
+- [x] Flytta elräkningsvalet från årsvyn till öppnad månadsvy, före månadsfälten; behåll importresultat och återförsök i samma yta.
+- [x] Nio riktade tester godkända; mobilprov importerade 12 × 1 000 kWh och sparade 12 000 kWh med imported-ursprung på nästa steg utan sidfel eller horisontell överlappning. Inget publicerat.

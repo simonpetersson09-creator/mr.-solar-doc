@@ -41,6 +41,9 @@ afterEach(cleanup);
 describe("incomplete import", () => {
   it("keeps the manual self-consumption choice and never fills months with zeros", async () => {
     const { container } = render(<ConsumptionStep totalSteps={5} onBack={() => {}} onNext={() => {}} />);
+    const monthlyToggle = document.getElementById("monthly-toggle");
+    if (!monthlyToggle) throw new Error("Missing monthly toggle");
+    fireEvent.click(monthlyToggle);
     const input = container.querySelector('input[type="file"]') as HTMLInputElement;
     fireEvent.change(input, {
       target: { files: [new File([partialText], "faktura.csv", { type: "text/csv" })] },
