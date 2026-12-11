@@ -336,7 +336,7 @@ export const sr = {
     },
     loadProfileQuestion: "U koje doba dana trošite najviše električne energije?",
     loadProfileHelp:
-      "Nisте sigurni? Izaberite mešovito. Izbor nam pomaže da procenimo koliko solarne energije trošite direktno.",
+      "Niste sigurni? Izaberite mešovito. Izbor nam pomaže da procenimo koliko solarne energije trošite direktno.",
     loadProfileNote: "Standardna pretpostavka, a ne izmerena potrošnja ni satna simulacija.",
     loadProfileLabel: "Profil potrošnje",
     loadProfile: {

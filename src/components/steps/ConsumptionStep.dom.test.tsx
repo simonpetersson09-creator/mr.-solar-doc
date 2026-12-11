@@ -32,11 +32,10 @@ describe("consumption origin through navigation and persistence", () => {
     expect(useWizardStore.getState().consumptionInputType).toBe("monthly-manual");
   });
 
-  it("saves a quick estimate after the optional presets are opened", () => {
+  it("saves the annual consumption entered by the user", () => {
     useWizardStore.setState({ annualConsumptionKwh: null, monthlyConsumptionKwh: null, consumptionInputType: "annual-only" });
     open();
-    fireEvent.click(screen.getByRole("button", { name: "consumption.smart.unsure" }));
-    fireEvent.click(screen.getByRole("button", { name: /consumption.presets.house/ }));
+    fireEvent.change(screen.getByRole("textbox", { name: "consumption.annual" }), { target: { value: "15000" } });
     next();
     expect(useWizardStore.getState().annualConsumptionKwh).toBe(15000);
     expect(useWizardStore.getState().consumptionInputType).toBe("annual-profile");

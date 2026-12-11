@@ -73,7 +73,7 @@ export const paywallDesignTranslations = {
   },
   "lv": {
     "title": "Jūsu saules enerģijas pārskats ir gatavs",
-    "subtitle": "Uzziniet sava sistēmas ekonomisko izdevīgumu.",
+    "subtitle": "Uzziniet savas sistēmas ekonomisko izdevīgumu.",
     "report": "Jūsu pārskats",
     "unlock": "Atbloķēt pārskatu · {{price}}",
     "unlockNoPrice": "Atbloķēt pārskatu"

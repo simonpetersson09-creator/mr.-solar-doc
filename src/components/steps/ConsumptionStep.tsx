@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, BarChart3, Building2, CalendarRange, CheckCircle2, ChevronDown, ChevronRight, FileUp, Home, HousePlug, Loader2, X } from "lucide-react";
+import { ArrowRight, BarChart3, CalendarRange, CheckCircle2, ChevronDown, ChevronRight, FileUp, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,12 +27,6 @@ interface ConsumptionStepProps {
 }
 
 const MIN_ANNUAL_KWH = 100;
-/** Rough typical yearly use, for people without their bill at hand. */
-const CONSUMPTION_PRESETS = [
-  { key: "apartment", kwh: 3000, Icon: Building2 },
-  { key: "house", kwh: 15000, Icon: Home },
-  { key: "electricHeating", kwh: 20000, Icon: HousePlug },
-] as const;
 /** Same upper bound as the calculation engine, so a valid import is never silently rejected. */
 const MAX_ANNUAL_KWH = MAX_PLAUSIBLE_ANNUAL_CONSUMPTION_KWH;
 
@@ -56,8 +50,6 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
   );
   const [monthlyOpen, setMonthlyOpen] = useState(false);
   const [entryMode, setEntryMode] = useState<"annual" | "monthly">("annual");
-  const [presetsOpen, setPresetsOpen] = useState(false);
-  const [presetEstimate, setPresetEstimate] = useState(false);
   const [monthly, setMonthly] = useState<string[]>(
     storedMonthly
       ? storedMonthly.map((value) => String(value))
@@ -251,11 +243,11 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
       {entryMode === "annual" ? (<>
       <div className="surface-light card-elevated space-y-3 rounded-[28px] px-4 pt-4 pb-3">
         <div className="text-center">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-amber-700 uppercase">
+          <Label htmlFor="annual" className="justify-center text-sm font-semibold text-foreground">
             {t("consumption.manual.eyebrow")}
-          </p>
+          </Label>
           {!useMonthly ? (
-            <label className="mt-1 flex items-baseline justify-center gap-1.5">
+            <div className="mt-3 flex min-h-20 items-center gap-2 rounded-2xl border-2 border-border bg-card px-4 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
               <input
                 id="annual"
                 type="text"
@@ -264,7 +256,6 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 value={annualDisplay}
                 placeholder="0"
                 onFocus={() => {
-                  setPresetEstimate(false);
                   previousAnnualRef.current = annual;
                   setAnnual("");
                 }}
@@ -274,11 +265,10 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 onChange={(event) =>
                   setAnnual(sanitizeNumericInput(event.target.value).replace(/[\s\u00a0\u202f]/g, ""))
                 }
-                style={{ width: `${Math.max(1, annualDisplay.length) * 0.82}ch` }}
-                className="font-display max-w-[70%] bg-transparent text-center text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums text-foreground caret-accent outline-hidden placeholder:text-muted-foreground/40"
+                className="font-display w-full min-w-0 flex-1 bg-transparent text-start text-[2.5rem] leading-tight font-bold tracking-tight tabular-nums text-foreground caret-primary outline-hidden placeholder:text-muted-foreground/40"
               />
-              <span className="text-sm font-bold text-muted-foreground">{t("units.kwhPerYear")}</span>
-            </label>
+              <span className="shrink-0 text-xs font-semibold text-muted-foreground">{t("units.kwhPerYear")}</span>
+            </div>
           ) : (
             <p className="font-display mt-1 text-[2.75rem] leading-none font-extrabold tracking-tight tabular-nums">
               {formatNumber(monthlyTotal, locale)}{" "}
@@ -292,41 +282,6 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
             </p>
           ) : null}
         </div>
-
-        {!useMonthly ? (
-          <Button variant="ghost" className="h-auto w-full whitespace-normal text-sm" aria-expanded={presetsOpen} onClick={() => setPresetsOpen((open) => !open)}>
-            {t("consumption.smart.unsure")}
-            <ChevronDown className={`size-4 shrink-0 ${presetsOpen ? "rotate-180" : ""}`} />
-          </Button>
-        ) : null}
-        {presetEstimate ? <p className="text-center text-xs text-muted-foreground">{t("consumption.smart.estimated")}</p> : null}
-        {!useMonthly && presetsOpen ? (
-          <div className="grid grid-cols-3 gap-1.5">
-            {CONSUMPTION_PRESETS.map(({ key, kwh, Icon }) => {
-              const on = parseLocaleNumber(annual, locale) === kwh;
-              return (
-                <Button
-                  key={key}
-                  type="button"
-                  variant={on ? "default" : "secondary"}
-                  aria-pressed={on}
-                  onClick={() => {
-                    void haptic("light");
-                    setAnnual(String(kwh));
-                    setPresetEstimate(true);
-                  }}
-                  className="flex h-auto min-h-24 min-w-0 flex-col items-center gap-1 whitespace-normal rounded-2xl px-1 py-2.5 text-center"
-                >
-                  <Icon className={`size-5 ${on ? "text-accent" : ""}`} />
-                  <span className="text-[11.5px] leading-tight font-semibold">{t(`consumption.presets.${key}`)}</span>
-                  <span className={`font-display text-[13px] font-extrabold tabular-nums ${on ? "text-accent" : ""}`}>
-                    ≈ {formatNumber(kwh, locale)}
-                  </span>
-                </Button>
-              );
-            })}
-          </div>
-        ) : null}
 
         {validationKey ? (
           <p

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Årsfält och kvalitetskontroll av alla länder
+- [x] Ta bort de tre bostadssnabbvalen, gör årsfältet tydligt och ta bort skuggningstexten från steg 5.
+- [x] Alla 29 språk har kompletta registrerade texter och ersättningsvärden; lettisk grammatik och ett blandalfabetiskt serbiskt ord rättade. Ingen professionell modersmålsgranskning.
+- [x] 44 nya bestående landstester; verkliga PVGIS-månadsdata för 43 exempelplatser och 129 beräkningar (8/12/20 år) kontrollerade. Egna nätinställningar/priser för 43 länder, särskilda PV-regler för 8. Granskningen hittade GR 15 kVA, IE 16 kVA, JP avtalsampere, förenklade processgränser samt äldre profilmetadata och separat nätnytta; inga lands-/beräkningsregler ändrade. Rättningarna är inte beställda i denna kontroll.
+- [x] 1 719 apptester och 16 telefonanpassningstester godkända. Mobilflöde på svenska/engelska/tyska/franska/hebreiska kontrollerat. Granskningsrapport sparad i Files; inget publicerat och ingen fysisk telefonkontroll.
+
 ## Tydligare steg 5
 - [x] Lyft dygnsval och återbetalningstid; fäll ihop elvärden, egenanvändning och elprisutveckling utan ändrade beräkningsregler.
 - [x] Visa enkla prisförklaringar och förifyllt land; öppna prisfält först på uttryckligt val och översätt nya texter till 29 språk.

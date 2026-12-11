@@ -641,9 +641,6 @@ export function AssumptionsStep({
         <p className="text-[11px] leading-snug text-muted-foreground">{t("step5.scenarioHint")}</p>
       </div>
 
-      <p className="px-1 text-[11px] leading-snug text-muted-foreground">
-        {t("result.shadingNotIncludedNote")}
-      </p>
     </StepShell>
   );
 }
