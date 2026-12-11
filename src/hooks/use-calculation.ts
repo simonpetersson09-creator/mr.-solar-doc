@@ -16,7 +16,8 @@ import { getPvConnectionRules, resolvePvPowerLimit } from "@/config/pv-connectio
 import { getConnectionConfig } from "@/config/connections";
 import { getCountryConfig } from "@/config/countries";
 import { resolvePvgisOrientation } from "@/services/solar-resource-service";
-import { useClippingLoss } from "@/hooks/use-clipping-loss";
+import { useQuery } from "@tanstack/react-query";
+import { getHourlySeries } from "@/services/hourly-service";
 import type { CalculationInput } from "@/lib/calc/types";
 
 /** UI -> Hook -> Calculation engine -> Result. No logic lives in components. */
@@ -186,22 +187,33 @@ export function useCalculation(): {
         })
       : { azimuth: null, tilt: null };
 
-  const clipping = useClippingLoss({
-    latitude: location?.latitude,
-    longitude: location?.longitude,
-    azimuth: orientation.azimuth,
-    tilt: orientation.tilt,
-    dcAcRatio: sizedResult?.dcAcRatio ?? null,
+  // Hourly series for this location and orientation; independent of the
+  // inverter, so the loss rule can compare every inverter size.
+  const latitude = location?.latitude;
+  const longitude = location?.longitude;
+  const hourly = useQuery({
+    queryKey: ["hourly-series", latitude, longitude, orientation.azimuth, orientation.tilt],
+    enabled: latitude !== undefined && longitude !== undefined && sizedResult !== null,
+    staleTime: 1000 * 60 * 60 * 24,
+    retry: 1,
+    queryFn: () =>
+      getHourlySeries({
+        latitude: latitude as number,
+        longitude: longitude as number,
+        azimuth: orientation.azimuth,
+        tilt: orientation.tilt,
+        dcAcRatio: 1,
+      }),
   });
 
-  // Pass 2: same inputs, now with the real hourly clipping model. A failed or
-  // pending clipping request keeps pass 1 — the result then states that
-  // clipping is not modelled instead of using an assumed loss.
+  // Pass 2: same inputs with the real hourly series: loss-based inverter and
+  // modelled clipping. A failed or pending request keeps pass 1, which states
+  // that clipping is not modelled instead of using an assumed loss.
   const outcome = useMemo<CalculationOutcome | null>(() => {
     if (!input) return null;
-    if (!clipping.data) return sizingOutcome;
-    return runCalculation({ ...input, clipping: clipping.data });
-  }, [input, sizingOutcome, clipping.data]);
+    if (!hourly.data) return sizingOutcome;
+    return runCalculation({ ...input, hourlySeries: hourly.data });
+  }, [input, sizingOutcome, hourly.data]);
 
   return {
     result: outcome?.status === "success" ? outcome.result : null,

@@ -1,6 +1,7 @@
 import i18n from "i18next";
 import { step5Translations } from "./step5";
 import { paywallDesignTranslations } from "./paywall-design";
+import { inverterChoiceTranslations } from "./inverter-choice";
 import { hourlyTranslations } from "./hourly";
 import { hourlyProfileTranslations } from "./hourly-profiles";
 import { androidStoreTranslations } from "./android-store";
@@ -118,6 +119,10 @@ if (!i18n.isInitialized) {
 
 for (const [language, step5] of Object.entries(step5Translations)) {
   i18n.addResourceBundle(language, "translation", { step5 }, true, true);
+}
+
+for (const [language, fields] of Object.entries(inverterChoiceTranslations)) {
+  i18n.addResourceBundle(language, "translation", { report: { fields } }, true, true);
 }
 
 for (const [language, paywallDesign] of Object.entries(paywallDesignTranslations)) {

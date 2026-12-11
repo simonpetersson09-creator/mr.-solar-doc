@@ -1,5 +1,9 @@
 # Roadmap
 
+## Växelriktare efter kapningsförlust
+- [x] Med timdata: samma paneler, minsta växelriktare med högst 30 % överdimensionering och högst 1 % kapning, en enhet före flera; färre paneler bara när anslutningen kräver det. Utan timdata gäller tidigare regel.
+- [x] Visa valet i beräkningsdetaljer och PDF på 29 språk; regeltester tillagda.
+
 ## Ta bort hårda handläggningsgränser
 - [x] Ta bort hårda landstak för SE/DE/AT/DK och Danmarks historiska 11 kW-information; behåll anslutnings- och fasbegränsningar.
 - [x] 107 riktade tester godkända, inklusive alla 43 landsprofiler och rekommendationer över de fyra borttagna taken; typkontroll godkänd. Inget publicerat, ingen fysisk telefonkontroll.

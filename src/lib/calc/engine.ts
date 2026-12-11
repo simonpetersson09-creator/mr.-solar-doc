@@ -21,7 +21,9 @@ import { buildPaybackScenarios, calculateMaxInvestment } from "./payback";
 import { calculateProductionCost } from "./production-cost";
 import { buildLifetimeProjection } from "./degradation";
 import { dcAcRatio, oversizingPercent } from "./inverter-sizing";
-import { applyClippingLoss, clippingModelMatchesRatio } from "./clipping";
+import { applyClippingLoss, clippingModelMatchesRatio, type ClippingLossModel } from "./clipping";
+import { evaluateSystemCandidate } from "./candidate-selection";
+import { selectLossBasedSystem } from "./loss-based-inverter";
 import {
   DEFAULT_GRID_FREQUENCY_HZ,
   SERVICE_TYPE_FOR_PHASE_COUNT,
@@ -204,17 +206,56 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
           : 0;
     throw new GridTooSmallError(selection.maxAcPowerKw, minimumKw);
   }
-  if (!selection.withinTargetRange) {
+  // With real hourly data the inverter follows the loss rule (smallest single
+  // configuration with <= 30 % DC/AC and <= 1 % modelled clipping); the array
+  // keeps the motivated size unless the connection forces fewer panels.
+  let best = selection.best;
+  let lossClipping: ClippingLossModel | null = null;
+  let inverterChoice: CalculationResult["inverterChoice"] = { rule: "profile", smallerAlternative: null };
+  if (input.hourlySeries && input.hourlySeries.hourly.length > 0) {
+    const minCount = Math.max(1, Math.ceil((MIN_RECOMMENDED_KWP - 1e-9) / panelPowerKwp));
+    const maxCount = Math.max(minCount, Math.floor((MAX_RECOMMENDED_KWP + 1e-9) / panelPowerKwp));
+    // Same array as the established selection; only the inverter changes.
+    const targetCount = Math.min(maxCount, Math.max(minCount, selection.best.panelCount));
+    const lossBased = selectLossBasedSystem({
+      targetPanelCount: targetCount,
+      minPanelCount: minCount,
+      panelPowerKwp,
+      inverters: inverterOptions.filter((o) => o.totalAcKw <= acCeilingKw + 1e-9),
+      series: input.hourlySeries,
+    });
+    const candidate = lossBased
+      ? evaluateSystemCandidate({
+          panelCount: lossBased.panelCount,
+          panelPowerKwp,
+          inverterKw: lossBased.option.totalAcKw,
+          unitKw: lossBased.option.unitKw,
+          unitCount: lossBased.option.unitCount,
+          targetKwp: sizing.recommendedKwp,
+          targetRange: targetDcAcRange,
+          monthlyKwhPerKwp: input.resource.monthlyKwhPerKwp,
+          annualConsumptionKwh: input.consumption.annualKwh,
+          monthlyConsumptionKwh: input.consumption.monthlyKwh,
+          solarSeasonProductionShare,
+        })
+      : null;
+    if (lossBased && candidate) {
+      best = candidate;
+      lossClipping = lossBased.clipping;
+      inverterChoice = { rule: "loss", smallerAlternative: lossBased.smallerAlternative };
+    }
+  }
+  if (inverterChoice.rule === "profile" && !selection.withinTargetRange) {
     notes.push(
       selection.targetRangeMiss === "below" ? "dc-ac-below-target" : "dc-ac-above-target",
     );
   }
 
-  const inverterKw = selection.best.inverterKw;
-  const panelCount = selection.best.panelCount;
+  const inverterKw = best.inverterKw;
+  const panelCount = best.panelCount;
   // Physical source of truth: panelCount x panelPowerKwp. Everything below
   // (production, economics, presentation, PDF) uses this exact value.
-  const installedKwp = selection.best.installedKwp;
+  const installedKwp = best.installedKwp;
 
   let sizingBasis: SizingBasis = "consumption";
   if (sizing.limitedByGrid) {
@@ -265,13 +306,14 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
   // Inverter clipping: the array's hourly output above the inverter's rated AC
   // power cannot reach the grid. It is only applied when a real hourly model
   // exists for THIS location, orientation and DC/AC ratio — never approximated.
-  const unclippedMonthlyProductionKwh = selection.best.monthlyProductionKwh;
-  const unclippedAnnualProductionKwh = selection.best.annualProductionKwh;
+  const unclippedMonthlyProductionKwh = best.monthlyProductionKwh;
+  const unclippedAnnualProductionKwh = best.annualProductionKwh;
   const selectedDcAcRatio = dcAcRatio(installedKwp, inverterKw);
   const clippingModel =
-    input.clipping && clippingModelMatchesRatio(input.clipping, selectedDcAcRatio)
+    lossClipping ??
+    (input.clipping && clippingModelMatchesRatio(input.clipping, selectedDcAcRatio)
       ? input.clipping
-      : null;
+      : null);
   const clippingApplied = clippingModel
     ? applyClippingLoss(unclippedMonthlyProductionKwh, clippingModel.monthlyLossShare)
     : null;
@@ -488,8 +530,8 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
     panelPowerKwp,
     sizingBasis,
     inverterKw,
-    inverterUnitKw: selection.best.unitKw,
-    inverterUnitCount: selection.best.unitCount,
+    inverterUnitKw: best.unitKw,
+    inverterUnitCount: best.unitCount,
     inverterCatalogId: inverterCatalog.id,
     maxAcPowerKw,
     /** The grid connection's AC ceiling — a grid limit, not an inverter spec. */
@@ -508,6 +550,7 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
     monthlyProductionKwh,
     annualProductionKwh,
     clipping,
+    inverterChoice,
     consumption: { ...input.consumption, isEstimated: monthlyIsEstimated },
     selfConsumption: { share: split.selfConsumptionShare, kwh: split.selfConsumptionKwh },
     exported: { share: split.exportShare, kwh: split.exportedKwh },

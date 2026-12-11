@@ -12,6 +12,7 @@ import type {
 } from "./self-consumption";
 import type { ConsumptionInputType, ConsumptionShape } from "./consumption-shape";
 import type { ClippingLossModel } from "./clipping";
+import type { HourlySeries, SmallerInverterAlternative } from "./loss-based-inverter";
 import type { ServiceType } from "@/config/grid";
 import type { BusbarBasis, PvLimitBinding, PvRulesStatus } from "@/config/pv-connection-rules";
 import type { ConnectionCapacity } from "@/config/connection-capacity";
@@ -249,6 +250,12 @@ export interface CalculationInput {
    * result says so; it is never replaced by an assumed coefficient.
    */
   clipping?: ClippingLossModel | null;
+  /**
+   * Real PVGIS hourly series for this location and orientation. When present
+   * the inverter follows the loss rule in `loss-based-inverter.ts` and the
+   * clipping model is computed for the chosen system directly.
+   */
+  hourlySeries?: HourlySeries | null;
 }
 
 /** How much production the inverter's AC limit removes, and on what basis. */
@@ -336,6 +343,14 @@ export interface CalculationResult {
   monthlyProductionKwh: number[];
   /** Inverter clipping (AC limit) applied to production, and on what basis. */
   clipping: ClippingOutcome;
+  /**
+   * Which inverter rule chose the system. Optional because reports saved
+   * before the loss rule existed do not carry it.
+   */
+  inverterChoice?: {
+    rule: "loss" | "profile";
+    smallerAlternative: SmallerInverterAlternative | null;
+  };
   annualProductionKwh: number;
   consumption: ConsumptionInput;
   selfConsumption: {

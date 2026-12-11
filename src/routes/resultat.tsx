@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { panelAssumptionLines } from "@/lib/panel-assumption";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { inverterChoiceText } from "@/i18n/inverter-choice";
 import { ArrowLeft, ChevronDown, CircleAlert, Download, Info, Loader2, Sun, Zap } from "lucide-react";
 import i18nInstance from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -711,6 +712,14 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
+                ...((): Array<[string, string]> => {
+                  const text = inverterChoiceText(
+                    result.inverterChoice,
+                    t("report.fields", { returnObjects: true }) as Record<string, string>,
+                    (value, digits) => formatDecimal(value, locale, digits),
+                  );
+                  return text ? [[t("report.fields.inverterChoice"), text]] : [];
+                })(),
                 [
                   t("result.targetDcAcRange"),
                   `${formatDecimal(result.targetDcAcRange.min, locale, 2)} – ${formatDecimal(result.targetDcAcRange.max, locale, 2)}`,
