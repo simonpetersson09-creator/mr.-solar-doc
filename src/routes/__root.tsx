@@ -210,7 +210,7 @@ function useDocumentLanguage() {
 /** Marks the browser (not the store app) so wide screens get the framed web layout. */
 function useWebDesktopFrame() {
   useEffect(() => {
-    if (!isNativePlatform()) document.documentElement.dataset.web = "1";
+    if (!isNativePlatform()) document.documentElement.dataset["web"] = "1";
   }, []);
 }
 
