@@ -601,6 +601,11 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
       ) : null}
       {entryMode === "annual" && showEstimatedProfile && estimatedMonthly ? (
         <div className="space-y-2.5">
+          <div className="flex items-center gap-3 px-2">
+            <span className="h-px flex-1 bg-border" aria-hidden="true" />
+            <span className="text-xs font-semibold text-muted-foreground">{t("consumption.optional")}</span>
+            <span className="h-px flex-1 bg-border" aria-hidden="true" />
+          </div>
           <Button
             type="button"
             variant="ghost"
