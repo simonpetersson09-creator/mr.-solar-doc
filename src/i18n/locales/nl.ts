@@ -98,7 +98,7 @@ export const nl = {
     title: "Premium",
     restore: "Aankoop herstellen",
     manage: "Abonnement beheren",
-    unavailable: "Aankopen worden afgehandeld in de iOS-app via de App Store.",
+    unavailable: "Aankopen verlopen in de app via de App Store of Google Play.",
     restored: "Je aankopen zijn hersteld ({{count}}).",
     active: "Premium actief",
     activeHint: "Onbeperkt berekeningen en rapporten",

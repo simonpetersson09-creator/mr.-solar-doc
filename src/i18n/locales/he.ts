@@ -95,7 +95,7 @@ export const he = {
     title: "פרימיום",
     restore: "שחזור רכישה",
     manage: "ניהול המנוי",
-    unavailable: "רכישות מתבצעות באפליקציית ה-iOS דרך App Store.",
+    unavailable: "רכישות מתבצעות באפליקציה דרך App Store או Google Play.",
     restored: "הרכישות שלכם שוחזרו ({{count}}).",
     active: "פרימיום פעיל",
     activeHint: "חישובים ודוחות ללא הגבלה",

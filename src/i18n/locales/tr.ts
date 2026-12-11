@@ -98,7 +98,7 @@ export const tr = {
     title: "Premium",
     restore: "Satın alımı geri yükle",
     manage: "Aboneliği yönet",
-    unavailable: "Satın alımlar iOS uygulamasında App Store üzerinden yapılır.",
+    unavailable: "Satın alımlar uygulamada App Store veya Google Play üzerinden yapılır.",
     restored: "Satın alımlarınız geri yüklendi ({{count}}).",
     active: "Premium aktif",
     activeHint: "Sınırsız hesaplama ve rapor",

@@ -98,7 +98,7 @@ export const el = {
     title: "Premium",
     restore: "Επαναφορά αγοράς",
     manage: "Διαχείριση συνδρομής",
-    unavailable: "Οι αγορές γίνονται μέσω της εφαρμογής iOS στο App Store.",
+    unavailable: "Οι αγορές γίνονται στην εφαρμογή μέσω App Store ή Google Play.",
     restored: "Οι αγορές σας έχουν επαναφερθεί ({{count}}).",
     active: "Το Premium είναι ενεργό",
     activeHint: "Απεριόριστοι υπολογισμοί και αναφορές",

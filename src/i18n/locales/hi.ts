@@ -97,7 +97,7 @@ export const hi = {
     title: "प्रीमियम",
     restore: "खरीद बहाल करें",
     manage: "सदस्यता प्रबंधित करें",
-    unavailable: "खरीदारी App Store के ज़रिए iOS ऐप में की जाती है।",
+    unavailable: "खरीदारी ऐप में App Store या Google Play के ज़रिए की जाती है।",
     restored: "आपकी खरीदारी बहाल कर दी गई है ({{count}})।",
     active: "प्रीमियम सक्रिय है",
     activeHint: "असीमित गणनाएँ और रिपोर्ट",

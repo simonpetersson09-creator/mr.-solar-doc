@@ -95,7 +95,7 @@ export const uk = {
     title: "Преміум",
     restore: "Відновити покупку",
     manage: "Керувати підпискою",
-    unavailable: "Покупки обробляються в застосунку iOS через App Store.",
+    unavailable: "Покупки здійснюються в застосунку через App Store або Google Play.",
     restored: "Ваші покупки відновлено ({{count}}).",
     active: "Преміум активний",
     activeHint: "Необмежені розрахунки та звіти",

@@ -98,7 +98,7 @@ export const ro = {
     title: "Premium",
     restore: "Restaurează achiziția",
     manage: "Gestionează abonamentul",
-    unavailable: "Achizițiile sunt gestionate în aplicația iOS prin App Store.",
+    unavailable: "Achizițiile se fac în aplicație prin App Store sau Google Play.",
     restored: "Achizițiile tale au fost restaurate ({{count}}).",
     active: "Premium activ",
     activeHint: "Calcule și rapoarte nelimitate",

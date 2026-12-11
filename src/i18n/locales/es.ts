@@ -98,7 +98,7 @@ export const es = {
     title: "Premium",
     restore: "Restaurar compra",
     manage: "Gestionar suscripción",
-    unavailable: "Las compras se gestionan en la app de iOS a través de la App Store.",
+    unavailable: "Las compras se hacen en la app a través de la App Store o Google Play.",
     restored: "Tus compras se han restaurado ({{count}}).",
     active: "Premium activo",
     activeHint: "Cálculos e informes ilimitados",

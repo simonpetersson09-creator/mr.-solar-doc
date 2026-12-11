@@ -95,7 +95,7 @@ export const id = {
     title: "Premium",
     restore: "Pulihkan pembelian",
     manage: "Kelola langganan",
-    unavailable: "Pembelian dilakukan di aplikasi iOS melalui App Store.",
+    unavailable: "Pembelian dilakukan di aplikasi melalui App Store atau Google Play.",
     restored: "Pembelian Anda telah dipulihkan ({{count}}).",
     active: "Premium aktif",
     activeHint: "Perhitungan dan laporan tanpa batas",

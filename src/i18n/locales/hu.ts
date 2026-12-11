@@ -98,7 +98,7 @@ export const hu = {
     title: "Prémium",
     restore: "Vásárlás visszaállítása",
     manage: "Előfizetés kezelése",
-    unavailable: "A vásárlás az iOS-alkalmazásban az App Store-on keresztül történik.",
+    unavailable: "A vásárlás az alkalmazásban, az App Store-on vagy a Google Playen keresztül történik.",
     restored: "Vásárlásai visszaállításra kerültek ({{count}}).",
     active: "Prémium aktív",
     activeHint: "Korlátlan számítás és jelentés",

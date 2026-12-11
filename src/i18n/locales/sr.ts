@@ -97,7 +97,7 @@ export const sr = {
     title: "Премијум",
     restore: "Обнови куповину",
     manage: "Управљај претплатом",
-    unavailable: "Куповине се обрађују у iOS апликацији преко App Store-а.",
+    unavailable: "Куповине се обављају у апликацији преко App Store-а или Google Play-а.",
     restored: "Ваше куповине су обновљене ({{count}}).",
     active: "Премијум је активан",
     activeHint: "Неограничени прорачуни и извештаји",

@@ -98,7 +98,7 @@ export const hr = {
     title: "Premium",
     restore: "Vrati kupnju",
     manage: "Upravljanje pretplatom",
-    unavailable: "Kupnje se obrađuju u iOS aplikaciji putem App Storea.",
+    unavailable: "Kupnje se obavljaju u aplikaciji putem App Storea ili Google Playa.",
     restored: "Vaše kupnje su vraćene ({{count}}).",
     active: "Premium aktivan",
     activeHint: "Neograničeni izračuni i izvještaji",

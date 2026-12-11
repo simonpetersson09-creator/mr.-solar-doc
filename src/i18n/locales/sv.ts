@@ -98,7 +98,7 @@ export const sv = {
     title: "Premium",
     restore: "Återställ köp",
     manage: "Hantera abonnemang",
-    unavailable: "Köp hanteras i iOS-appen via App Store.",
+    unavailable: "Köp görs i appen via App Store eller Google Play.",
     restored: "Dina köp är återställda ({{count}}).",
     active: "Premium aktivt",
     activeHint: "Obegränsade beräkningar och rapporter",

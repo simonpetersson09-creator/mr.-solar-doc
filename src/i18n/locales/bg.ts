@@ -98,7 +98,7 @@ export const bg = {
     title: "Премиум",
     restore: "Възстанови покупка",
     manage: "Управление на абонамента",
-    unavailable: "Покупките се обработват в iOS приложението през App Store.",
+    unavailable: "Покупките се правят в приложението през App Store или Google Play.",
     restored: "Вашите покупки бяха възстановени ({{count}}).",
     active: "Премиум активен",
     activeHint: "Неограничени изчисления и справки",

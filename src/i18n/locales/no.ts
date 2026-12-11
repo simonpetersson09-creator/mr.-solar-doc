@@ -98,7 +98,7 @@ export const no = {
     title: "Premium",
     restore: "Gjenopprett kjøp",
     manage: "Administrer abonnement",
-    unavailable: "Kjøp håndteres i iOS-appen via App Store.",
+    unavailable: "Kjøp gjøres i appen via App Store eller Google Play.",
     restored: "Kjøpene dine er gjenopprettet ({{count}}).",
     active: "Premium aktiv",
     activeHint: "Ubegrensede beregninger og rapporter",
