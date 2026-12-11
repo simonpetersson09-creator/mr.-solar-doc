@@ -141,6 +141,13 @@ export const he = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "כמה חשמל הבית שלכם צורך בשנה?",
+      unsure: "לא יודעים?",
+      estimated: "צריכה משוערת — אפשר לשנות",
+      changeMethod: "מעבר לצריכה שנתית",
+      hint: "הזינו את הקוט״ש מחשבון החשמל או בחרו דרך אחרת למטה.",
+    },
     optional: "אופציונלי",
     subtitleShort: "מופיע בחשבון. לא בטוחים? בחרו את הדומה לביתכם.",
     presets: { apartment: "דירה", house: "בית פרטי", electricHeating: "בית + חימום חשמלי" },

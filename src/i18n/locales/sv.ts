@@ -145,6 +145,13 @@ export const sv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Hur mycket el använder ditt hem per år?",
+      unsure: "Vet du inte?",
+      estimated: "Uppskattad förbrukning – ändra gärna",
+      changeMethod: "Byt till årsförbrukning",
+      hint: "Ange kWh från din elräkning eller välj ett annat sätt nedan.",
+    },
     optional: "Valfritt",
     subtitleShort: "Står på elräkningen. Osäker? Välj det som liknar ditt hem.",
     presets: { apartment: "Lägenhet", house: "Villa", electricHeating: "Villa + elvärme" },

@@ -145,6 +145,13 @@ export const hi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "आपका घर साल में कितनी बिजली इस्तेमाल करता है?",
+      unsure: "क्या आपको नहीं पता?",
+      estimated: "अनुमानित खपत — आप इसे बदल सकते हैं",
+      changeMethod: "सालाना खपत पर जाएँ",
+      hint: "बिजली बिल से kWh दर्ज करें या नीचे दूसरा तरीका चुनें।",
+    },
     optional: "वैकल्पिक",
     subtitleShort: "यह बिल पर होता है। पक्का नहीं? अपने घर जैसा चुनें।",
     presets: { apartment: "फ़्लैट", house: "मकान", electricHeating: "मकान + बिजली हीटिंग" },

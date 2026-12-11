@@ -145,6 +145,13 @@ export const no = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Hvor mye strøm bruker hjemmet ditt per år?",
+      unsure: "Vet du ikke?",
+      estimated: "Anslått forbruk – juster gjerne",
+      changeMethod: "Bytt til årsforbruk",
+      hint: "Oppgi kWh fra strømregningen eller velg en annen måte nedenfor.",
+    },
     optional: "Valgfritt",
     subtitleShort: "Står på strømregningen. Usikker? Velg det som ligner ditt hjem.",
     presets: { apartment: "Leilighet", house: "Enebolig", electricHeating: "Enebolig + elvarme" },

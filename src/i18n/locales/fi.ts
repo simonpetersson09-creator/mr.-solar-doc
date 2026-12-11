@@ -130,6 +130,13 @@ export const fi = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Kuinka paljon sähköä kotisi käyttää vuodessa?",
+      unsure: "Etkö tiedä?",
+      estimated: "Arvioitu kulutus – voit muuttaa arvoa",
+      changeMethod: "Vaihda vuosikulutukseen",
+      hint: "Syötä sähkölaskun kWh tai valitse toinen tapa alta.",
+    },
     optional: "Valinnainen",
     subtitleShort: "Löytyy sähkölaskusta. Epävarma? Valitse kotiasi lähin.",
     presets: { apartment: "Kerrostalo", house: "Omakotitalo", electricHeating: "Omakotitalo + sähkölämmitys" },

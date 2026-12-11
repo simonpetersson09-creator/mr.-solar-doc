@@ -134,6 +134,13 @@ export const pl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Ile energii elektrycznej zużywa Twój dom rocznie?",
+      unsure: "Nie wiesz?",
+      estimated: "Szacowane zużycie – możesz je zmienić",
+      changeMethod: "Przejdź do zużycia rocznego",
+      hint: "Wpisz kWh z rachunku lub wybierz inną metodę poniżej.",
+    },
     optional: "Opcjonalnie",
     subtitleShort: "Jest na rachunku. Nie wiesz? Wybierz najbardziej podobny dom.",
     presets: { apartment: "Mieszkanie", house: "Dom", electricHeating: "Dom + ogrzewanie elektryczne" },

@@ -129,6 +129,13 @@ export const sl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Koliko elektrike porabi vaš dom na leto?",
+      unsure: "Ne veste?",
+      estimated: "Ocenjena poraba – lahko jo prilagodite",
+      changeMethod: "Preklopi na letno porabo",
+      hint: "Vnesite kWh z računa ali spodaj izberite drug način.",
+    },
     optional: "Neobvezno",
     subtitleShort: "Piše na računu. Niste prepričani? Izberite najbolj podobno.",
     presets: { apartment: "Stanovanje", house: "Hiša", electricHeating: "Hiša + električno ogrevanje" },

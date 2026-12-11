@@ -146,6 +146,13 @@ export const ro = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Câtă energie electrică consumă locuința dvs. pe an?",
+      unsure: "Nu știți?",
+      estimated: "Consum estimat – îl puteți ajusta",
+      changeMethod: "Treceți la consumul anual",
+      hint: "Introduceți kWh de pe factură sau alegeți o altă metodă mai jos.",
+    },
     optional: "Opțional",
     subtitleShort: "Apare pe factură. Nu știi? Alege varianta cea mai apropiată.",
     presets: { apartment: "Apartament", house: "Casă", electricHeating: "Casă + încălzire electrică" },

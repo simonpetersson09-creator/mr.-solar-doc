@@ -138,6 +138,13 @@ export const id = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Berapa banyak listrik yang digunakan rumah Anda per tahun?",
+      unsure: "Tidak tahu?",
+      estimated: "Perkiraan pemakaian — silakan sesuaikan",
+      changeMethod: "Beralih ke pemakaian tahunan",
+      hint: "Masukkan kWh dari tagihan listrik atau pilih cara lain di bawah.",
+    },
     optional: "Opsional",
     subtitleShort: "Tertera di tagihan. Ragu? Pilih yang paling mirip.",
     presets: { apartment: "Apartemen", house: "Rumah", electricHeating: "Rumah + pemanas listrik" },

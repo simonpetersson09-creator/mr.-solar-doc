@@ -133,6 +133,13 @@ export const lt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Kiek elektros jūsų namai suvartoja per metus?",
+      unsure: "Nežinote?",
+      estimated: "Apytikris suvartojimas – galite pakeisti",
+      changeMethod: "Pereiti prie metinio suvartojimo",
+      hint: "Įveskite kWh iš sąskaitos arba pasirinkite kitą būdą žemiau.",
+    },
     optional: "Neprivaloma",
     subtitleShort: "Nurodyta sąskaitoje. Nežinote? Pasirinkite panašiausią.",
     presets: { apartment: "Butas", house: "Namas", electricHeating: "Namas + elektrinis šildymas" },

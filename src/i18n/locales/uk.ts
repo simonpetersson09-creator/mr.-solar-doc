@@ -138,6 +138,13 @@ export const uk = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Скільки електроенергії споживає ваш дім за рік?",
+      unsure: "Не знаєте?",
+      estimated: "Орієнтовне споживання – можете змінити",
+      changeMethod: "Перейти до річного споживання",
+      hint: "Введіть кВт·год із рахунку або виберіть інший спосіб нижче.",
+    },
     optional: "Необов'язково",
     subtitleShort: "Вказано в рахунку. Не впевнені? Виберіть найближче.",
     presets: { apartment: "Квартира", house: "Будинок", electricHeating: "Будинок + електроопалення" },

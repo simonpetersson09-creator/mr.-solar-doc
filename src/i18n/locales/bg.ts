@@ -145,6 +145,13 @@ export const bg = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Колко електроенергия използва домът ви годишно?",
+      unsure: "Не знаете?",
+      estimated: "Приблизително потребление – можете да го коригирате",
+      changeMethod: "Премини към годишно потребление",
+      hint: "Въведете kWh от сметката си или изберете друг начин по-долу.",
+    },
     optional: "По избор",
     subtitleShort: "Посочено е в сметката. Не сте сигурни? Изберете най-близкото.",
     presets: { apartment: "Апартамент", house: "Къща", electricHeating: "Къща + ел. отопление" },

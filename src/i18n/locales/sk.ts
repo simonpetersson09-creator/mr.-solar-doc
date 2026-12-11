@@ -131,6 +131,13 @@ export const sk = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Koľko elektriny spotrebuje vaša domácnosť za rok?",
+      unsure: "Neviete?",
+      estimated: "Odhadovaná spotreba – môžete ju upraviť",
+      changeMethod: "Prejsť na ročnú spotrebu",
+      hint: "Zadajte kWh z účtu za elektrinu alebo vyberte iný spôsob nižšie.",
+    },
     optional: "Voliteľné",
     subtitleShort: "Nájdete na faktúre. Neviete? Vyberte najpodobnejšie.",
     presets: { apartment: "Byt", house: "Rodinný dom", electricHeating: "Dom + elektrické kúrenie" },

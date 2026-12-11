@@ -145,6 +145,13 @@ export const en = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "How much electricity does your home use per year?",
+      unsure: "Not sure?",
+      estimated: "Estimated consumption — feel free to adjust",
+      changeMethod: "Switch to annual consumption",
+      hint: "Enter the kWh from your electricity bill or choose another method below.",
+    },
     optional: "Optional",
     subtitleShort: "It's on your bill. Not sure? Pick what's closest to your home.",
     presets: { apartment: "Apartment", house: "House", electricHeating: "House + electric heating" },

@@ -17,6 +17,32 @@ afterEach(cleanup);
 function open() { return render(<ConsumptionStep totalSteps={5} onBack={() => {}} onNext={() => {}} />); }
 function next() { fireEvent.click(screen.getByRole("button", { name: "common.next" })); }
 describe("consumption origin through navigation and persistence", () => {
+  it("keeps monthly entries when changing methods and saves their exact total", () => {
+    useWizardStore.setState({ annualConsumptionKwh: null, monthlyConsumptionKwh: null, consumptionInputType: "annual-only" });
+    open();
+    const monthlyToggle = document.getElementById("monthly-toggle");
+    if (!monthlyToggle) throw new Error("Missing monthly toggle");
+    fireEvent.click(monthlyToggle);
+    screen.getAllByRole("textbox").forEach((el) => fireEvent.change(el, { target: { value: "1000" } }));
+    fireEvent.click(screen.getByRole("button", { name: "consumption.smart.changeMethod" }));
+    fireEvent.click(monthlyToggle);
+    next();
+    expect(useWizardStore.getState().annualConsumptionKwh).toBe(12000);
+    expect(useWizardStore.getState().monthlyConsumptionKwh).toEqual(Array(12).fill(1000));
+    expect(useWizardStore.getState().consumptionInputType).toBe("monthly-manual");
+  });
+
+  it("saves a quick estimate after the optional presets are opened", () => {
+    useWizardStore.setState({ annualConsumptionKwh: null, monthlyConsumptionKwh: null, consumptionInputType: "annual-only" });
+    open();
+    fireEvent.click(screen.getByRole("button", { name: "consumption.smart.unsure" }));
+    fireEvent.click(screen.getByRole("button", { name: /consumption.presets.house/ }));
+    next();
+    expect(useWizardStore.getState().annualConsumptionKwh).toBe(15000);
+    expect(useWizardStore.getState().consumptionInputType).toBe("annual-profile");
+    expect(useWizardStore.getState().consumptionShape).toBe("default");
+  });
+
   it("keeps generated values and origin on revisit, toggle, Next and reload", () => {
     let view = open();
     fireEvent.click(document.getElementById("monthly-toggle")!); fireEvent.click(document.getElementById("monthly-toggle")!); next();

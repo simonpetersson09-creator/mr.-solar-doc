@@ -145,6 +145,13 @@ export const tr = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Eviniz yılda ne kadar elektrik kullanıyor?",
+      unsure: "Bilmiyor musunuz?",
+      estimated: "Tahmini tüketim – değiştirebilirsiniz",
+      changeMethod: "Yıllık tüketime geç",
+      hint: "Faturanızdaki kWh değerini girin veya aşağıdan başka bir yöntem seçin.",
+    },
     optional: "İsteğe bağlı",
     subtitleShort: "Faturanızda yazar. Emin değil misiniz? En yakın olanı seçin.",
     presets: { apartment: "Daire", house: "Müstakil ev", electricHeating: "Ev + elektrikli ısıtma" },

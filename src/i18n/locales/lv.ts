@@ -131,6 +131,13 @@ export const lv = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Cik daudz elektrības jūsu mājoklis patērē gadā?",
+      unsure: "Nezināt?",
+      estimated: "Aptuvens patēriņš – varat to mainīt",
+      changeMethod: "Pāriet uz gada patēriņu",
+      hint: "Ievadiet kWh no rēķina vai izvēlieties citu veidu zemāk.",
+    },
     optional: "Neobligāti",
     subtitleShort: "Tas ir rēķinā. Neesat drošs? Izvēlieties līdzīgāko.",
     presets: { apartment: "Dzīvoklis", house: "Māja", electricHeating: "Māja + elektriskā apkure" },

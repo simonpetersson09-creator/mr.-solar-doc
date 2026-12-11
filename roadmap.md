@@ -139,3 +139,8 @@
 ## Tydligare årstids- och dygnsval
 - [x] Ge årstidsvalen samma tvåkolumnsdesign som dygnsvalen; behåll hopfällning, sparade val och beräkning.
 - [x] Förtydliga rubriker på alla 29 språk; svensk mobilvy och sparat årstidsval kontrollerade, 76 riktade tester godkända.
+
+## Förenkla steg 3
+- [x] Lyft årsförbrukningen, fäll ihop snabbvalen och visa endast valt inmatningssätt med möjlighet att byta.
+- [x] Behåll valfri årstidsfråga efter giltigt årsvärde och ta bort dess stora förhandsdiagram.
+- [x] Nya texter på alla 29 språk; manuell inmatning, uppskattning, byte mellan sätt och ofullständig import kontrollerade i mobilvy; 73 tester godkända.

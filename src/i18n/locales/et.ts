@@ -132,6 +132,13 @@ export const et = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Kui palju elektrit kasutab sinu kodu aastas?",
+      unsure: "Ei tea?",
+      estimated: "Hinnanguline tarbimine – võid seda muuta",
+      changeMethod: "Vali aastatarbimine",
+      hint: "Sisesta elektriarve kWh või vali allpool teine viis.",
+    },
     optional: "Valikuline",
     subtitleShort: "See on arvel. Pole kindel? Vali kõige sarnasem.",
     presets: { apartment: "Korter", house: "Eramu", electricHeating: "Eramu + elektriküte" },

@@ -145,6 +145,13 @@ export const hu = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Mennyi áramot használ az otthona évente?",
+      unsure: "Nem tudja?",
+      estimated: "Becsült fogyasztás – szabadon módosítható",
+      changeMethod: "Váltás éves fogyasztásra",
+      hint: "Adja meg a számlán szereplő kWh-t, vagy válasszon másik módot alább.",
+    },
     optional: "Nem kötelező",
     subtitleShort: "A számlán szerepel. Nem biztos? Válassza a leghasonlóbbat.",
     presets: { apartment: "Lakás", house: "Családi ház", electricHeating: "Ház + elektromos fűtés" },

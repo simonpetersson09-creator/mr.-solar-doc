@@ -146,6 +146,13 @@ export const pt = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Quanta eletricidade consome a sua casa por ano?",
+      unsure: "Não sabe?",
+      estimated: "Consumo estimado – pode ajustar",
+      changeMethod: "Mudar para consumo anual",
+      hint: "Introduza os kWh da fatura ou escolha outro método abaixo.",
+    },
     optional: "Opcional",
     subtitleShort: "Está na fatura. Não sabe? Escolha o mais parecido.",
     presets: { apartment: "Apartamento", house: "Moradia", electricHeating: "Moradia + aquecimento elétrico" },

@@ -134,6 +134,13 @@ export const de = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Wie viel Strom verbraucht Ihr Zuhause pro Jahr?",
+      unsure: "Sie wissen es nicht?",
+      estimated: "Geschätzter Verbrauch – gerne anpassen",
+      changeMethod: "Zum Jahresverbrauch wechseln",
+      hint: "Geben Sie die kWh Ihrer Stromrechnung ein oder wählen Sie unten eine andere Methode.",
+    },
     optional: "Optional",
     subtitleShort: "Steht auf der Stromrechnung. Unsicher? Wähle, was passt.",
     presets: { apartment: "Wohnung", house: "Haus", electricHeating: "Haus + Elektroheizung" },

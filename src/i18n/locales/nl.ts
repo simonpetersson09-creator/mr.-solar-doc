@@ -147,6 +147,13 @@ export const nl = {
     errorSource: "PVGIS: {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Hoeveel stroom gebruikt uw woning per jaar?",
+      unsure: "Weet u het niet?",
+      estimated: "Geschat verbruik – pas gerust aan",
+      changeMethod: "Overschakelen naar jaarverbruik",
+      hint: "Vul de kWh van uw stroomrekening in of kies hieronder een andere methode.",
+    },
     optional: "Optioneel",
     subtitleShort: "Staat op je rekening. Twijfel? Kies wat op je woning lijkt.",
     presets: { apartment: "Appartement", house: "Woning", electricHeating: "Woning + elektrische verwarming" },

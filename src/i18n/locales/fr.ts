@@ -135,6 +135,13 @@ export const fr = {
     errorSource: "PVGIS : {{message}}",
   },
   consumption: {
+    smart: {
+      question: "Combien d’électricité votre logement consomme-t-il par an ?",
+      unsure: "Vous ne savez pas ?",
+      estimated: "Consommation estimée – à ajuster si besoin",
+      changeMethod: "Passer à la consommation annuelle",
+      hint: "Saisissez les kWh de votre facture ou choisissez une autre méthode ci-dessous.",
+    },
     optional: "Facultatif",
     subtitleShort: "C'est sur votre facture. Pas sûr ? Choisissez le cas le plus proche.",
     presets: { apartment: "Appartement", house: "Maison", electricHeating: "Maison + chauffage électrique" },
