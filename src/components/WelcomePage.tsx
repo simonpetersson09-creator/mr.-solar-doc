@@ -77,7 +77,8 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
           </h1>
         </section>
 
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10.5px] font-semibold text-muted-foreground">
+        <div className="flex flex-1 flex-col justify-center py-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10.5px] font-semibold text-muted-foreground">
           <span className="inline-flex items-center gap-1">
             <Languages className="size-3.5 shrink-0" aria-hidden="true" />
             {t("welcome.coverageLanguages", { count: 29 })}
@@ -152,7 +153,7 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
           ))}
         </ul>
 
-        <div className="min-h-3 flex-1" />
+        </div>
 
         <div className="pt-2">
           {priceParts.length > 0 && (
