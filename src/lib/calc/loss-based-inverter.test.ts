@@ -19,9 +19,9 @@ const single = (kw: number): InverterOption => ({ unitKw: kw, unitCount: 1, tota
 const panel = 0.43;
 
 describe("loss-based inverter rule", () => {
-  it("picks the smallest inverter within 30 % when clipping is negligible", () => {
-    const r = selectLossBasedSystem({ targetPanelCount: 25, minPanelCount: 1, panelPowerKwp: panel, inverters: [8, 9, 10, 12].map(single), series: series(800) })!;
-    expect(r.option.totalAcKw).toBe(9);
+  it("picks the smallest inverter within 35 % when clipping is negligible", () => {
+    const r = selectLossBasedSystem({ targetPanelCount: 25, minPanelCount: 1, panelPowerKwp: panel, inverters: [7, 8, 9, 10, 12].map(single), series: series(700) })!;
+    expect(r.option.totalAcKw).toBe(8);
     expect(r.panelCount).toBe(25);
     expect(r.smallerAlternative?.blockedBy).toBe("ratio");
   });
@@ -42,7 +42,7 @@ describe("loss-based inverter rule", () => {
   it("removes panels when the connection allows no passing inverter", () => {
     const r = selectLossBasedSystem({ targetPanelCount: 25, minPanelCount: 1, panelPowerKwp: panel, inverters: [3, 5].map(single), series: series(800) })!;
     expect(r.option.totalAcKw).toBe(5);
-    expect(r.panelCount * panel).toBeLessThanOrEqual(5 * 1.3 + 1e-9);
+    expect(r.panelCount * panel).toBeLessThanOrEqual(5 * 1.35 + 1e-9);
     expect(r.panelCount).toBe(15);
   });
 });
