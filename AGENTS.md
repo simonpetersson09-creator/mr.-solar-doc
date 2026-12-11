@@ -38,3 +38,5 @@
 - Browser PDF exports must attempt blob downloads in preview iframes except Safari, which retains the viewer fallback. Why: iframe embedding alone does not mean downloads are blocked.
 - Consumption entry presentation is separate from the active calculation source; changing methods retains local annual/monthly drafts. Why: simplifying the screen must not discard entered values or reclassify saved consumption provenance.
 - Step 5 disclosure state is local presentation only; never write calculation assumptions when opening sections. Register supplemental step-5 copy in a typed all-language bundle. Why: optional controls must preserve defaults and personal values across languages.
+
+- Wide-screen web framing lives only in CSS under `html[data-web]` (set in `__root.tsx` when not native). Why: the store app must look unchanged.

@@ -1,3 +1,4 @@
+import { isNativePlatform } from "@/services/native-service";
 import { useAppOpenAd } from "@/hooks/use-app-open-ad";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -206,6 +207,24 @@ function useDocumentLanguage() {
 }
 
 
+/** Marks the browser (not the store app) so wide screens get the framed web layout. */
+function useWebDesktopFrame() {
+  useEffect(() => {
+    if (!isNativePlatform()) document.documentElement.dataset.web = "1";
+  }, []);
+}
+
+function WebDesktopAside() {
+  const { t } = useTranslation();
+  return (
+    <aside className="web-desktop-aside" aria-hidden="true">
+      <img src="/favicon.png" alt="" className="web-desktop-logo" />
+      <p className="web-desktop-title">Mr. Solar Doc</p>
+      <p className="web-desktop-sub">{t("welcome.headline")}</p>
+    </aside>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { language } = Route.useLoaderData();
@@ -227,6 +246,7 @@ function RootComponent() {
   useNativeShell();
   useAppOpenAd(queryClient);
   useDocumentLanguage();
+  useWebDesktopFrame();
 
 
 
@@ -235,7 +255,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <PurchaseRecovery />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="web-desktop-stage">
+        <WebDesktopAside />
+        <div className="web-desktop-frame">
+          <Outlet />
+        </div>
+      </div>
       <Toaster
         position="top-center"
         offset={{ top: "calc(env(safe-area-inset-top) + 12px)" }}

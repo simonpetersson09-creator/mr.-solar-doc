@@ -740,3 +740,38 @@ html[data-native="true"] {
 .surface-light .hover\:bg-white\/20:hover,
 .surface-light .hover\:bg-white\/25:hover { background-color: color-mix(in oklab, var(--muted) 80%, var(--foreground) 6%); }
 .surface-light [class*="border-white/"] { border-color: var(--border); }
+
+/* Web on wide screens only: the store app never sets data-web, so it is unchanged. */
+.web-desktop-aside { display: none; }
+@media (min-width: 1024px) {
+  html[data-web] body {
+    background:
+      radial-gradient(60rem 40rem at 15% 10%, color-mix(in oklab, #FFDC38 35%, transparent), transparent 70%),
+      #f6f1e6;
+  }
+  html[data-web] .web-desktop-stage {
+    display: flex; align-items: center; justify-content: center; gap: 5rem;
+    min-height: 100vh; padding: 2rem;
+  }
+  html[data-web] .web-desktop-aside {
+    display: flex; flex-direction: column; gap: 0.75rem; max-width: 22rem;
+  }
+  html[data-web] .web-desktop-logo { width: 4rem; height: 4rem; border-radius: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
+  html[data-web] .web-desktop-title { font-size: 1rem; font-weight: 600; color: #323232; opacity: 0.7; }
+  html[data-web] .web-desktop-sub { font-size: 2.5rem; line-height: 1.1; font-weight: 800; color: #323232; letter-spacing: -0.02em; }
+  /* transform makes fixed bars and overlays stay inside the frame */
+  html[data-web] .web-desktop-frame {
+    position: relative; transform: translateZ(0);
+    width: 420px; height: min(880px, calc(100vh - 4rem));
+    overflow-y: auto; border-radius: 2.5rem;
+    background: var(--background);
+    box-shadow: 0 30px 80px rgb(50 50 50 / 0.18), 0 0 0 10px #323232;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-web] .web-desktop-frame .min-h-screen,
+  html[data-web] .web-desktop-frame .min-h-dvh,
+  html[data-web] .web-desktop-frame .min-h-svh { min-height: 100%; }
+  html[data-web] .web-desktop-frame .h-screen,
+  html[data-web] .web-desktop-frame .h-dvh { height: 100%; }
+}
