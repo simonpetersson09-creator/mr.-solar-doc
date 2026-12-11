@@ -75,9 +75,6 @@ export function WelcomePage({ onStart }: WelcomePageProps) {
           <h1 className="font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-tight text-foreground">
             {t("welcome.headline")}
           </h1>
-          <p className="mt-1.5 text-[13px] font-medium leading-snug text-muted-foreground">
-            {t("welcome.lead")}
-          </p>
         </section>
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10.5px] font-semibold text-muted-foreground">
