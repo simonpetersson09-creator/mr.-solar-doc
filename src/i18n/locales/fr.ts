@@ -496,7 +496,7 @@ evenHelp: "Consommation à peu près identique jour et nuit.",
     paybackSubtitle:
       "Voyez quel niveau d'investissement correspond à différents temps de retour sur investissement.",
     investmentLevelTitle: "Prix selon la période de remboursement choisie",
-    investmentPerKwLabel: "Coût d\'investissement par kW",
+    investmentPerKwLabel: "Coût d\'investissement par kWp",
     investmentPerKwHelp: "Voici ce que représente l'investissement maximal par kW installé.",
     panelPowerLabel: "Puissance des panneaux",
     investmentLevelBasis: "Basé sur la période de retour choisie de {{years}} ans",

@@ -488,7 +488,7 @@ evenHelp: "Maždaug vienodas suvartojimas visą parą.",
     paybackSubtitle:
       "Pažiūrėkite, koks investicijos lygis atitinka skirtingus atsipirkimo terminus.",
     investmentLevelTitle: "Kaina pagal jūsų pasirinktą atsipirkimo laikotarpį",
-    investmentPerKwLabel: "Investicijų kaina už kW",
+    investmentPerKwLabel: "Investicijų kaina už kWp",
     investmentPerKwHelp: "Tiek atitinka maksimali investicija vienam įrengtam kW.",
     panelPowerLabel: "Plokščių galia",
     investmentLevelBasis: "Pagal pasirinktą {{years}} metų atsipirkimo laikotarpį",

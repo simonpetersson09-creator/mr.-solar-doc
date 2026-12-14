@@ -670,7 +670,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         locale,
         currency,
       )}{" "}
-      <span className="text-[11px] font-semibold text-muted-foreground">/kW</span>
+      <span className="text-[11px] font-semibold text-muted-foreground">/kWp</span>
     </p>
     <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
       {t("result.investmentPerKwHelp")}

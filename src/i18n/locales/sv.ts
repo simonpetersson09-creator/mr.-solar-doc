@@ -495,7 +495,7 @@ export const sv = {
       "Du bestämmer hur snabbt du vill ha investeringen tillbaka. Vi räknar ut vad det motsvarar i installationskostnad.",
     paybackYearsUnit: "år",
     investmentLevelTitle: "Maxinvestering vid din valda återbetalningstid",
-    investmentPerKwLabel: "Maxinvestering per kW",
+    investmentPerKwLabel: "Maxinvestering per kWp",
     investmentPerKwHelp: "Så mycket per installerad kW motsvarar maxinvesteringen.",
     panelPowerLabel: "Paneleffekt",
     investmentLevelBasis: "Baserat på din valda återbetalningstid på {{years}} år",

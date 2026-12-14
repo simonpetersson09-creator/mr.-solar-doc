@@ -482,7 +482,7 @@ evenHelp: "Saman verran kulutusta ympäri vuorokauden.",
     paybackSubtitle:
       "Katso, mikä investointitaso vastaa erilaisia yksinkertaisia takaisinmaksuaikoja.",
     investmentLevelTitle: "Hinta valitsemasi takaisinmaksuajan mukaan",
-    investmentPerKwLabel: "Investointikustannus per kW",
+    investmentPerKwLabel: "Investointikustannus per kWp",
     investmentPerKwHelp: "Näin paljon asennettua kW kohti enimmäisinvestointi vastaa.",
     panelPowerLabel: "Paneelien teho",
     investmentLevelBasis: "Perustuu valittuun {{years}} vuoden takaisinmaksuaikaan",

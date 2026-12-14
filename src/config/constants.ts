@@ -119,7 +119,7 @@ export const DEFAULT_PAYBACK_YEARS = 12;
 export const MIN_PAYBACK_YEARS = 8;
 export const MAX_PAYBACK_YEARS = 20;
 
-export const CALCULATION_VERSION = "1.0.0";
+export const CALCULATION_VERSION = "2.0.0";
 
 /**
  * Long-term production degradation, per year.

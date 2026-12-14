@@ -489,7 +489,7 @@ evenHelp: "Consumo più o meno uguale nell’arco delle 24 ore.",
     paybackSubtitle:
       "Vedi quale livello di investimento corrisponde a diversi tempi di ritorno semplici.",
     investmentLevelTitle: "Prezzo in base al periodo di ammortamento scelto",
-    investmentPerKwLabel: "Costo di investimento per kW",
+    investmentPerKwLabel: "Costo di investimento per kWp",
     investmentPerKwHelp: "Questo è quanto corrisponde l'investimento massimo per kW installato.",
     panelPowerLabel: "Potenza dei pannelli",
     investmentLevelBasis: "In base al periodo di ritorno scelto di {{years}} anni",

@@ -490,7 +490,7 @@ evenHelp: "Konsumsi kurang lebih sama sepanjang hari.",
       "Anda menentukan seberapa cepat investasi ingin dikembalikan. Kami menghitung berapa biaya instalasi yang sesuai.",
     paybackYearsUnit: "tahun",
     investmentLevelTitle: "Harga setelah periode pengembalian modal yang Anda pilih",
-    investmentPerKwLabel: "Biaya investasi per kW",
+    investmentPerKwLabel: "Biaya investasi per kWp",
     investmentPerKwHelp: "Sebesar inilah investasi maksimum per kW terpasang.",
     panelPowerLabel: "Daya panel",
     investmentLevelBasis:

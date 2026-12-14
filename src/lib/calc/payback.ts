@@ -5,10 +5,10 @@
  * installation, it derives how large an investment the calculated annual
  * economic value can motivate within the user's accepted payback time.
  *
- * Deliberately *simple* payback — no electricity price development, inflation,
- * discount rate, financing cost, degradation, maintenance or inverter
- * replacement. The shape below leaves room for an advanced (NPV/IRR) model
- * later without changing call sites.
+ * Undiscounted payback: the annual values passed in already include panel
+ * degradation and the selected electricity price development (applied to both
+ * bought and sold electricity). There is no discount rate, inflation,
+ * financing cost, maintenance or inverter replacement.
  */
 
 export interface MaxInvestmentResult {

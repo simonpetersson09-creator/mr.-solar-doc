@@ -484,7 +484,7 @@ evenHelp: "Omtrent samme forbrug hele døgnet.",
     paybackSubtitle:
       "Se hvilket investeringsniveau, der svarer til forskellige tilbagebetalingstider.",
     investmentLevelTitle: "Pris efter din valgte tilbagebetalingstid",
-    investmentPerKwLabel: "Investeringsomkostning pr. kW",
+    investmentPerKwLabel: "Investeringsomkostning pr. kWp",
     investmentPerKwHelp: "Så meget per installeret kW svarer maksinvesteringen til.",
     panelPowerLabel: "Paneleffekt",
     investmentLevelBasis: "Baseret på din valgte tilbagebetalingstid på {{years}} år",

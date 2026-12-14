@@ -207,7 +207,7 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
     throw new GridTooSmallError(selection.maxAcPowerKw, minimumKw);
   }
   // With real hourly data the inverter follows the loss rule (smallest single
-  // configuration with <= 30 % DC/AC and <= 1 % modelled clipping); the array
+  // configuration with <= 35 % DC/AC and <= 1 % modelled clipping); the array
   // keeps the motivated size unless the connection forces fewer panels.
   let best = selection.best;
   let lossClipping: ClippingLossModel | null = null;

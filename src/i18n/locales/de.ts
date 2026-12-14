@@ -492,7 +492,7 @@ evenHelp: "Etwa gleicher Verbrauch rund um die Uhr.",
     paybackSubtitle:
       "Sehen Sie, welches Investitionsniveau zu verschiedenen Amortisationszeiten passt.",
     investmentLevelTitle: "Preis nach Ihrer gewählten Amortisationszeit",
-    investmentPerKwLabel: "Investitionskosten pro kW",
+    investmentPerKwLabel: "Investitionskosten pro kWp",
     investmentPerKwHelp: "So viel entspricht die maximale Investition je installiertem kW.",
     panelPowerLabel: "Modulleistung",
     investmentLevelBasis: "Basierend auf der gewählten Amortisationszeit von {{years}} Jahren",
