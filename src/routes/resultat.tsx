@@ -755,6 +755,12 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                     : `${formatCurrencyPrecise(result.economics.selfConsumedValuePerKwh, locale, currency)}/kWh`,
                 ],
                 [
+                  t("resultDetails.electricitySalePrice"),
+                  exportMissing
+                    ? "–"
+                    : `${formatCurrencyPrecise(result.economics.exportValuePerKwh, locale, currency)}/kWh`,
+                ],
+                [
                   t("result.specificYield"),
                   `${formatNumber(result.resource.annualKwhPerKwp, locale)} ${t("units.kwhPerKwp")}`,
                 ],
