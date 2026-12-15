@@ -365,12 +365,12 @@ export const sv = {
       "annual-profile": "Uppskattad från angiven årsförbrukning",
       "annual-only": "Angiven årsförbrukning",
     },
-    consumptionShapeLabel: "Förbrukningsprofil",
+    consumptionShapeLabel: "Fördelning över året",
     consumptionShape: {
       even: "Jämn över året",
       "winter-heavy": "Högre vinterförbrukning",
       "summer-heavy": "Högre sommarförbrukning",
-      default: "Normal uppskattad profil",
+      default: "Uppskattad utifrån platsen",
     },
     estimatedBadge: "Uppskattad",
     estimatedConsumptionNote:
