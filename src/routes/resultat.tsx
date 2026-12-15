@@ -263,7 +263,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
       : result.pvLimitBinding === "capacity-share"
         ? "result.bindingCapacityShare"
         : result.pvLimitBinding === "connection-capacity"
-          ? "result.bindingConnectionCapacity"
+          ? connectionLabelKey(result.connection)
           : "result.bindingPvRule",
   );
   const gridStatusLabel = t(
