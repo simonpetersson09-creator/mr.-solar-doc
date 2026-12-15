@@ -9,7 +9,7 @@ import type { CalculationInput } from "@/lib/calc/types";
 
 /** Standard values ("schablonvärden"), currency, per active market. */
 const EXPECTED: Record<string, { currency: string; self: number; export: number }> = {
-  SE: { currency: "SEK", self: 1.44, export: 0.4 },
+  SE: { currency: "SEK", self: 1.44, export: 0.6 },
   FI: { currency: "EUR", self: 0.22, export: 0.05 },
   DK: { currency: "DKK", self: 1.8, export: 0.35 },
   DE: { currency: "EUR", self: 0.35, export: 0.08 },
