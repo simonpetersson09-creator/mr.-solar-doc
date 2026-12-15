@@ -229,6 +229,9 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         installerChecklistItems: rt("report.installerChecklistItems", {
           returnObjects: true,
         }) as string[],
+        sensitivity: rt("sensitivity", { returnObjects: true }) as NonNullable<
+          ReportLabels["sensitivity"]
+        >,
         faqTitle: rt("report.faqTitle"),
         faqItems: rt("report.faqItems", { returnObjects: true }) as ReportLabels["faqItems"],
       };

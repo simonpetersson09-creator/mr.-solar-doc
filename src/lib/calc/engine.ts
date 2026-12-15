@@ -1,3 +1,4 @@
+import { buildSensitivityAnalysis, type LifetimeProjectionParams } from "./sensitivity";
 import {
   CALCULATION_VERSION,
   EU_GRID_PHASES,
@@ -484,7 +485,7 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
   });
 
   // Year-by-year economics (degradation + electricity price scenario).
-  const lifetime = buildLifetimeProjection({
+  const lifetimeParams: LifetimeProjectionParams = {
     firstYearProductionKwh: annualProductionKwh,
     selfConsumptionShare: selfConsumptionEstimate.share,
     // A user override is a stated assumption and stays constant over the
@@ -498,7 +499,8 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
     exportValuePerKwh,
     annualDegradationRate: input.annualDegradationRate,
     annualPriceChangeRate: input.annualPriceChangeRate,
-  });
+  };
+  const lifetime = buildLifetimeProjection(lifetimeParams);
 
   // Investment level, lifetime totals and payback scenarios are built on the
   // UNROUNDED year values. Rounding happens only at presentation time, so a
@@ -608,6 +610,11 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
     }),
     economicsStatus: availability.totalsComplete ? "complete" : "incomplete",
     presentation,
+    // Paid-report sensitivity tables. Only present on calculations made after
+    // the feature existed, so earlier purchased reports render unchanged.
+    ...(availability.totalsComplete
+      ? { sensitivity: buildSensitivityAnalysis(lifetimeParams, input.acceptedPaybackYears) }
+      : {}),
     calculationVersion: CALCULATION_VERSION,
     calculatedAt: new Date().toISOString(),
     notes,

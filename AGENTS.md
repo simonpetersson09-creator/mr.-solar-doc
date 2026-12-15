@@ -39,4 +39,5 @@
 - Consumption entry presentation is separate from the active calculation source; changing methods retains local annual/monthly drafts. Why: simplifying the screen must not discard entered values or reclassify saved consumption provenance.
 - Step 5 disclosure state is local presentation only; never write calculation assumptions when opening sections. Register supplemental step-5 copy in a typed all-language bundle. Why: optional controls must preserve defaults and personal values across languages.
 
+- The PDF sensitivity page reads `result.sensitivity`, built in `src/lib/calc/sensitivity.ts` from the same lifetime-projection parameters as the ordinary result; the PDF never recomputes it and skips the page when the field is absent. Why: base rows must equal the ordinary figures and reports saved earlier must render unchanged.
 - Wide-screen web framing lives only in CSS under `html[data-web]` (set in `__root.tsx` when not native). Why: the store app must look unchanged.

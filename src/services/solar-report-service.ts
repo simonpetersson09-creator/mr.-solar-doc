@@ -1,5 +1,7 @@
 import { jsPDF } from "jspdf";
 import { inverterChoiceText } from "@/i18n/inverter-choice";
+import type { SensitivityCopy } from "@/i18n/sensitivity";
+import type { SensitivityRow } from "@/lib/calc/sensitivity";
 import type { CalculationResult, ValueOrigin } from "@/lib/calc/types";
 import {
   formatCurrency,
@@ -124,6 +126,8 @@ origin: Record<ValueOrigin, string>;
   /** US/CA: heading and sentences for the electrical-panel assumption. */
   panelAssumptionTitle?: string | null;
   panelAssumptionLines?: string[];
+  /** Copy for the sensitivity analysis page (paid report only). */
+  sensitivity?: SensitivityCopy;
   /** Heading for the installer checklist page. */
   installerChecklistTitle: string;
   /** Checklist lines; may contain {{acPower}}, {{production}}, {{kwp}}, {{investment}}. */
@@ -863,6 +867,69 @@ this.y += height + 6;
   }
 
 
+  /**
+   * Compact three-column scenario table for the sensitivity page. The
+   * customer's own scenario is drawn on the brand accent in bold. Never breaks
+   * the page: the caller keeps all three tables on one sheet.
+   */
+  sensitivityTable(
+    title: string,
+    head: [string, string, string],
+    rows: Array<{ scenario: string; yearOne: string; investment: string; base: boolean }>,
+    note: string,
+  ) {
+    const x = PAGE.margin;
+    const width = PAGE.width - PAGE.margin * 2;
+    const right = [x + width * 0.7, x + width - 2];
+    const rowHeight = 6.2;
+
+    this.useFont("bold");
+    this.doc.setFontSize(9.5);
+    this.doc.setTextColor(...PRIMARY);
+    this.doc.text(title, x, this.y);
+    this.y += 3;
+
+    this.doc.setFillColor(...ACCENT_DEEP);
+    this.doc.roundedRect(x, this.y, width, 6, 1, 1, "F");
+    this.doc.setFontSize(7.5);
+    this.doc.setTextColor(...INK);
+    this.doc.text(head[0], x + 2, this.y + 4.1);
+    this.doc.text(head[1], right[0]!, this.y + 4.1, { align: "right" });
+    this.doc.text(head[2], right[1]!, this.y + 4.1, { align: "right" });
+    this.y += 6.6;
+
+    rows.forEach((row, index) => {
+      if (row.base) {
+        this.doc.setFillColor(...ACCENT);
+        this.doc.roundedRect(x, this.y, width, rowHeight, 0.8, 0.8, "F");
+      } else if (index % 2 === 0) {
+        this.doc.setFillColor(...CREAM);
+        this.doc.rect(x, this.y, width, rowHeight, "F");
+      }
+      this.useFont(row.base ? "bold" : "normal");
+      this.doc.setFontSize(8.5);
+      this.doc.setTextColor(...(row.base ? PRIMARY : INK));
+      this.doc.text(row.scenario, x + 2, this.y + 4.3);
+      this.doc.text(row.yearOne, right[0]!, this.y + 4.3, { align: "right" });
+      this.useFont("bold");
+      this.doc.text(row.investment, right[1]!, this.y + 4.3, { align: "right" });
+      this.y += rowHeight;
+    });
+
+    this.y += 4.5;
+    this.useFont("normal");
+    this.doc.setFontSize(8);
+    this.doc.setTextColor(...MUTED);
+    const lines = this.doc.splitTextToSize(note, width) as string[];
+    this.doc.text(lines, x, this.y);
+    this.y += lines.length * 3.6 + 7;
+  }
+
+  /** Current vertical position, in mm. Used to verify one-page layouts. */
+  get cursorY() {
+    return this.y;
+  }
+
   footer(appName: string, reportId?: string) {
     const pages = this.doc.getNumberOfPages();
     for (let page = 1; page <= pages; page += 1) {
@@ -1330,6 +1397,80 @@ export function generateReportBlob(options: ReportOptions): Blob {
       ),
   );
 
+
+  // ── Sensitivity analysis (own page) ──────────────────────────────────────
+  // Only calculations that carry the engine's sensitivity tables get the page,
+  // so reports bought before the feature existed are rendered unchanged.
+  const sensitivity = result.sensitivity;
+  const sc = labels.sensitivity;
+  if (sensitivity && sc && !economicsIncomplete) {
+    const signed = (value: number, digits: number) =>
+      `${value > 0 ? "+" : value < 0 ? "−" : ""}${formatDecimal(Math.abs(value), locale, digits)}`;
+    const trim = (value: number, digits: number) =>
+      Number.isInteger(Math.round(value * 10 ** digits) / 10 ** digits)
+        ? formatNumber(Math.round(value), locale)
+        : formatDecimal(value, locale, digits);
+    const points = (delta: number, digits: number) =>
+      sc.points.replace(
+        "{{value}}",
+        Number.isInteger(Math.round(delta * 10 ** digits) / 10 ** digits)
+          ? signed(Math.round(delta), 0)
+          : signed(delta, digits),
+      );
+    const tableRows = (rows: SensitivityRow[], scenario: (row: SensitivityRow) => string) =>
+      rows.map((row) => ({
+        scenario: scenario(row),
+        // The customer's own row repeats the report's ordinary figures exactly.
+        yearOne: money(
+          row.base ? result.presentation.annualSavings : Math.round(row.firstYearValue),
+        ),
+        investment: money(
+          row.base ? result.investment.maxInvestmentRounded : row.maxInvestmentRounded,
+        ),
+        base: row.base,
+      }));
+    const head: [string, string, string] = [
+      sc.colScenario,
+      sc.colYearOne,
+      sc.colMaxInvestment.replace(
+        "{{years}}",
+        formatNumber(sensitivity.acceptedPaybackYears, locale),
+      ),
+    ];
+
+    report.pageBreak();
+    report.sectionTitle(sc.title);
+    report.paragraph(sc.intro);
+    report.sensitivityTable(
+      sc.selfTitle,
+      head,
+      tableRows(sensitivity.selfConsumption, (row) =>
+        row.base
+          ? `${sc.baseSelf} (${formatNumber(result.presentation.selfConsumptionPercent, locale)} %)`
+          : `${points(Math.round(row.actual * 100) - result.presentation.selfConsumptionPercent, 0)} (${formatNumber(Math.round(row.actual * 100), locale)} %)`,
+      ),
+      sc.selfNote,
+    );
+    report.sensitivityTable(
+      sc.priceTitle,
+      head,
+      tableRows(sensitivity.electricityPrice, (row) =>
+        row.base ? sc.basePrice : `${signed(Math.round(row.delta * 100), 0)} %`,
+      ),
+      sc.priceNote,
+    );
+    report.sensitivityTable(
+      sc.growthTitle,
+      head,
+      tableRows(sensitivity.priceGrowth, (row) => {
+        const actual = sc.perYear.replace("{{value}}", trim(row.actual * 100, 1));
+        return row.base
+          ? `${sc.baseGrowth} (${actual})`
+          : `${points(row.delta * 100, 1)} (${actual})`;
+      }),
+      sc.growthNote,
+    );
+  }
 
   report.pageBreak();
   report.sectionTitle(labels.economics);

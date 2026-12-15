@@ -1,5 +1,6 @@
 /** Shared calculation types. Pure data — no UI or framework imports. */
 
+import type { SensitivityAnalysis } from "./sensitivity";
 import type { CalculationIssue } from "./validation";
 import type { PresentationValues } from "./presentation";
 import type { MaxInvestmentResult, PaybackScenario } from "./payback";
@@ -413,6 +414,11 @@ export interface CalculationResult {
 
   /** Consumer-facing, rounding-consistent values derived from the above. */
   presentation: PresentationValues;
+  /**
+   * Sensitivity tables for the paid report. Absent on calculations saved before
+   * the feature existed and when the economics are incomplete.
+   */
+  sensitivity?: SensitivityAnalysis;
   calculationVersion: string;
   calculatedAt: string;
   notes: string[];
