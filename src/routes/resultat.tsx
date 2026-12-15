@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { panelAssumptionLines } from "@/lib/panel-assumption";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { inverterChoiceText } from "@/i18n/inverter-choice";
 import { ArrowLeft, ChevronDown, CircleAlert, Download, Info, Loader2, Sun, Zap } from "lucide-react";
 import i18nInstance from "@/i18n";
 import { Button } from "@/components/ui/button";
@@ -110,19 +109,6 @@ const [showInvestmentInfo, setShowInvestmentInfo] = useState(false);
 
   const rationale = t(REASON_KEY[result.recommendationReason] ?? "result.reason.profileNormal");
   const capNoteKey = selfConsumptionCapNoteKey(result.presentation);
-
-  // Inverter clipping is stated exactly as the engine resolved it: a modelled
-  // loss from real hourly data, or an explicit "not modelled". Nothing is
-  // presented when the DC/AC ratio makes clipping physically impossible.
-  const clippingNote = !result.clipping.applicable
-    ? null
-    : result.clipping.modelled
-      ? t("result.clippingModelledNote", {
-          loss: formatNumber(result.clipping.lossShare * 100, locale, { maximumFractionDigits: 1 }),
-          source: result.clipping.dataSource ?? "PVGIS",
-          year: String(result.clipping.year ?? ""),
-        })
-      : t("result.clippingNotModelledNote");
 
   const handleExport = async () => {
     setExporting(true);
@@ -460,14 +446,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             productionLabel={t("result.chartProduction")}
             comparisonLabel={t("result.chartConsumption")}
           />
-          {clippingNote ? (
-            <p className="mt-2 rounded-xl bg-surface-cream/90 px-2.5 py-1.5 text-[10px] leading-snug text-brand-black">
-              {clippingNote}
-            </p>
-          ) : null}
-          <p className="mt-2 rounded-xl bg-surface-cream/90 px-2.5 py-1.5 text-[10px] leading-snug text-brand-black">
-            {t("result.shadingNotIncludedNote")}
-          </p>
 
         </section>
 
@@ -519,21 +497,16 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 {formatNumber(p.selfConsumptionPercent, locale)} % ·{" "}
                 {formatNumber(p.selfConsumptionKwh, locale)} kWh
               </dd>
-              <dd className="text-[10px] text-muted-foreground">
-                {selfConsumptionIsUserSet
-                  ? t("result.selfConsumptionModeManual")
-                  : t("result.selfConsumptionModeAuto")}
-              </dd>
+              {selfConsumptionIsUserSet ? (
+                <dd className="text-[10px] text-muted-foreground">
+                  {t("result.selfConsumptionModeManual")}
+                </dd>
+              ) : null}
               {selfConsumptionIsUserSet ? (
                 <dd className="text-[10px] text-muted-foreground">
                   {t("result.selfConsumptionManualProfileNote")}
                 </dd>
-              ) : (
-                <dd className="text-[10px] text-muted-foreground">
-                  {t("result.loadProfileLabel")}:{" "}
-                  {t(`result.loadProfile.${result.loadProfileClass ?? "mixed"}`)}
-                </dd>
-              )}
+              ) : null}
               {capNoteKey ? (
                 <dd className="mt-1 text-[10px] leading-snug text-muted-foreground">
                   {t(capNoteKey, {
@@ -712,18 +685,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
-                ...((): Array<[string, string]> => {
-                  const text = inverterChoiceText(
-                    result.inverterChoice,
-                    t("report.fields", { returnObjects: true }) as Record<string, string>,
-                    (value, digits) => formatDecimal(value, locale, digits),
-                  );
-                  return text ? [[t("report.fields.inverterChoice"), text]] : [];
-                })(),
-                [
-                  t("result.targetDcAcRange"),
-                  `${formatDecimal(result.targetDcAcRange.min, locale, 2)} – ${formatDecimal(result.targetDcAcRange.max, locale, 2)}`,
-                ],
                 [
                   t("result.profileLabel"),
                   t(`result.profileCategory.${result.consumptionProfile.category}`),
