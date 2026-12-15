@@ -1,4 +1,5 @@
 import { isNativePlatform } from "@/services/native-service";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/config/store-links";
 import { useAppOpenAd } from "@/hooks/use-app-open-ad";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -217,10 +218,29 @@ function useWebDesktopFrame() {
 function WebDesktopAside() {
   const { t } = useTranslation();
   return (
-    <aside className="web-desktop-aside" aria-hidden="true">
-      <img src="/favicon.png" alt="" className="web-desktop-logo" />
-      <p className="web-desktop-title">Mr. Solar Doc</p>
-      <p className="web-desktop-sub">{t("welcome.headline")}</p>
+    <aside className="web-desktop-aside">
+      <div className="web-desktop-intro" aria-hidden="true">
+        <img src="/favicon.png" alt="" className="web-desktop-logo" />
+        <p className="web-desktop-title">Mr. Solar Doc</p>
+        <p className="web-desktop-sub">{t("welcome.headline")}</p>
+      </div>
+      <div className="web-desktop-stores">
+        <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="web-desktop-store" aria-label="App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.29-1.27 3.14-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.14ZM14.47 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45Z" />
+          </svg>
+          <span>App Store</span>
+        </a>
+        <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className="web-desktop-store" aria-label="Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#00D7FE" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.2-9.7-9.2-9.7Z" />
+            <path fill="#00F076" d="m15.9 8.8-11-6.3c-.5-.3-1-.3-1.3-.2l9.2 9.7 3.1-3.2Z" />
+            <path fill="#FFC900" d="m15.9 15.2-3.1-3.2 3.1-3.2 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1Z" />
+            <path fill="#FF3A44" d="M3.6 21.7c.3.1.8.1 1.3-.2l11-6.3-3.1-3.2-9.2 9.7Z" />
+          </svg>
+          <span>Google Play</span>
+        </a>
+      </div>
     </aside>
   );
 }
