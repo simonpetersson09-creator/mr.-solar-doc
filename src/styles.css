@@ -758,14 +758,11 @@ html[data-native="true"] {
   }
   html[data-web] .web-desktop-intro { display: flex; flex-direction: column; gap: 0.75rem; }
   html[data-web] .web-desktop-stores { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  html[data-web] .web-desktop-store {
-    display: inline-flex; align-items: center; gap: 0.6rem; height: 3rem; padding: 0 1.1rem;
-    border-radius: 0.9rem; background: #323232; color: #fff; font-size: 0.95rem; font-weight: 600;
-    white-space: nowrap; box-shadow: 0 8px 24px rgb(0 0 0 / 0.1); transition: transform 0.15s ease, background 0.15s ease;
-  }
-  html[data-web] .web-desktop-store:hover { background: #1f1f1f; transform: translateY(-1px); }
+  html[data-web] .web-desktop-stores { align-items: center; }
+  html[data-web] .web-desktop-store { display: block; border-radius: 0.6rem; transition: transform 0.15s ease; }
+  html[data-web] .web-desktop-store:hover { transform: translateY(-1px); }
   html[data-web] .web-desktop-store:focus-visible { outline: 3px solid #E3C552; outline-offset: 3px; }
-  html[data-web] .web-desktop-store svg { width: 1.35rem; height: 1.35rem; flex: none; }
+  html[data-web] .web-desktop-store img { display: block; height: 3rem; width: auto; }
   html[data-web] .web-desktop-logo { width: 4rem; height: 4rem; border-radius: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
   html[data-web] .web-desktop-title { font-size: 1rem; font-weight: 600; color: #323232; opacity: 0.7; }
   html[data-web] .web-desktop-sub { font-size: 2.5rem; line-height: 1.1; font-weight: 800; color: #323232; letter-spacing: -0.02em; }
