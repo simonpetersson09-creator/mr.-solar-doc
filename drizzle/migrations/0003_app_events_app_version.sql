@@ -1,0 +1,2 @@
+ALTER TABLE public.app_events ADD COLUMN IF NOT EXISTS app_version text;
+COMMENT ON COLUMN public.app_events.app_version IS 'Installed app version and build (e.g. 1.1+3) for iOS/Android; null on web and for older app versions.';

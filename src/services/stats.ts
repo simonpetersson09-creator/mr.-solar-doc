@@ -4,6 +4,7 @@
 import i18n from "@/i18n";
 import { NATIVE_BACKEND_URL } from "@/config/native-backend";
 import { getPlatform } from "@/services/native-service";
+import { currentAppVersion, preloadAppVersion } from "@/services/app-version";
 import { usePurchaseStore } from "@/state/purchase-store";
 import { useWizardStore } from "@/state/wizard-store";
 import type { AdLaunchEvent } from "@/lib/ad-launch-events";
@@ -14,7 +15,7 @@ import type { DetailUsageEvent, PlainUsageEvent, UsageDetail } from "@/lib/stat-
 export function trackAdLaunchEvent(event: AdLaunchEvent): void {
   try {
     if (typeof window === "undefined" || getPlatform() === "web") return;
-    trackEvent(event);
+    send(event, undefined, undefined, false);
   } catch { /* Do not interfere with ads. */ }
 }
 
@@ -40,8 +41,19 @@ export function trackEvent(event: PlainUsageEvent | AdLaunchEvent, step?: number
   send(event, step);
 }
 
-function send(event: string, step?: number, detail?: string): void {
+// Read the installed version early so the first event already carries it.
+preloadAppVersion();
+
+/** A remounting screen must not report the same thing twice in a row. */
+const REPEAT_WINDOW_MS = 1_000;
+let lastSent: { key: string; at: number } | null = null;
+
+function send(event: string, step?: number, detail?: string, skipRepeats = true): void {
   if (typeof window === "undefined") return;
+  const key = `${event}|${step ?? ""}|${detail ?? ""}`;
+  const now = Date.now();
+  if (skipRepeats && lastSent && lastSent.key === key && now - lastSent.at < REPEAT_WINDOW_MS) return;
+  lastSent = { key, at: now };
   try {
     const platform = getPlatform();
     const base = platform === "web" ? "" : NATIVE_BACKEND_URL;
@@ -51,6 +63,7 @@ function send(event: string, step?: number, detail?: string): void {
       event,
       step,
       detail,
+      appVersion: currentAppVersion(),
       country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
       platform,
       language: i18n.language?.slice(0, 20),

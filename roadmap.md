@@ -173,4 +173,5 @@
 
 ## Utökad anonym loggning
 - [x] Steg klart/tillbaka/lämnat med tidsintervall, något ifyllt, valt sätt, visade fel, köputfall, rapport/historik öppnad, språkbyte och Återställ köp; endast förbestämda koder.
+- [x] Appversion på varje rad, lämnad betalsida med tidsintervall och fel när butikspriset saknas.
 - [ ] Lägg samma rad om statistik på den separata juridikwebbplatsen (solar-doc-terms) – görs där, inte i det här projektet.

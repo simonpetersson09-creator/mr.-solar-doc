@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       app_events: {
         Row: {
+          app_version: string | null
           country: string | null
           created_at: string
           detail: string | null
@@ -28,6 +29,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          app_version?: string | null
           country?: string | null
           created_at?: string
           detail?: string | null
@@ -39,6 +41,7 @@ export type Database = {
           step?: number | null
         }
         Update: {
+          app_version?: string | null
           country?: string | null
           created_at?: string
           detail?: string | null

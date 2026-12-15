@@ -43,4 +43,29 @@ describe("paywall verified access", () => {
     expect(mocks.navigate).not.toHaveBeenCalled();
     expect(usePurchaseStore.getState().active).toBeNull();
   });
+  it("reports leaving the paywall without a purchase, with the time spent", async () => {
+    const { trackDetail } = await import("@/services/stats");
+    const view = open();
+    view.unmount();
+    expect(trackDetail).toHaveBeenCalledWith("paywall_exit", "t_lt10s");
+  });
+  it("reports a completed purchase and no paywall exit afterwards", async () => {
+    const { trackDetail } = await import("@/services/stats");
+    mocks.buy.mockResolvedValue({ transactionId: "store-transaction", purchaseToken: null, orderId: null, finish: mocks.finish });
+    mocks.verify.mockResolvedValue({ status: "paid" });
+    const view = open();
+    fireEvent.click(screen.getByRole("button", { name: /49 kr/ }));
+    await vi.waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: "/resultat" }));
+    view.unmount();
+    expect(trackDetail).toHaveBeenCalledWith("purchase_result", "unlock_success");
+    expect(trackDetail).not.toHaveBeenCalledWith("paywall_exit", expect.anything());
+  });
+  it("reports a failed verification as a failed purchase", async () => {
+    const { trackDetail } = await import("@/services/stats");
+    mocks.buy.mockResolvedValue({ transactionId: "store-transaction", purchaseToken: null, orderId: null, finish: mocks.finish });
+    mocks.verify.mockResolvedValue({ status: "failed" });
+    open();
+    fireEvent.click(screen.getByRole("button", { name: /49 kr/ }));
+    await vi.waitFor(() => expect(trackDetail).toHaveBeenCalledWith("purchase_result", "unlock_failed"));
+  });
 });

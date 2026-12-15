@@ -27,6 +27,7 @@ import { isDevUnlock } from "@/lib/dev-unlock";
 import i18nInstance from "@/i18n";
 import { reportLanguage } from "@/services/solar-report-service";
 import { trackDetail, trackEvent } from "@/services/stats";
+import { stepTimeBucket } from "@/lib/stat-events";
 import { createVerificationLock } from "@/lib/verification-lock";
 import { useCalculationStore } from "@/state/calculation-store";
 import { useAppLocale } from "@/hooks/use-app-locale";
@@ -110,6 +111,38 @@ function PaywallPage() {
   useEffect(() => {
     if (pending) trackEvent("paywall_view");
   }, [pending]);
+
+  // Anonymous funnel stat: the paywall was left without a completed purchase,
+  // with the time spent in coarse intervals. Not sent while the store's own
+  // purchase sheet is open, which can briefly hide the app.
+  const purchased = useRef(false);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const hasPending = Boolean(pending);
+  useEffect(() => {
+    if (!hasPending) return;
+    const enteredAt = Date.now();
+    let sent = false;
+    const leave = () => {
+      if (sent || purchased.current) return;
+      sent = true;
+      trackDetail("paywall_exit", stepTimeBucket(Date.now() - enteredAt));
+    };
+    const onHidden = () => {
+      const buying = phaseRef.current === "purchasing" || phaseRef.current === "verifying";
+      if (document.visibilityState === "hidden" && !buying) leave();
+    };
+    document.addEventListener("visibilitychange", onHidden);
+    return () => {
+      document.removeEventListener("visibilitychange", onHidden);
+      leave();
+    };
+  }, [hasPending]);
+
+  // Anonymous stat: the store could not deliver a price, so buying was impossible.
+  useEffect(() => {
+    if (priceUnavailable) trackDetail("error_shown", "price_unavailable");
+  }, [priceUnavailable]);
 
   // Anonymous funnel stat: how a started purchase ended. Observes only; the
   // purchase and verification flow above/below is unchanged.
@@ -218,6 +251,7 @@ function PaywallPage() {
         resumeRef.current = null;
         rememberToken(pending);
         void haptic("success");
+        purchased.current = true;
         trackDetail("purchase_result", "unlock_success");
         void navigate({ to: "/resultat" });
         return;
@@ -298,6 +332,7 @@ function PaywallPage() {
         }).catch(() => undefined);
         rememberToken(pending);
         void haptic("success");
+        purchased.current = true;
         trackDetail("purchase_result", "premium_success");
         void navigate({ to: "/resultat" });
         return;

@@ -24,4 +24,12 @@ it("never sends web ad statistics", () => {
 it("network failure never rejects into the ad flow", async () => {
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
   expect(() => trackAdLaunchEvent("ad_open_started")).not.toThrow(); await Promise.resolve();
+});it("sends a detail code and does not repeat the same event within a second", async () => {
+  const { trackDetail } = await import("./stats");
+  const fetcher = vi.fn<(url: string, options: RequestInit) => Promise<Response>>().mockResolvedValue(new Response(null, { status: 204 })); vi.stubGlobal("fetch", fetcher);
+  trackDetail("step_done", "t_10_30s", 2);
+  trackDetail("step_done", "t_10_30s", 2);
+  trackDetail("step_done", "t_10_30s", 3);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(String(fetcher.mock.calls[0]?.[1].body))).toMatchObject({ event: "step_done", step: 2, detail: "t_10_30s" });
 });

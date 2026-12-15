@@ -29,3 +29,13 @@ it("stores only listed detail codes, never typed values", () => {
   expect(eventSchema.safeParse({ ...base, event: "purchase_result", detail: "unlock_cancelled" }).success).toBe(true);
   expect(eventSchema.safeParse({ ...base, event: "purchase_result", detail: "step_done" }).success).toBe(false);
 });
+it("accepts an app version only from the installed app and only as a version number", () => {
+  expect(eventSchema.safeParse({ ...base, event: "app_open", appVersion: "1.1+3" }).success).toBe(true);
+  expect(eventSchema.safeParse({ ...base, event: "app_open", appVersion: "1.1 Simons iPhone" }).success).toBe(false);
+  expect(eventSchema.safeParse({ ...base, platform: "web", event: "app_open", appVersion: "1.1" }).success).toBe(false);
+});
+it("accepts leaving the paywall with a time bucket and a missing store price", () => {
+  expect(eventSchema.safeParse({ ...base, event: "paywall_exit", detail: "t_30_60s" }).success).toBe(true);
+  expect(eventSchema.safeParse({ ...base, event: "paywall_exit" }).success).toBe(false);
+  expect(eventSchema.safeParse({ ...base, event: "error_shown", detail: "price_unavailable" }).success).toBe(true);
+});

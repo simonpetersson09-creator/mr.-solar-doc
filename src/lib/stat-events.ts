@@ -28,6 +28,8 @@ export const DETAIL_USAGE_EVENTS = {
   step_done: STEP_TIME_BUCKETS,
   step_back: STEP_TIME_BUCKETS,
   step_exit: STEP_TIME_BUCKETS,
+  /** Paywall left without a completed purchase. */
+  paywall_exit: STEP_TIME_BUCKETS,
   step_choice: [
     "address_search", "address_map", "address_gps",
     "consumption_annual", "consumption_monthly", "consumption_bill",
@@ -38,7 +40,7 @@ export const DETAIL_USAGE_EVENTS = {
     "solar_over_sea", "solar_outside_coverage", "solar_data_failed",
     "bill_unreadable",
     "calculation_unavailable", "preparation_timeout", "preparation_failed",
-    "report_export_failed",
+    "report_export_failed", "price_unavailable",
   ],
   purchase_result: [
     "unlock_success", "unlock_cancelled", "unlock_failed", "unlock_unverified",
