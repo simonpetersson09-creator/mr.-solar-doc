@@ -354,7 +354,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               <CircleAlert className="size-3.5" />
             </Button>
             <h2 className="flex items-center justify-center gap-2 text-center text-sm font-semibold text-foreground">
-              <Sun className="size-4" /> {t("result.recommendedArray")}
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-yellow"><Sun className="size-4" /></span> {t("result.recommendedArray")}
             </h2>
             {showSystemSizeInfo ? (
               <p className="mt-2 rounded-xl border border-border bg-muted/50 p-2.5 text-[11px] leading-relaxed text-muted-foreground">

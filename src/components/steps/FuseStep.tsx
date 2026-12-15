@@ -438,14 +438,14 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
         ) : null}
 
         {capacityValid ? (
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-accent/20 px-3 py-2.5">
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-brand-yellow px-3 py-2.5">
             <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-foreground">
               <Zap className="size-3.5 shrink-0 text-foreground" />
               <span className="truncate">{t("fuse.maxAc")}</span>
             </span>
             <span className="font-display shrink-0 text-base font-extrabold tabular-nums text-foreground">
               {formatDecimal(maxAc, locale, 2)}{" "}
-              <span className="text-[11px] font-normal text-muted-foreground">kW</span>
+              <span className="text-[11px] font-normal text-foreground/70">kW</span>
             </span>
           </div>
         ) : null}
@@ -462,13 +462,13 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
           }}
           className="flex w-full items-center gap-3 text-left"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-foreground">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow text-foreground">
             <Zap className="size-[18px]" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-bold text-foreground">
               {t("fuse.grid.section")}
-              <span className="ml-1.5 rounded-full bg-accent/30 px-1.5 py-0.5 align-middle text-[10px] font-bold text-foreground">
+              <span className="ml-1.5 rounded-full bg-brand-yellow px-1.5 py-0.5 align-middle text-[10px] font-bold text-foreground">
                 {t("consumption.optional")}
               </span>
             </span>

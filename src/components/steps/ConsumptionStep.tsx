@@ -334,7 +334,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
             onClick={() => setShapeOpen((open) => !open)}
             className="card-elevated flex h-auto w-full items-center gap-3 whitespace-normal rounded-3xl bg-card px-3.5 py-3 text-left hover:bg-muted"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow text-foreground">
               <CalendarRange className="size-[18px]" />
             </span>
             <span className="min-w-0 flex-1">
@@ -343,7 +343,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
                 {t(`consumption.shape.${shape}.title`)}
               </span>
             </span>
-            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+            <span className="shrink-0 rounded-full bg-brand-yellow px-2 py-0.5 text-[10px] font-semibold text-foreground">
               {t("consumption.optional")}
             </span>
             <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${shapeOpen ? "rotate-180" : ""}`} />

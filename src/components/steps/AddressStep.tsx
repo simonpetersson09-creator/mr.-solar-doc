@@ -318,7 +318,7 @@ return (
           ) : null}
           {confirmedLocation ? (
             <div className="mx-auto mb-3 flex w-full max-w-2xl items-center gap-3 rounded-2xl border border-border/80 bg-card/95 px-3 py-2.5 shadow-lg backdrop-blur-sm">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent/20 text-foreground">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">
                 <MapPin className="size-4" />
               </span>
               <div className="min-w-0 flex-1">

@@ -466,7 +466,7 @@ function SettingsRow({ icon, label, tone = "default", disabled, onClick, href, o
   const content = (
     <>
       <span className="flex min-w-0 items-center gap-3">
-        <span className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-black/8 ${color}`}>
+        <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${tone === "danger" ? "bg-destructive/10" : "bg-brand-yellow"} ${color}`}>
           {icon}
         </span>
         <span className={`text-sm font-semibold ${color}`}>{label}</span>
