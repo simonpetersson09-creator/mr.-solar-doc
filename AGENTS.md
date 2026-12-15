@@ -36,6 +36,7 @@
 - Paywall sizing reads only the pending receipt’s saved local snapshot; never recalculate it or use it to grant access. Why: the preview must match the report being purchased while verification remains authoritative.
 - Supplemental paywall copy is registered from a typed all-language bundle in i18n. Why: compact purchase wording stays complete across supported languages without duplicating store-specific text.
 - Browser PDF exports must attempt blob downloads in preview iframes except Safari, which retains the viewer fallback. Why: iframe embedding alone does not mean downloads are blocked.
+- In the store app, `shareFile` first opens the file in the system document viewer (`@capacitor/file-viewer`, pinned to the major matching Capacitor core) and falls back to the share sheet. Why: users must be able to read the report at once, and the viewer already offers share/save.
 - Consumption entry presentation is separate from the active calculation source; changing methods retains local annual/monthly drafts. Why: simplifying the screen must not discard entered values or reclassify saved consumption provenance.
 - Step 5 disclosure state is local presentation only; never write calculation assumptions when opening sections. Register supplemental step-5 copy in a typed all-language bundle. Why: optional controls must preserve defaults and personal values across languages.
 

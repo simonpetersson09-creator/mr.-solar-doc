@@ -34,6 +34,7 @@
     "@capacitor/browser": "^8",
     "@capacitor/cli": "^8.5.0",
     "@capacitor/core": "^8.5.0",
+    "@capacitor/file-viewer": "2.0.5",
     "@capacitor/filesystem": "^8",
     "@capacitor/ios": "^8.5.0",
     "@capacitor/share": "^8",

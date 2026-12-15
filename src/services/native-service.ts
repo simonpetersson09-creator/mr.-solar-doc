@@ -78,6 +78,8 @@ export interface ShareFileRequest {
 }
 
 export type ShareOutcome =
+  /** Shown in the phone's own document viewer (which also offers share/save). */
+  | { status: "opened" }
   | { status: "shared" }
   | { status: "downloaded" }
   /** Neither share nor download could be delivered (sandboxed preview iframe with
@@ -132,6 +134,32 @@ async function shareFileAndroid(request: ShareFileRequest): Promise<boolean> {
 }
 
 /**
+ * Store app (iOS and Android): writes the file to the app cache and shows it
+ * in the system document viewer, so the report can be read at once; the
+ * viewer itself offers share and save. Returns false when the plugins are
+ * unavailable or no viewer can open the file, so the share path can run.
+ */
+async function openFileInNativeViewer(request: ShareFileRequest): Promise<boolean> {
+  try {
+    const [{ Filesystem, Directory }, { FileViewer }] = await Promise.all([
+      import("@capacitor/filesystem"),
+      import("@capacitor/file-viewer"),
+    ]);
+    const data = await blobToBase64(request.blob);
+    const written = await Filesystem.writeFile({
+      path: request.fileName,
+      data,
+      directory: Directory.Cache,
+      recursive: true,
+    });
+    await FileViewer.openDocumentFromLocalPath({ path: written.uri });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Opens an external URL. On Android it goes through the Capacitor Browser
  * (Custom Tab); elsewhere it returns false so the caller keeps the default
  * link behaviour (iOS and web are unchanged).
@@ -151,6 +179,10 @@ export async function openExternalUrl(url: string): Promise<boolean> {
 /** Share a generated file via the native share sheet, with browser download fallback. */
 export async function shareFile(request: ShareFileRequest): Promise<ShareOutcome> {
   if (typeof window === "undefined") return { status: "downloaded" };
+
+  if (isNativePlatform() && (await openFileInNativeViewer(request))) {
+    return { status: "opened" };
+  }
 
   if (isNativePlatform() && getPlatform() === "android" && (await shareFileAndroid(request))) {
     return { status: "shared" };

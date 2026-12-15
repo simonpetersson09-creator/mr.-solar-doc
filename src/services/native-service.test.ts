@@ -51,4 +51,50 @@ describe("preview file downloads", () => {
     expect(outcome.url).toMatch(/^data:application\/pdf;base64,/);
     expect(click).not.toHaveBeenCalled();
   });
+
+  it("opens the report in the phone's document viewer in the store app", async () => {
+    vi.resetModules();
+    const openDocumentFromLocalPath = vi.fn(async () => undefined);
+    const share = vi.fn();
+    vi.doMock("@capacitor/core", () => ({
+      Capacitor: { isNativePlatform: () => true, getPlatform: () => "ios" },
+    }));
+    vi.doMock("@capacitor/filesystem", () => ({
+      Directory: { Cache: "CACHE" },
+      Filesystem: { writeFile: vi.fn(async () => ({ uri: "file:///cache/rapport.pdf" })) },
+    }));
+    vi.doMock("@capacitor/file-viewer", () => ({ FileViewer: { openDocumentFromLocalPath } }));
+    vi.doMock("@capacitor/share", () => ({ Share: { share } }));
+    const native = await import("./native-service");
+    const outcome = await native.shareFile({
+      blob: new Blob(["%PDF-1.4"], { type: "application/pdf" }),
+      mimeType: "application/pdf", fileName: "rapport.pdf",
+    });
+    expect(outcome).toEqual({ status: "opened" });
+    expect(openDocumentFromLocalPath).toHaveBeenCalledWith({ path: "file:///cache/rapport.pdf" });
+    expect(share).not.toHaveBeenCalled();
+  });
+
+  it("falls back to the Android share sheet when no viewer can open the report", async () => {
+    vi.resetModules();
+    const share = vi.fn(async () => undefined);
+    vi.doMock("@capacitor/core", () => ({
+      Capacitor: { isNativePlatform: () => true, getPlatform: () => "android" },
+    }));
+    vi.doMock("@capacitor/filesystem", () => ({
+      Directory: { Cache: "CACHE" },
+      Filesystem: { writeFile: vi.fn(async () => ({ uri: "file:///cache/rapport.pdf" })) },
+    }));
+    vi.doMock("@capacitor/file-viewer", () => ({
+      FileViewer: { openDocumentFromLocalPath: vi.fn(async () => { throw new Error("no viewer"); }) },
+    }));
+    vi.doMock("@capacitor/share", () => ({ Share: { share } }));
+    const native = await import("./native-service");
+    const outcome = await native.shareFile({
+      blob: new Blob(["%PDF-1.4"], { type: "application/pdf" }),
+      mimeType: "application/pdf", fileName: "rapport.pdf",
+    });
+    expect(outcome).toEqual({ status: "shared" });
+    expect(share).toHaveBeenCalledWith({ files: ["file:///cache/rapport.pdf"] });
+  });
 });
