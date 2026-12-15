@@ -274,7 +274,7 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
       {/* ── Capacity card ── */}
       <div className="surface-light card-elevated space-y-3 rounded-[28px] px-4 pt-4 pb-3">
         <div className="text-center">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-amber-700 uppercase">
+          <p className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
             {capacityLabel}
           </p>
           <label className="mt-1 flex items-baseline justify-center gap-1.5">
@@ -411,8 +411,8 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
         ) : null}
 
         {!isVerified ? (
-          <div className="space-y-2 rounded-2xl bg-amber-50 px-3 py-2.5">
-            <p className="text-[11px] leading-relaxed text-amber-900">
+          <div className="space-y-2 rounded-2xl bg-accent/20 px-3 py-2.5">
+            <p className="text-[11px] leading-relaxed text-foreground">
               {t("fuse.unverifiedCountryNotice")}
             </p>
             <button
@@ -439,8 +439,8 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
 
         {capacityValid ? (
           <div className="flex items-center justify-between gap-3 rounded-2xl bg-accent/20 px-3 py-2.5">
-            <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-amber-900">
-              <Zap className="size-3.5 shrink-0 text-amber-600" />
+            <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-foreground">
+              <Zap className="size-3.5 shrink-0 text-foreground" />
               <span className="truncate">{t("fuse.maxAc")}</span>
             </span>
             <span className="font-display shrink-0 text-base font-extrabold tabular-nums text-foreground">
@@ -462,13 +462,13 @@ export function FuseStep({ totalSteps, onBack, onSubmit }: FuseStepProps) {
           }}
           className="flex w-full items-center gap-3 text-left"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-amber-700">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-foreground">
             <Zap className="size-[18px]" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-bold text-foreground">
               {t("fuse.grid.section")}
-              <span className="ml-1.5 rounded-full bg-accent/30 px-1.5 py-0.5 align-middle text-[10px] font-bold text-amber-800">
+              <span className="ml-1.5 rounded-full bg-accent/30 px-1.5 py-0.5 align-middle text-[10px] font-bold text-foreground">
                 {t("consumption.optional")}
               </span>
             </span>

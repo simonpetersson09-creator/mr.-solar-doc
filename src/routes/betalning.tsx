@@ -369,18 +369,18 @@ function PaywallPage() {
           </p>
         ) : null}
 
-        <section className="card-elevated flex shrink-0 flex-col gap-3 rounded-2xl border border-border bg-card p-4 text-card-foreground">
+        <section className="card-yellow flex shrink-0 flex-col gap-3 rounded-2xl p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-display text-lg font-semibold">{t("paywallDesign.report")}</h2>
-              <p className="mt-1 text-[11px] text-muted-foreground">{t("paywall.oneTime")}</p>
+              <p className="mt-1 text-[11px] text-foreground/70">{t("paywall.oneTime")}</p>
             </div>
             <p className="shrink-0 font-display text-2xl font-semibold tabular-nums">{unlockPrice ?? priceFallback}</p>
           </div>
           <ul className="flex flex-col gap-2">
             {["result", "pdf", "history"].map((key) => (
               <li key={key} className="flex items-start gap-2 text-xs leading-relaxed">
-                <Check className="mt-0.5 size-4 shrink-0 text-success" />
+                <Check className="mt-0.5 size-4 shrink-0 text-foreground" />
                 <span>{t(`paywall.includes.${key}`)}</span>
               </li>
             ))}

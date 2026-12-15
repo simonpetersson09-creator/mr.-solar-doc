@@ -64,7 +64,7 @@ function PrivacyPage() {
           </h1>
         </header>
 
-        <div className="glass-primary rounded-[28px] p-5">
+        <div>
           <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 text-sm leading-relaxed text-foreground shadow-sm">
             {(i18n.language.startsWith("sv") ? SV : EN).map((text) => (
               <p key={text}>{text}</p>
