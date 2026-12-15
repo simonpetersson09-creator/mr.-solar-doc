@@ -1247,6 +1247,24 @@ export function generateReportBlob(options: ReportOptions): Blob {
         value: `${formatDecimal(result.oversizingPercent, locale)} %`,
         origin: "calculated",
       },
+      ...(labels.pvLimitLabel
+        ? [
+            {
+              label: labels.pvLimitLabel,
+              value: `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
+              origin: "calculated" as ValueOrigin,
+            },
+            ...(labels.bindingLimitLabel
+              ? [
+                  {
+                    label: labels.bindingLimitLabel,
+                    value: labels.bindingLimitValue ?? "",
+                    origin: "calculated" as ValueOrigin,
+                  },
+                ]
+              : []),
+          ]
+        : []),
     ],
   );
   if (labels.extras) report.sectionTitle(labels.extras.sectionRoofGrid);
@@ -1288,24 +1306,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
         origin: "assumed",
       },
       ...fuseLimitRows,
-      ...(labels.pvLimitLabel
-        ? [
-            {
-              label: labels.pvLimitLabel,
-              value: `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
-              origin: "calculated" as ValueOrigin,
-            },
-            ...(labels.bindingLimitLabel
-              ? [
-                  {
-                    label: labels.bindingLimitLabel,
-                    value: labels.bindingLimitValue ?? "",
-                    origin: "calculated" as ValueOrigin,
-                  },
-                ]
-              : []),
-          ]
-        : []),
     ],
   );
 
