@@ -15,6 +15,10 @@ export const BRAND_HEX = {
   yellowLight: "#FFE879",
   /** Soft yellow for secondary information areas (cards, tints). */
   yellowSoft: "#FFF0AE",
+  /** Muted yellows for the printed PDF report only; the app keeps the brand yellow. */
+  reportYellow: "#F6DE7A",
+  reportYellowDeep: "#E3C552",
+  reportYellowSoft: "#FBF1C4",
   black: "#323232",
   blackSoft: "#2A2426",
   paper: "#FCFBF7",
@@ -41,6 +45,9 @@ export const BRAND_RGB = {
   yellowPressed: toRgb(BRAND_HEX.yellowPressed),
   yellowLight: toRgb(BRAND_HEX.yellowLight),
   yellowSoft: toRgb(BRAND_HEX.yellowSoft),
+  reportYellow: toRgb(BRAND_HEX.reportYellow),
+  reportYellowDeep: toRgb(BRAND_HEX.reportYellowDeep),
+  reportYellowSoft: toRgb(BRAND_HEX.reportYellowSoft),
   black: toRgb(BRAND_HEX.black),
   blackSoft: toRgb(BRAND_HEX.blackSoft),
   paper: toRgb(BRAND_HEX.paper),

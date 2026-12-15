@@ -164,14 +164,14 @@ const PAGE = { width: 210, height: 297, margin: 18 };
 const INK: [number, number, number] = BRAND_RGB.black;
 const MUTED: [number, number, number] = BRAND_RGB.muted;
 const PRIMARY: [number, number, number] = BRAND_RGB.black;
-const ACCENT: [number, number, number] = BRAND_RGB.yellow;
+const ACCENT: [number, number, number] = BRAND_RGB.reportYellow;
 /** Very light neutral used for card fills — never a full-page yellow. */
 const CREAM: [number, number, number] = BRAND_RGB.paper;
 const LINE: [number, number, number] = BRAND_RGB.line;
 /** Slightly deeper yellow, matching the app's primary CTA. */
-const ACCENT_DEEP: [number, number, number] = BRAND_RGB.yellowCta;
+const ACCENT_DEEP: [number, number, number] = BRAND_RGB.reportYellowDeep;
 /** Soft yellow tint for highlighted rows that must stay readable in print. */
-const ACCENT_TINT: [number, number, number] = BRAND_RGB.yellowSoft;
+const ACCENT_TINT: [number, number, number] = BRAND_RGB.reportYellowSoft;
 
 
 interface Row {

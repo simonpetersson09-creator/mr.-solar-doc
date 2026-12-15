@@ -167,3 +167,6 @@
 ## Elräkning i månadsvyn
 - [x] Flytta elräkningsvalet från årsvyn till öppnad månadsvy, före månadsfälten; behåll importresultat och återförsök i samma yta.
 - [x] Nio riktade tester godkända; mobilprov importerade 12 × 1 000 kWh och sparade 12 000 kWh med imported-ursprung på nästa steg utan sidfel eller horisontell överlappning. Inget publicerat.
+
+## Dämpad gul i PDF-rapporten
+- [x] Byt rapportens gula till Mjuk solgul (#F6DE7A) utan att ändra appens färger; kontrollera en nedladdad PDF.
