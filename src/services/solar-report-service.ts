@@ -1,5 +1,4 @@
 import { jsPDF } from "jspdf";
-import { inverterChoiceText } from "@/i18n/inverter-choice";
 import type { SensitivityCopy } from "@/i18n/sensitivity";
 import { chartConsumptionIsEstimated, chartMonthlyConsumption } from "@/lib/chart-consumption";
 import type { ReportExtrasCopy } from "@/i18n/report-extras";
@@ -1248,12 +1247,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
         value: `${formatDecimal(result.oversizingPercent, locale)} %`,
         origin: "calculated",
       },
-      ...((): Array<{ label: string; value: string; origin: "calculated" }> => {
-        const text = inverterChoiceText(result.inverterChoice, f as unknown as Record<string, string>, (value, digits) =>
-          formatDecimal(value, locale, digits),
-        );
-        return text ? [{ label: f["inverterChoice"] ?? "", value: text, origin: "calculated" }] : [];
-      })(),
     ],
   );
   if (labels.extras) report.sectionTitle(labels.extras.sectionRoofGrid);
