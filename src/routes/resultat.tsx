@@ -687,7 +687,8 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             <dl className="divide-y divide-border border-t border-border text-sm">
               {[
                 {
-                  label: t("resultDetails.azimuth"),
+                  label: t("report.fields.orientation"),
+                  hint: t("resultDetails.azimuth"),
                   value: roofDirectionDegrees != null ? `${formatNumber(roofDirectionDegrees, locale)}°` : "–",
                   assumed: result.resource.orientationAssumed,
                 },
@@ -698,11 +699,16 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                     : "–",
                   assumed: result.resource.tiltAssumed,
                 },
-              ].map(({ label, value, assumed }) => (
+              ].map(({ label, value, assumed, hint }) => (
                 <div key={label} className="flex justify-between gap-4 px-3.5 py-2.5">
                   <dt className="text-muted-foreground">{label}</dt>
                   <dd className="text-right font-medium text-foreground">
                     {value}
+                    {hint ? (
+                      <span className="block text-[10px] font-normal text-muted-foreground">
+                        {hint}
+                      </span>
+                    ) : null}
                     <span className="block text-[10px] font-normal text-muted-foreground">
                       {t(assumed ? "report.origin.assumed" : "report.origin.user")}
                     </span>
