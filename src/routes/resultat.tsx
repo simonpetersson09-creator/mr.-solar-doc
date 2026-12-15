@@ -736,10 +736,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   t("result.annualConsumption"),
                   `${formatNumber(p.annualConsumptionKwh, locale)} kWh`,
                 ],
-                [
-                  t("result.consumptionSourceLabel"),
-                  t(`result.consumptionSource.${result.consumption.inputType ?? "annual-only"}`),
-                ],
                 ...(result.consumption.shape
                   ? [
                       [
