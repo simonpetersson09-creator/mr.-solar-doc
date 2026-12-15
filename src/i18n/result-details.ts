@@ -1,0 +1,35 @@
+import type { SupportedLanguage } from "./languages";
+
+type DetailCopy = { electricityPurchasePrice: string; solarPanelCount: string; azimuth: string };
+
+export const resultDetailsTranslations: Record<SupportedLanguage, DetailCopy> = {
+  sv: { electricityPurchasePrice: "Inköpspris för el", solarPanelCount: "Antal solpaneler", azimuth: "Azimut (180° = söder)" },
+  en: { electricityPurchasePrice: "Electricity purchase price", solarPanelCount: "Number of solar panels", azimuth: "Azimuth (180° = south)" },
+  es: { electricityPurchasePrice: "Precio de compra de electricidad", solarPanelCount: "Número de paneles solares", azimuth: "Azimut (180° = sur)" },
+  de: { electricityPurchasePrice: "Strombezugspreis", solarPanelCount: "Anzahl der Solarmodule", azimuth: "Azimut (180° = Süden)" },
+  fr: { electricityPurchasePrice: "Prix d’achat de l’électricité", solarPanelCount: "Nombre de panneaux solaires", azimuth: "Azimut (180° = sud)" },
+  pt: { electricityPurchasePrice: "Preço de compra da eletricidade", solarPanelCount: "Número de painéis solares", azimuth: "Azimute (180° = sul)" },
+  it: { electricityPurchasePrice: "Prezzo di acquisto dell’elettricità", solarPanelCount: "Numero di pannelli solari", azimuth: "Azimut (180° = sud)" },
+  nl: { electricityPurchasePrice: "Inkoopprijs elektriciteit", solarPanelCount: "Aantal zonnepanelen", azimuth: "Azimut (180° = zuid)" },
+  pl: { electricityPurchasePrice: "Cena zakupu energii elektrycznej", solarPanelCount: "Liczba paneli słonecznych", azimuth: "Azymut (180° = południe)" },
+  no: { electricityPurchasePrice: "Innkjøpspris for strøm", solarPanelCount: "Antall solpaneler", azimuth: "Asimut (180° = sør)" },
+  da: { electricityPurchasePrice: "Købspris for el", solarPanelCount: "Antal solpaneler", azimuth: "Azimut (180° = syd)" },
+  fi: { electricityPurchasePrice: "Sähkön ostohinta", solarPanelCount: "Aurinkopaneelien määrä", azimuth: "Atsimuutti (180° = etelä)" },
+  cs: { electricityPurchasePrice: "Nákupní cena elektřiny", solarPanelCount: "Počet solárních panelů", azimuth: "Azimut (180° = jih)" },
+  ro: { electricityPurchasePrice: "Prețul de cumpărare a electricității", solarPanelCount: "Numărul de panouri solare", azimuth: "Azimut (180° = sud)" },
+  el: { electricityPurchasePrice: "Τιμή αγοράς ηλεκτρικής ενέργειας", solarPanelCount: "Αριθμός φωτοβολταϊκών πάνελ", azimuth: "Αζιμούθιο (180° = νότος)" },
+  hu: { electricityPurchasePrice: "Villamos energia vételi ára", solarPanelCount: "Napelemek száma", azimuth: "Azimut (180° = dél)" },
+  sk: { electricityPurchasePrice: "Nákupná cena elektriny", solarPanelCount: "Počet solárnych panelov", azimuth: "Azimut (180° = juh)" },
+  sl: { electricityPurchasePrice: "Nakupna cena električne energije", solarPanelCount: "Število sončnih panelov", azimuth: "Azimut (180° = jug)" },
+  hr: { electricityPurchasePrice: "Kupovna cijena električne energije", solarPanelCount: "Broj solarnih panela", azimuth: "Azimut (180° = jug)" },
+  sr: { electricityPurchasePrice: "Куповна цена електричне енергије", solarPanelCount: "Број соларних панела", azimuth: "Азимут (180° = југ)" },
+  bg: { electricityPurchasePrice: "Покупна цена на електроенергията", solarPanelCount: "Брой соларни панели", azimuth: "Азимут (180° = юг)" },
+  uk: { electricityPurchasePrice: "Ціна купівлі електроенергії", solarPanelCount: "Кількість сонячних панелей", azimuth: "Азимут (180° = південь)" },
+  tr: { electricityPurchasePrice: "Elektrik alış fiyatı", solarPanelCount: "Güneş paneli sayısı", azimuth: "Azimut (180° = güney)" },
+  hi: { electricityPurchasePrice: "बिजली खरीद मूल्य", solarPanelCount: "सौर पैनलों की संख्या", azimuth: "अज़ीमुथ (180° = दक्षिण)" },
+  id: { electricityPurchasePrice: "Harga pembelian listrik", solarPanelCount: "Jumlah panel surya", azimuth: "Azimut (180° = selatan)" },
+  he: { electricityPurchasePrice: "מחיר רכישת חשמל", solarPanelCount: "מספר פאנלים סולאריים", azimuth: "אזימוט (180° = דרום)" },
+  lt: { electricityPurchasePrice: "Elektros pirkimo kaina", solarPanelCount: "Saulės modulių skaičius", azimuth: "Azimutas (180° = pietūs)" },
+  et: { electricityPurchasePrice: "Elektri ostuhind", solarPanelCount: "Päikesepaneelide arv", azimuth: "Asimuut (180° = lõuna)" },
+  lv: { electricityPurchasePrice: "Elektroenerģijas iegādes cena", solarPanelCount: "Saules paneļu skaits", azimuth: "Azimuts (180° = dienvidi)" },
+};

@@ -687,7 +687,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             <dl className="divide-y divide-border border-t border-border text-sm">
               {[
                 {
-                  label: t("report.fields.orientation"),
+                  label: t("resultDetails.azimuth"),
                   value: roofDirectionDegrees != null ? `${formatNumber(roofDirectionDegrees, locale)}°` : "–",
                   assumed: result.resource.orientationAssumed,
                 },
@@ -711,7 +711,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               ))}
               {[
                 [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
-                [t("result.panelsUnit"), formatNumber(result.panelCount, locale)],
+                [t("resultDetails.solarPanelCount"), formatNumber(result.panelCount, locale)],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
@@ -742,6 +742,12 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
                 ],
                 [t("result.bindingLimitLabel"), bindingLimitLabel],
+                [
+                  t("resultDetails.electricityPurchasePrice"),
+                  selfConsumedMissing
+                    ? "–"
+                    : `${formatCurrencyPrecise(result.economics.selfConsumedValuePerKwh, locale, currency)}/kWh`,
+                ],
                 [
                   t("result.specificYield"),
                   `${formatNumber(result.resource.annualKwhPerKwp, locale)} ${t("units.kwhPerKwp")}`,
