@@ -750,7 +750,7 @@ evenHelp: "Gün boyunca yaklaşık aynı tüketim.",
     result: {
       title: "Güneş enerjisi hesaplamanız - Mr. Solar Doc",
       description:
-        "Hesaplanan kWp, inverter boyutu, DC/AC oranı, aylık üretim ve ekonomik değeri görün - ve raporu PDF olarak indirin.",
+        "Hesaplanan kWp, inverter boyutu, aylık üretim ve ekonomik değeri görün - ve raporu PDF olarak indirin.",
       ogDescription: "PDF raporuyla güneş enerjisi sisteminizin hesaplanmış boyutlandırması.",
     },
     paywall: {

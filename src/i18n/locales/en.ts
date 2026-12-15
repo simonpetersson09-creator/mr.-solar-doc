@@ -744,7 +744,7 @@ evenHelp: "About the same consumption around the clock.",
     result: {
       title: "Your solar calculation - Mr. Solar Doc",
       description:
-        "See calculated kWp, inverter size, DC/AC ratio, monthly production and economic value - and download the report as a PDF.",
+        "See calculated kWp, inverter size, monthly production and economic value - and download the report as a PDF.",
       ogDescription: "Calculated sizing of your solar system with a PDF report.",
     },
     paywall: {

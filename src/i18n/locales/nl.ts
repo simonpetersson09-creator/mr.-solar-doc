@@ -756,7 +756,7 @@ evenHelp: "Ongeveer hetzelfde verbruik over de hele dag.",
     result: {
       title: "Je zonneberekening - Mr. Solar Doc",
       description:
-        "Bekijk berekende kWp, omvormergrootte, DC/AC-verhouding, maandelijkse productie en economische waarde - en download het rapport als PDF.",
+        "Bekijk berekende kWp, omvormergrootte, maandelijkse productie en economische waarde - en download het rapport als PDF.",
       ogDescription: "Berekende dimensionering van je zonnesysteem met een PDF-rapport.",
     },
     paywall: {

@@ -211,6 +211,9 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
           panelPower: rt("resultDetails.powerPerPanel"),
           inverter: rt("resultDetails.inverterPower"),
           oversizing: rt("resultDetails.panelsVsInverter"),
+          maxAc: rt("fuse.maxAc"),
+          selfConsumedValueRate: rt("resultDetails.electricityPurchasePrice"),
+          exportValueRate: rt("resultDetails.electricitySalePrice"),
         },
         economicsRequiresPrice: rt("result.economicsRequiresPrice"),
         economicsRequiresPriceShort: rt("result.economicsRequiresPriceShort"),
@@ -358,9 +361,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               </p>
             ) : null}
             <div className="mt-2.5 py-3 text-center">
-              <p className="text-[11px] font-semibold tracking-normal text-muted-foreground uppercase">
-                {t("result.panelPowerLabel")}
-              </p>
               <p className="mt-0.5 font-display text-[44px] leading-tight font-semibold tracking-normal text-foreground tabular-nums">
                 <AnimatedNumber
                   value={result.installedKwp}
@@ -783,7 +783,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 ],
                 [t("result.gridProfileStatusLabel"), gridStatusLabel],
                 ...(formatDecimal(p.maxAcPowerKw, locale) !== formatDecimal(result.pvPowerLimitKw, locale)
-                  ? [[t("result.fuseLimit"), `${formatDecimal(p.maxAcPowerKw, locale)} kW`]]
+                  ? [[t("fuse.maxAc"), `${formatDecimal(p.maxAcPowerKw, locale)} kW`]]
                   : []),
                 [
                   t("resultDetails.pvLimit"),

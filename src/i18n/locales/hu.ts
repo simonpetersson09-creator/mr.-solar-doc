@@ -752,7 +752,7 @@ evenHelp: "Nagyjából azonos fogyasztás a nap egészében.",
     result: {
       title: "Az Ön napelemes számítása - Mr. Solar Doc",
       description:
-        "Tekintse meg a számított kWp-t, inverterméretet, DC/AC arányt, havi termelést és gazdasági értéket - és töltse le a jelentést PDF-ként.",
+        "Tekintse meg a számított kWp-t, inverterméretet, havi termelést és gazdasági értéket - és töltse le a jelentést PDF-ként.",
       ogDescription: "Napelemrendszerének kiszámított méretezése PDF-jelentéssel.",
     },
     paywall: {

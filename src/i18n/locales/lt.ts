@@ -688,7 +688,7 @@ evenHelp: "Maždaug vienodas suvartojimas visą parą.",
     result: {
       title: "Jūsų saulės energijos skaičiavimas – Mr. Solar Doc",
       description:
-        "Peržiūrėkite apskaičiuotą kWp, keitiklio dydį, nuolatinės srovės ir kintamosios srovės santykį, mėnesinę gamybą ir ekonominę vertę – ir atsisiųskite ataskaitą PDF formatu.",
+        "Peržiūrėkite apskaičiuotą kWp, keitiklio dydį, mėnesinę gamybą ir ekonominę vertę – ir atsisiųskite ataskaitą PDF formatu.",
       ogDescription: "Apskaičiuotas jūsų saulės energijos sistemos dydis su PDF ataskaita.",
     },
     paywall: {

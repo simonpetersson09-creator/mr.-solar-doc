@@ -683,7 +683,7 @@ evenHelp: "Aptuveni vienāds patēriņš visu diennakti.",
     result: {
       title: "Jūsu saules enerģijas aprēķins – Mr. Solar Doc",
       description:
-        "Skatiet aprēķināto kWp, invertora izmēru, DC/AC attiecību, mēneša ražošanu un ekonomisko vērtību – un lejupielādējiet atskaiti PDF formātā.",
+        "Skatiet aprēķināto kWp, invertora izmēru, mēneša ražošanu un ekonomisko vērtību – un lejupielādējiet atskaiti PDF formātā.",
       ogDescription: "Aprēķināta jūsu saules elektrostacijas dimensionēšana ar PDF atskaiti.",
     },
     paywall: {

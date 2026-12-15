@@ -679,7 +679,7 @@ evenHelp: "Približno enaka poraba ves dan.",
     result: {
       title: "Vaš sončni izračun – Mr. Solar Doc",
       description:
-        "Oglejte si izračunani kWp, velikost razsmernika, razmerje DC/AC, mesečno proizvodnjo in ekonomsko vrednost – ter prenesite poročilo kot PDF.",
+        "Oglejte si izračunani kWp, velikost razsmernika, mesečno proizvodnjo in ekonomsko vrednost – ter prenesite poročilo kot PDF.",
       ogDescription: "Izračunana dimenzioniranje vašega sončnega sistema s poročilom PDF.",
     },
     paywall: {

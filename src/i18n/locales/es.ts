@@ -752,7 +752,7 @@ evenHelp: "Consumo prácticamente igual durante todo el día.",
     result: {
       title: "Tu cálculo solar - Mr. Solar Doc",
       description:
-        "Consulta los kWp calculados, el tamaño del inversor, el ratio DC/AC, la producción mensual y el valor económico - y descarga el informe en PDF.",
+        "Consulta los kWp calculados, el tamaño del inversor, la producción mensual y el valor económico - y descarga el informe en PDF.",
       ogDescription: "Dimensionado calculado de tu instalación solar con informe en PDF.",
     },
     paywall: {

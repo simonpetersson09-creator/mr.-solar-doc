@@ -746,7 +746,7 @@ evenHelp: "Otprilike ista potrošnja tijekom cijelog dana.",
     result: {
       title: "Vaš solarni izračun - Mr. Solar Doc",
       description:
-        "Pogledajte izračunati kWp, veličinu invertora, DC/AC omjer, mjesečnu proizvodnju i ekonomsku vrijednost - i preuzmite izvještaj kao PDF.",
+        "Pogledajte izračunati kWp, veličinu invertora, mjesečnu proizvodnju i ekonomsku vrijednost - i preuzmite izvještaj kao PDF.",
       ogDescription: "Izračunato dimenzioniranje vašeg solarnog sustava s PDF izvještajem.",
     },
     paywall: {

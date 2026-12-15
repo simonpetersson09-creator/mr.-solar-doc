@@ -694,7 +694,7 @@ evenHelp: "Etwa gleicher Verbrauch rund um die Uhr.",
     result: {
       title: "Ihre Solarkalkulation – Mr. Solar Doc",
       description:
-        "Sehen Sie die berechnete kWp, Wechselrichtergröße, DC/AC-Verhältnis, monatliche Produktion und den wirtschaftlichen Wert – und laden Sie den Bericht als PDF herunter.",
+        "Sehen Sie die berechnete kWp, Wechselrichtergröße, monatliche Produktion und den wirtschaftlichen Wert – und laden Sie den Bericht als PDF herunter.",
       ogDescription: "Berechnete Dimensionierung Ihrer Solaranlage mit PDF-Bericht.",
     },
     paywall: {

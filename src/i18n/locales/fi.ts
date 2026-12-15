@@ -681,7 +681,7 @@ evenHelp: "Saman verran kulutusta ympäri vuorokauden.",
     result: {
       title: "Aurinkosähkölaskelmasi – Mr. Solar Doc",
       description:
-        "Näe laskettu kWp, invertterin koko, DC/AC-suhde, kuukausituotanto ja taloudellinen arvo – ja lataa raportti PDF-muodossa.",
+        "Näe laskettu kWp, invertterin koko, kuukausituotanto ja taloudellinen arvo – ja lataa raportti PDF-muodossa.",
       ogDescription: "Aurinkosähköjärjestelmäsi laskettu mitoitus PDF-raportilla.",
     },
     paywall: {

@@ -683,7 +683,7 @@ evenHelp: "Omtrent samme forbrug hele døgnet.",
     result: {
       title: "Din solcelleberegning – Mr. Solar Doc",
       description:
-        "Se beregnet kWp, inverterstørrelse, DC/AC-forhold, månedlig produktion og økonomisk værdi – og download rapporten som PDF.",
+        "Se beregnet kWp, inverterstørrelse, månedlig produktion og økonomisk værdi – og download rapporten som PDF.",
       ogDescription: "Beregnet dimensionering af dit solcelleanlæg med PDF-rapport.",
     },
     paywall: {

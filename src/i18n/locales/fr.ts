@@ -696,7 +696,7 @@ evenHelp: "Consommation à peu près identique jour et nuit.",
     result: {
       title: "Votre calcul solaire – Mr. Solar Doc",
       description:
-        "Consultez le kWp calculé, la taille de l'onduleur, le ratio DC/AC, la production mensuelle et la valeur économique – et téléchargez le rapport au format PDF.",
+        "Consultez le kWp calculé, la taille de l'onduleur, la production mensuelle et la valeur économique – et téléchargez le rapport au format PDF.",
       ogDescription: "Dimensionnement calculé de votre installation solaire avec un rapport PDF.",
     },
     paywall: {

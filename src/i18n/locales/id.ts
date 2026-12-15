@@ -734,7 +734,7 @@ evenHelp: "Konsumsi kurang lebih sama sepanjang hari.",
     result: {
       title: "Perhitungan solar Anda - Mr. Solar Doc",
       description:
-        "Lihat kWp yang dihitung, ukuran inverter, rasio DC/AC, produksi bulanan, dan nilai ekonomi - lalu unduh laporan sebagai PDF.",
+        "Lihat kWp yang dihitung, ukuran inverter, produksi bulanan, dan nilai ekonomi - lalu unduh laporan sebagai PDF.",
       ogDescription: "Perhitungan ukuran sistem solar Anda dengan laporan PDF.",
     },
     paywall: {

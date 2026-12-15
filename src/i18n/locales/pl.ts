@@ -693,7 +693,7 @@ evenHelp: "Mniej więcej takie samo zużycie przez całą dobę.",
     result: {
       title: "Twoja kalkulacja fotowoltaiczna – Mr. Solar Doc",
       description:
-        "Sprawdź obliczone kWp, rozmiar inwertera, współczynnik DC/AC, miesięczną produkcję i wartość ekonomiczną – i pobierz raport jako PDF.",
+        "Sprawdź obliczone kWp, rozmiar inwertera, miesięczną produkcję i wartość ekonomiczną – i pobierz raport jako PDF.",
       ogDescription: "Obliczone wymiarowanie Twojej instalacji fotowoltaicznej z raportem PDF.",
     },
     paywall: {

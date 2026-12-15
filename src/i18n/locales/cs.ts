@@ -682,7 +682,7 @@ evenHelp: "Přibližně stejná spotřeba po celý den.",
     result: {
       title: "Váš solární výpočet – Mr. Solar Doc",
       description:
-        "Zobrazte vypočtený kWp, velikost střídače, poměr DC/AC, měsíční výrobu a ekonomickou hodnotu – a stáhněte si zprávu jako PDF.",
+        "Zobrazte vypočtený kWp, velikost střídače, měsíční výrobu a ekonomickou hodnotu – a stáhněte si zprávu jako PDF.",
       ogDescription: "Vypočtené dimenzování vaší fotovoltaické elektrárny s PDF zprávou.",
     },
     paywall: {

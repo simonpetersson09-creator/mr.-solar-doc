@@ -752,7 +752,7 @@ evenHelp: "Consum aproximativ egal pe tot parcursul zilei.",
     result: {
       title: "Calculul tău solar - Mr. Solar Doc",
       description:
-        "Vezi kWp calculat, dimensiunea invertorului, raportul DC/AC, producția lunară și valoarea economică - și descarcă raportul ca PDF.",
+        "Vezi kWp calculat, dimensiunea invertorului, producția lunară și valoarea economică - și descarcă raportul ca PDF.",
       ogDescription: "Dimensionarea calculată a sistemului tău solar cu un raport PDF.",
     },
     paywall: {

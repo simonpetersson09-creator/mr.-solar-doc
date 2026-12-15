@@ -18,7 +18,7 @@ export const sv = {
     point1Body: "Plats, väderstreck och taklutning avgör hur mycket sol ditt tak faktiskt får.",
     point2Title: "Hittar rätt storlek för dig",
     point2Body:
-      "Din elanvändning, nätanslutning och solproduktion vägs samman för att hitta en lämplig storlek.",
+      "Din elförbrukning, nätanslutning och solproduktion vägs samman för att hitta en lämplig storlek.",
     point3Title: "Räknar fram vad den får kosta [[efter önskad återbetalningstid]]",
     point3Body:
       "Du väljer önskad återbetalningstid. Mr. Solar Doc räknar ut vilken investeringsnivå som krävs för att nå den.",
@@ -32,7 +32,7 @@ export const sv = {
     headline: "Se om solceller lönar sig för ditt hem",
     lead: "Få rätt storlek på anläggningen och vad den högst får kosta utifrån din återbetalningstid.",
     previewEyebrow: "Exempel på svar i rapporten",
-    previewMaxLabel: "Maxpris vid 8 år",
+    previewMaxLabel: "Maxinvestering vid 8 år",
     previewMaxValue: "142 000 kr",
     previewMaxSub: "Övre tak för lönsamhet",
     previewSizeLabel: "Rek. storlek",
@@ -43,7 +43,7 @@ export const sv = {
     card1Body: "Verklig solinstrålning utifrån adress och taklutning.",
     card2Title: "Rätt storlek för huset",
     card2Body: "Anpassat efter elförbrukning och huvudsäkring.",
-    card3Title: "Maxpris & sparbar PDF",
+    card3Title: "Maxinvestering & sparbar PDF",
     card3Body: "Jämför återbetalningstider innan du tar in offerter.",
     priceSummarySingle: "Full rapport {{price}}",
     priceSummaryPremium: "Premium {{price}}/år",
@@ -176,7 +176,7 @@ export const sv = {
         "Vi använder en normal uppskattad fördelning av din årsförbrukning. Du kan ändra detta senare.",
       even: {
         title: "Jämn över året",
-        description: "Ungefär samma elanvändning under hela året.",
+        description: "Ungefär samma elförbrukning under hela året.",
       },
       "winter-heavy": {
         title: "Högre på vintern",
@@ -433,18 +433,18 @@ export const sv = {
       "Beräknas utifrån huvudsäkring och nätspänning. Faktisk tillåten växelriktar- eller inmatningseffekt kan begränsas av nätägaren och lokala nätregler.",
     reason: {
       profileUnknown:
-        "Dimensioneringen är anpassad efter din elanvändning och beräknade solelproduktion.",
+        "Dimensioneringen är anpassad efter din elförbrukning och beräknade solelproduktion.",
       profileNormal:
-        "Dimensioneringen är anpassad efter din elanvändning och beräknade solelproduktion.",
+        "Dimensioneringen är anpassad efter din elförbrukning och beräknade solelproduktion.",
       profileLowSolarSeason:
-        "En stor del av din elanvändning sker när solproduktionen är lägre. Därför har anläggningen inte överdimensionerats ytterligare.",
+        "En stor del av din elförbrukning sker när solproduktionen är lägre. Därför har anläggningen inte överdimensionerats ytterligare.",
       profileHighSolarSeason:
         "Du använder relativt mycket el under årets solrika månader. Därför kan en något högre paneleffekt i förhållande till växelriktaren vara lämplig.",
       profileVeryHighSolarSeason:
-        "Din elanvändning är tydligt koncentrerad till årets solrika månader. Därför föreslås en högre paneleffekt i förhållande till växelriktaren.",
+        "Din elförbrukning är tydligt koncentrerad till årets solrika månader. Därför föreslås en högre paneleffekt i förhållande till växelriktaren.",
       gridLimit:
         "Anläggningen är begränsad av din huvudsäkring – större effekt tillåts inte av din nätanslutning.",
-      minimumSize: "Din elanvändning är låg, så vi föreslår minsta rimliga anläggning.",
+      minimumSize: "Din elförbrukning är låg, så vi föreslår minsta rimliga anläggning.",
       maximumSize: "Förslaget är begränsat till största storlek som appen dimensionerar för.",
     },
     monthlyDataNote:
@@ -470,12 +470,12 @@ export const sv = {
     summerShare: "Andel förbrukning apr–sep",
     rationale: {
       consumption:
-        "Dimensionerad för att producera ungefär lika mycket el som din årliga elanvändning.",
+        "Dimensionerad för att producera ungefär lika mycket el som din årliga elförbrukning.",
       gridLimit:
         "Anläggningen är begränsad av din huvudsäkring – större effekt tillåts inte av din nätanslutning.",
       inverterLimit:
         "Storleken är anpassad efter största lämpliga växelriktare för din anslutning.",
-      minimumSize: "Din elanvändning är låg, så vi föreslår minsta rimliga anläggning.",
+      minimumSize: "Din elförbrukning är låg, så vi föreslår minsta rimliga anläggning.",
       maximumSize: "Förslaget är begränsat till största storlek som appen dimensionerar för.",
     },
     selfConsumption: "Egenanvänd solel",
@@ -546,7 +546,7 @@ export const sv = {
     missingSelfConsumedValue:
       "Elpris saknas. Ange vad du betalar per kWh för att se värdet av egenanvänd solel.",
     missingExportValue:
-      "Ersättning för såld el saknas. Ange vad du får per exporterad kWh för att beräkna exportintäkten.",
+      "Ersättning för såld solel saknas. Ange vad du får per exporterad kWh för att beräkna exportintäkten.",
     missingInstallationCost:
       "Installationskostnad saknas. Ange din offert eller uppskattade investering.",
     economicsIncomplete: "Ofullständigt underlag",
@@ -584,7 +584,7 @@ export const sv = {
       "Förbrukningsprofilen påverkar inte egenanvändningen när du anger den manuellt.",
     selfConsumptionEstimatedLabel: "Beräknad egenanvändning",
     selfConsumptionEstimatedHelp:
-      "Uppskattad utifrån din elanvändning och anläggningens beräknade produktion. Du kan justera värdet manuellt.",
+      "Uppskattad utifrån din elförbrukning och anläggningens beräknade produktion. Du kan justera värdet manuellt.",
     selfConsumptionUserAssumption: "Ditt antagande",
     selfConsumptionAssumption:
       "Egenanvändningen är ett antagande baserat på vald andel och kan justeras manuellt.",
@@ -592,9 +592,9 @@ export const sv = {
       "Faktisk egenanvändning beror på när elen produceras och när hushållet använder el.",
     selfConsumptionEstimatedDeviationNote: "Din manuella egenanvändning överstiger överlappet i den uppskattade månadsprofilen. Detta är en upplysning, inte en månadsbegränsning. Årsgränserna gäller fortfarande.",
     monthlyOriginEstimatedNote: "Månaderna är helt eller delvis uppskattade, eller har osäkert ursprung. De behandlas inte som en fullständig serie egna månadsvärden.",
-    selfConsumptionAnnualAndEstimatedNote: "Egenanvändningen har begränsats eftersom den beräknade mängden annars skulle överstiga din totala elanvändning. Effektiv egenanvändningsgrad: {{effective}} %. Din manuella egenanvändning överstiger överlappet i den uppskattade månadsprofilen. Detta är en upplysning, inte en månadsbegränsning. Årsgränserna gäller fortfarande.",
+    selfConsumptionAnnualAndEstimatedNote: "Egenanvändningen har begränsats eftersom den beräknade mängden annars skulle överstiga din totala elförbrukning. Effektiv egenanvändningsgrad: {{effective}} %. Din manuella egenanvändning överstiger överlappet i den uppskattade månadsprofilen. Detta är en upplysning, inte en månadsbegränsning. Årsgränserna gäller fortfarande.",
     selfConsumptionCappedNote:
-      "Egenanvändningen har begränsats eftersom den beräknade mängden annars skulle överstiga din totala elanvändning. Effektiv egenanvändningsgrad: {{effective}} %.",
+      "Egenanvändningen har begränsats eftersom den beräknade mängden annars skulle överstiga din totala elförbrukning. Effektiv egenanvändningsgrad: {{effective}} %.",
     selfConsumptionCappedMonthlyNote:
       "Egenanvändningen har begränsats till {{effective}} % (du valde {{requested}} %), eftersom produktionen vissa månader överstiger din förbrukning den månaden. Överskottet kan inte flyttas till en annan månad utan batteri.",
     selfConsumptionCappedMonthlyModelledNote:
@@ -608,7 +608,7 @@ export const sv = {
     minimumSizeNote:
       "Anläggningen har dimensionerats upp till minsta rimliga storlek, eftersom de minsta växelriktarna på marknaden sätter en nedre gräns.",
     consumptionTooLowNote:
-      "Den angivna elanvändningen är mycket låg, så resultatet ska ses som vägledande.",
+      "Den angivna elförbrukningen är mycket låg, så resultatet ska ses som vägledande.",
     priceLabel: "Antaget framtida elpris ({{currency}}/kWh)",
     downloadPdf: "Ladda ner rapport som PDF",
     generatingPdf: "Skapar rapport…",
@@ -747,7 +747,7 @@ export const sv = {
     result: {
       title: "Din solelberäkning – Mr. Solar Doc",
       description:
-        "Se beräknad kWp, växelriktarstorlek, DC/AC-ratio, månadsproduktion och ekonomiskt värde – och ladda ner rapporten som PDF.",
+        "Se beräknad kWp, växelriktarstorlek, månadsproduktion och ekonomiskt värde – och ladda ner rapporten som PDF.",
       ogDescription: "Beräknad dimensionering av din solcellsanläggning med PDF-rapport.",
     },
     paywall: {
@@ -789,11 +789,11 @@ export const sv = {
         "Beräknat med {{degradation}} % årlig produktionsdegradering och oförändrade elvärden.",
       solarShareTitle: "Din solel",
       selfConsumptionRate: "Egenanvändningsgrad (andel av solelproduktionen)",
-      selfSufficiencyRate: "Självförsörjningsgrad (andel av elanvändningen)",
+      selfSufficiencyRate: "Självförsörjningsgrad (andel av elförbrukningen)",
       selfConsumptionRateNote:
         "Egenanvändningsgrad visar hur stor del av den producerade solelen som används direkt i fastigheten.",
       selfSufficiencyRateNote:
-        "Självförsörjningsgrad visar hur stor del av fastighetens totala elanvändning som täcks direkt av solel.",
+        "Självförsörjningsgrad visar hur stor del av fastighetens totala elförbrukning som täcks direkt av solel.",
       selfConsumptionShare: "Egenanvändning",
       "selfConsumptionSource_standard-assumption": "standardantagande",
       "selfConsumptionSource_user-override": "angivet av dig",
@@ -805,14 +805,14 @@ export const sv = {
         "Elvärdena är beräkningsantaganden. Faktiskt värde på egenanvänd och såld solel beror på elavtal, avgifter, skatter, regler och marknadsförhållanden.",
       "valueSource_standard-value": "Schablonvärde",
       "valueSource_user-override": "Angivet av dig",
-      priceChange: "Elprisförändring",
+      priceChange: "Elprisutveckling",
       calculationPeriod: "Kalkylperiod",
       priceChangeNoteFlat:
         "Kalkylen räknar med oförändrade värden för egenanvänd och såld solel under hela perioden. Vi lägger alltså inte in någon antagen prisökning, eftersom framtida elpriser inte går att förutsäga. Blir elpriset högre än i dag blir värdet högre än i rapporten, blir det lägre blir värdet lägre.",
       priceChangeNoteTrend:
         "Kalkylen räknar med att värdet på egenanvänd och såld solel förändras med {{priceChange}} % per år under hela perioden. Det är ett antagande, eftersom framtida elpriser inte går att förutsäga. Blir utvecklingen en annan blir det ekonomiska utfallet högre eller lägre än i rapporten.",
       priceChangeNote:
-        "Elprisförändring {{priceChange}} % per år betyder att kalkylen räknar med oförändrade värden för egenanvänd och såld solel under hela perioden. Vi lägger alltså inte in någon antagen prisökning, eftersom framtida elpriser inte går att förutsäga. Blir elpriset högre än i dag blir värdet högre än i rapporten, blir det lägre blir värdet lägre.",
+        "Elprisutveckling {{priceChange}} % per år betyder att kalkylen räknar med oförändrade värden för egenanvänd och såld solel under hela perioden. Vi lägger alltså inte in någon antagen prisökning, eftersom framtida elpriser inte går att förutsäga. Blir elpriset högre än i dag blir värdet högre än i rapporten, blir det lägre blir värdet lägre.",
       calculationPeriodNote:
         "Kalkylperiod {{years}} år är den tid beräkningen sträcker sig över och motsvarar en normal teknisk livslängd för en solcellsanläggning. Alla långsiktiga belopp i rapporten är summan av år 1 till år {{years}}, där produktionen minskar med {{degradation}} % per år.",
       lifetimeTitle: "{{years}}-årig utveckling",
@@ -828,7 +828,7 @@ export const sv = {
       reportId: "Rapport-ID",
       uncertaintyTitle: "Vad kan påverka utfallet?",
       uncertaintyText:
-        "Faktisk solelproduktion och ekonomiskt utfall kan avvika från beräkningen. Resultatet påverkas bland annat av vädervariationer, skuggning, panelernas orientering och lutning, faktisk elanvändning och när den sker, elpriser, ersättning för såld el samt anläggningens prestanda över tid.",
+        "Faktisk solelproduktion och ekonomiskt utfall kan avvika från beräkningen. Resultatet påverkas bland annat av vädervariationer, skuggning, panelernas orientering och lutning, faktisk elförbrukning och när den sker, elpriser, ersättning för såld el samt anläggningens prestanda över tid.",
       panelPower: "Paneleffekt",
       summaryMethodFlat:
         "Beräknat med {{degradation}} % årlig produktionsdegradering och oförändrade värden för egenanvänd och såld solel.",
@@ -847,7 +847,7 @@ export const sv = {
       annualValue: "Ekonomiskt värde år 1",
       savings30: "Ackumulerat ekonomiskt värde över {{years}} år",
       savings30Method:
-        "Kalkylperiod: {{years}} år. Produktionsdegradering: {{degradation}} %/år. Elprisförändring: {{priceChange}} %/år.",
+        "Kalkylperiod: {{years}} år. Produktionsdegradering: {{degradation}} %/år. Elprisutveckling: {{priceChange}} %/år.",
       savings30Note:
         "Det långsiktiga ekonomiska värdet beräknas år för år med {{degradation}} % årlig produktionsdegradering. Kalkylen antar oförändrade värden för egenanvänd och såld solel.",
       degradation: "Produktionsdegradering",
@@ -861,7 +861,7 @@ export const sv = {
       balanceDiff: "Skillnad",
       balanceRatio: "Produktion / förbrukning",
       balanceNote:
-        "Årsproduktionen motsvarar cirka {{percent}} % av din årsförbrukning. Det betyder inte att all producerad el kan användas direkt i fastigheten, eftersom produktion och elanvändning sker vid olika tidpunkter.",
+        "Årsproduktionen motsvarar cirka {{percent}} % av din årsförbrukning. Det betyder inte att all producerad el kan användas direkt i fastigheten, eftersom produktion och elförbrukning sker vid olika tidpunkter.",
       perYearShort: "per år",
       paybackTime: "Vald återbetalningstid",
       address: "Adress",
@@ -918,7 +918,7 @@ export const sv = {
     summary: "Sammanfattning",
     sizing: "Beräknad dimensionering",
     production: "Produktion",
-    consumption: "Elanvändning",
+    consumption: "Elförbrukning",
     economics: "Beräknat ekonomiskt värde",
     chartProduction: "Solelproduktion",
     chartConsumption: "Förbrukning",

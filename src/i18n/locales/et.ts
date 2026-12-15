@@ -685,7 +685,7 @@ evenHelp: "Umbes sama tarbimine ööpäev läbi.",
     result: {
       title: "Teie päikesepaneelide kalkulatsioon – Mr. Solar Doc",
       description:
-        "Vaadake arvutatud kWp, inverteri suurust, DC/AC suhet, kuutoodangut ja majanduslikku väärtust – ning laadige aruanne PDF-ina alla.",
+        "Vaadake arvutatud kWp, inverteri suurust, kuutoodangut ja majanduslikku väärtust – ning laadige aruanne PDF-ina alla.",
       ogDescription: "Teie päikesesüsteemi arvutatud dimensionering koos PDF-aruandega.",
     },
     paywall: {

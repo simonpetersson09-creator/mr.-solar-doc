@@ -689,7 +689,7 @@ evenHelp: "Consumo più o meno uguale nell’arco delle 24 ore.",
     result: {
       title: "Il tuo calcolo solare – Mr. Solar Doc",
       description:
-        "Visualizza kWp calcolati, dimensioni dell'inverter, rapporto CC/CA, produzione mensile e valore economico – e scarica il rapporto in PDF.",
+        "Visualizza kWp calcolati, dimensioni dell'inverter, produzione mensile e valore economico – e scarica il rapporto in PDF.",
       ogDescription: "Dimensionamento calcolato del tuo impianto fotovoltaico con un rapporto PDF.",
     },
     paywall: {
