@@ -684,7 +684,9 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             />
           </Button>
           {showDetails ? (
-            <dl className="divide-y divide-border border-t border-border text-sm">
+            <div className="border-t border-border">
+              <h3 className="border-y border-border bg-muted/50 px-3.5 py-2 text-[11px] font-semibold text-muted-foreground">{t("steps.roof")}</h3>
+              <dl className="divide-y divide-border text-sm">
               {[
                 {
                   label: t("report.fields.orientation"),
@@ -715,13 +717,37 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   </dd>
                 </div>
               ))}
+                <div className="flex justify-between gap-4 px-3.5 py-2.5">
+                  <dt className="text-muted-foreground">{t("result.specificYield")}</dt>
+                  <dd className="text-right font-medium text-foreground">{formatNumber(result.resource.annualKwhPerKwp, locale)} {t("units.kwhPerKwp")}</dd>
+                </div>
+              </dl>
               {[
+                { title: t("result.groupSystem"), rows: [
                 [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
                 [t("resultDetails.solarPanelCount"), formatNumber(result.panelCount, locale)],
                 [t("report.fields.panelPower"), `${formatNumber(result.panelPowerKwp * 1000, locale)} Wp`],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
+                ] },
+                { title: t("steps.consumption"), rows: [
+                [
+                  t("result.annualConsumption"),
+                  `${formatNumber(p.annualConsumptionKwh, locale)} kWh`,
+                ],
+                [
+                  t("result.consumptionSourceLabel"),
+                  t(`result.consumptionSource.${result.consumption.inputType ?? "annual-only"}`),
+                ],
+                ...(result.consumption.shape
+                  ? [
+                      [
+                        t("result.consumptionShapeLabel"),
+                        t(`result.consumptionShape.${result.consumption.shape}`),
+                      ] as [string, string],
+                    ]
+                  : []),
                 ...(result.consumptionProfile.hasMonthlyData
                   ? [
                       [
@@ -730,6 +756,8 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                       ] as [string, string],
                     ]
                   : []),
+                ] },
+                { title: t("fuse.grid.section"), rows: [
                 [
                   t(connectionLabelKey(result.connection)),
                   formatConnectionCapacity(result.connection, locale) ??
@@ -749,6 +777,8 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
                 ],
                 [t("result.bindingLimitLabel"), bindingLimitLabel],
+                ] },
+                { title: t("result.groupEconomy"), rows: [
                 [
                   t("resultDetails.electricityPurchasePrice"),
                   selfConsumedMissing
@@ -762,26 +792,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                     : `${formatCurrencyPrecise(result.economics.exportValuePerKwh, locale, currency)}/kWh`,
                 ],
                 [
-                  t("result.specificYield"),
-                  `${formatNumber(result.resource.annualKwhPerKwp, locale)} ${t("units.kwhPerKwp")}`,
-                ],
-                [
-                  t("result.annualConsumption"),
-                  `${formatNumber(p.annualConsumptionKwh, locale)} kWh`,
-                ],
-                [
-                  t("result.consumptionSourceLabel"),
-                  t(`result.consumptionSource.${result.consumption.inputType ?? "annual-only"}`),
-                ],
-                ...(result.consumption.shape
-                  ? [
-                      [
-                        t("result.consumptionShapeLabel"),
-                        t(`result.consumptionShape.${result.consumption.shape}`),
-                      ] as [string, string],
-                    ]
-                  : []),
-                [
                   t("result.priceScenarioAssumption"),
                   `${result.lifetime.annualPriceChangeRate >= 0 ? "+" : ""}${formatDecimal(result.lifetime.annualPriceChangeRate * 100, locale, 1)} %${t("common.perYear")}`,
                 ],
@@ -789,14 +799,24 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   t("result.degradationAssumption"),
                   `−${formatDecimal(result.lifetime.annualDegradationRate * 100, locale, 1)} %${t("common.perYear")} · ${t("units.years", { count: result.lifetime.periodYears })}`,
                 ],
+                ] },
+                { title: t("report.assumptions"), rows: [
                 [t("result.dataSource"), result.resource.dataSource],
                 [t("result.calculatedAt"), formatDate(result.calculatedAt, locale)],
                 [t("result.currency"), `${currency} · ${market.countryCode}`],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 px-3.5 py-2.5">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="text-right font-medium text-foreground">{value}</dd>
-                </div>
+                ] },
+              ].map(({ title, rows }) => (
+                <section key={title}>
+                  <h3 className="border-y border-border bg-muted/50 px-3.5 py-2 text-[11px] font-semibold text-muted-foreground">{title}</h3>
+                  <dl className="divide-y divide-border text-sm">
+                    {rows.map(([label, value]) => (
+                      <div key={label} className="flex justify-between gap-4 px-3.5 py-2.5">
+                        <dt className="text-muted-foreground">{label}</dt>
+                        <dd className="text-right font-medium text-foreground">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
               ))}
               <div className="flex items-start gap-2 px-3.5 py-2.5 text-xs text-muted-foreground">
                 <Info className="mt-0.5 size-3.5 shrink-0" />
@@ -814,7 +834,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
                 {t("result.inverterSizingNote")}
               </div>
-            </dl>
+            </div>
           ) : null}
         </div>
 
