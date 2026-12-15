@@ -1201,6 +1201,15 @@ export function generateReportBlob(options: ReportOptions): Blob {
               value: `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
               origin: "calculated" as ValueOrigin,
             },
+            ...(labels.bindingLimitLabel
+              ? [
+                  {
+                    label: labels.bindingLimitLabel,
+                    value: labels.bindingLimitValue ?? "",
+                    origin: "calculated" as ValueOrigin,
+                  },
+                ]
+              : []),
           ]
         : []),
       {
@@ -1219,14 +1228,38 @@ export function generateReportBlob(options: ReportOptions): Blob {
             : "-",
         origin: result.resource.tiltAssumed ? "assumed" : "user",
       },
-      {
-        label: f.coordinates,
-        value: `${coordinate(result.location.latitude)}° ${result.location.latitude < 0 ? "S" : "N"}, ${coordinate(result.location.longitude)}° ${result.location.longitude < 0 ? "W" : "E"}`,
-        origin: "user",
-      },
     ],
-    labels.origin,
   );
+
+  // The method note must describe the user's actual grid profile, never a
+  // fixed 400 V three-phase assumption — and the fuse formula only applies to
+  // ampere markets. Contracted kVA/kW is a total that is used directly.
+  const noteKind = gridMethodNoteKind({
+    inputType: result.connection?.type ?? null,
+    serviceType: result.grid.serviceType,
+    voltageV: result.grid.voltageV,
+  });
+  const gridNote =
+    noteKind === "contracted"
+      ? (f["gridMethodNoteContracted"] ?? "")
+      : noteKind === "default"
+        ? (f["gridMethodNote"] ?? "")
+        : (f["gridMethodNoteDynamic"] ?? f["gridMethodNote"] ?? "")
+            .replaceAll("{{voltage}}", formatNumber(result.grid.voltageV, locale))
+            .replaceAll("{{phases}}", String(result.grid.phases))
+            .replaceAll(
+              "{{factor}}",
+              formatDecimal(gridAcDisplayFactor(result.grid.serviceType), locale, 2),
+            );
+
+  report.paragraph(gridNote);
+  // Explanations that belong to the limits above, stated once in the report.
+  if (labels.limitReason) report.paragraph(labels.limitReason);
+  if (labels.simplifiedProcessNote) report.paragraph(labels.simplifiedProcessNote);
+  if (labels.panelAssumptionLines?.length) {
+    if (labels.panelAssumptionTitle) report.subheading(labels.panelAssumptionTitle);
+    for (const line of labels.panelAssumptionLines) report.paragraph(line);
+  }
 
   // Page 3 starts with production.
   report.pageBreak();
@@ -1246,7 +1279,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
       },
       { label: f.dataSource, value: result.resource.dataSource, origin: "external" },
     ],
-    labels.origin,
   );
   report.paragraph(f["specificYieldNote"] ?? "");
 
@@ -1273,7 +1305,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
       origin: "user",
     });
   }
-  report.rows(consumptionRows, labels.origin);
+  report.rows(consumptionRows);
 
   // "Your solar electricity": self-consumption rate vs self-sufficiency rate.
   // Both come straight from the calculation result and are never mixed up.
@@ -1310,7 +1342,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
       },
 
     ],
-    labels.origin,
   );
   report.paragraph(
     `${f["selfConsumptionRateNote"] ?? ""} ${f["selfSufficiencyRateNote"] ?? ""}`,
@@ -1511,7 +1542,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
         origin: "calculated",
       },
     ],
-    labels.origin,
   );
 
   report.rows(
@@ -1527,7 +1557,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
         origin: "calculated",
       },
     ],
-    labels.origin,
   );
   if (result.investment.quotePrice != null) {
     report.rows(
@@ -1546,7 +1575,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
           origin: "calculated",
         },
       ],
-      labels.origin,
     );
   }
   // Payback scenarios are presented as cards on page 1, not repeated here.
@@ -1562,40 +1590,9 @@ export function generateReportBlob(options: ReportOptions): Blob {
   const selfConsumptionSourceLabel =
     f[`selfConsumptionSource_${result.selfConsumptionSource}`] ?? "";
 
-  // Grouped so a reader can tell production, economics and technical
-  // assumptions apart instead of scanning one long list.
-  if (labels.pvLimitLabel && labels.bindingLimitLabel) {
-    report.rows(
-      [
-        {
-          label: labels.pvLimitLabel,
-          value: `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
-          origin: "calculated" as const,
-        },
-        {
-          label: labels.bindingLimitLabel,
-          value: labels.bindingLimitValue ?? "",
-          origin: "calculated" as const,
-        },
-      ],
-      labels.origin,
-    );
-    if (labels.limitReason) report.paragraph(labels.limitReason);
-    if (labels.simplifiedProcessNote) report.paragraph(labels.simplifiedProcessNote);
-    if (labels.panelAssumptionLines?.length) {
-      if (labels.panelAssumptionTitle) report.subheading(labels.panelAssumptionTitle);
-      for (const line of labels.panelAssumptionLines) report.paragraph(line);
-    }
-  }
   report.subheading(f["assumptionsProduction"] ?? "");
   report.rows(
     [
-      {
-        label: f.specificYield,
-        value: `${formatNumber(result.resource.annualKwhPerKwp, locale)} kWh/kWp`,
-        origin: "external",
-      },
-      { label: f.dataSource, value: result.resource.dataSource, origin: "external" },
       {
         label: f["degradation"] ?? "",
         value: `${formatDecimal(result.lifetime.annualDegradationRate * 100, locale, 1)} % ${f["perYearShort"] ?? ""}`,
@@ -1648,7 +1645,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
   if (labels.selfConsumptionCappedNote) {
     report.paragraph(labels.selfConsumptionCappedNote);
   }
-  report.paragraph(f["priceMethodNote"] ?? "");
 
   report.paragraph(
     (priceChangeIsFlat
@@ -1660,42 +1656,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
     ),
   );
 
-  report.subheading(f["assumptionsTechnical"] ?? "");
-  report.rows(
-    [
-      {
-        label: f["gridConnection"] ?? "",
-        value: (f["gridConnectionValue"] ?? "{{voltage}} V, {{phases}}")
-          .replace("{{voltage}}", formatNumber(result.grid.voltageV, locale))
-          .replace("{{phases}}", String(result.grid.phases)),
-        origin: "assumed",
-      },
-      ...fuseLimitRows,
-    ],
-    labels.origin,
-  );
-  // The method note must describe the user's actual grid profile, never a
-  // fixed 400 V three-phase assumption — and the fuse formula only applies to
-  // ampere markets. Contracted kVA/kW is a total that is used directly.
-  const noteKind = gridMethodNoteKind({
-    inputType: result.connection?.type ?? null,
-    serviceType: result.grid.serviceType,
-    voltageV: result.grid.voltageV,
-  });
-  const gridNote =
-    noteKind === "contracted"
-      ? (f["gridMethodNoteContracted"] ?? "")
-      : noteKind === "default"
-        ? (f["gridMethodNote"] ?? "")
-        : (f["gridMethodNoteDynamic"] ?? f["gridMethodNote"] ?? "")
-            .replaceAll("{{voltage}}", formatNumber(result.grid.voltageV, locale))
-            .replaceAll("{{phases}}", String(result.grid.phases))
-            .replaceAll(
-              "{{factor}}",
-              formatDecimal(gridAcDisplayFactor(result.grid.serviceType), locale, 2),
-            );
-
-  report.paragraph(gridNote);
   report.noteBox(
     f["uncertaintyTitle"] ?? "",
     `${f["uncertaintyText"] ?? ""} ${labels.disclaimer}`,
