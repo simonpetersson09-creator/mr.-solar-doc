@@ -4,7 +4,7 @@ import { panelAssumptionLines } from "@/lib/panel-assumption";
 import { defaultCompassAzimuthForLatitude } from "@/lib/geo/hemisphere";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ChevronDown, CircleAlert, Download, Loader2, Sun, Zap } from "lucide-react";
+import { ArrowLeft, ChevronDown, CircleAlert, Download, FileText, Loader2, Sun, Zap } from "lucide-react";
 import i18nInstance from "@/i18n";
 import { Button } from "@/components/ui/button";
 
@@ -30,7 +30,7 @@ import {
   reportLocale,
   type ReportLabels,
 } from "@/services/solar-report-service";
-import { haptic } from "@/services/native-service";
+import { haptic, isNativePlatform } from "@/services/native-service";
 import { selfConsumptionCapNoteKey } from "@/lib/self-consumption-cap-note";
 
 
@@ -895,7 +895,11 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               </>
             ) : (
               <>
-                <Download className="size-4" /> {t("result.downloadPdf")}
+                {isNativePlatform() ? (
+                  <><FileText className="size-4" /> {t("resultDetails.openReport")}</>
+                ) : (
+                  <><Download className="size-4" /> {t("result.downloadPdf")}</>
+                )}
               </>
             )}
           </Button>
