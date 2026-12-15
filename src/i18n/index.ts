@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { step5Translations } from "./step5";
 import { resultDetailsTranslations } from "./result-details";
 import { sensitivityTranslations } from "./sensitivity";
+import { reportExtrasTranslations } from "./report-extras";
 import { paywallDesignTranslations } from "./paywall-design";
 import { inverterChoiceTranslations } from "./inverter-choice";
 import { hourlyTranslations } from "./hourly";
@@ -121,6 +122,10 @@ if (!i18n.isInitialized) {
 
 for (const [language, step5] of Object.entries(step5Translations)) {
   i18n.addResourceBundle(language, "translation", { step5 }, true, true);
+}
+
+for (const [language, reportExtras] of Object.entries(reportExtrasTranslations)) {
+  i18n.addResourceBundle(language, "translation", { reportExtras }, true, true);
 }
 
 for (const [language, sensitivity] of Object.entries(sensitivityTranslations)) {

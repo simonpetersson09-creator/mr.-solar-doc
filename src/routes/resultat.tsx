@@ -233,6 +233,10 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
           ReportLabels["sensitivity"]
         >,
         azimuthHint: rt("resultDetails.azimuth"),
+        solarPanelCountLabel: rt("resultDetails.solarPanelCount"),
+        extras: rt("reportExtras", { returnObjects: true }) as NonNullable<
+          ReportLabels["extras"]
+        >,
         faqTitle: rt("report.faqTitle"),
         faqItems: rt("report.faqItems", { returnObjects: true }) as ReportLabels["faqItems"],
       };

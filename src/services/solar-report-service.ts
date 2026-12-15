@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import { inverterChoiceText } from "@/i18n/inverter-choice";
 import type { SensitivityCopy } from "@/i18n/sensitivity";
+import type { ReportExtrasCopy } from "@/i18n/report-extras";
 import type { SensitivityRow } from "@/lib/calc/sensitivity";
 import type { CalculationResult, ValueOrigin } from "@/lib/calc/types";
 import {
@@ -129,6 +130,10 @@ origin: Record<ValueOrigin, string>;
   panelAssumptionLines?: string[];
   /** Copy for the sensitivity analysis page (paid report only). */
   sensitivity?: SensitivityCopy;
+  /** Front-page conclusion and checklist group headings. */
+  extras?: ReportExtrasCopy;
+  /** Label for the number of solar panels. */
+  solarPanelCountLabel?: string;
   /** Explains the compass value, e.g. "Azimuth (180° = south)". */
   azimuthHint?: string;
   /** Heading for the installer checklist page. */
@@ -463,15 +468,35 @@ class ReportDocument {
     this.y += 6;
   }
 
-  highlights(items: Array<{ label: string; value: string }>) {
+  /** One-sentence conclusion in plain words, directly under a section title. */
+  lead(text: string) {
+    if (!text.trim()) return;
+    this.useFont("bold");
+    this.doc.setFontSize(11);
+    this.doc.setTextColor(...INK);
+    const lines = this.doc.splitTextToSize(text, PAGE.width - PAGE.margin * 2) as string[];
+    this.ensureSpace(lines.length * 5.4 + 6);
+    this.doc.text(lines, PAGE.margin, this.y + 1);
+    this.y += lines.length * 5.4 + 5;
+  }
+
+  /**
+   * Key-figure cards. "accent" (brand yellow) is reserved for the headline
+   * figures; "light" cards stay neutral and only an `accent` item is yellow.
+   */
+  highlights(
+    items: Array<{ label: string; value: string; accent?: boolean }>,
+    tone: "accent" | "light" = "accent",
+  ) {
     const width = (PAGE.width - PAGE.margin * 2 - 8) / items.length;
     this.ensureSpace(30);
     items.forEach((item, index) => {
       // Key figures sit on brand yellow with black text — the same treatment
       // as the highlight cards in the app.
       const x = PAGE.margin + index * (width + 4);
-      this.doc.setFillColor(...ACCENT);
-      this.doc.setDrawColor(...ACCENT_DEEP);
+      const yellow = tone === "accent" || item.accent === true;
+      this.doc.setFillColor(...(yellow ? ACCENT : CREAM));
+      this.doc.setDrawColor(...(yellow ? ACCENT_DEEP : LINE));
       this.doc.setLineWidth(0.2);
       this.doc.roundedRect(x, this.y, width, 24, 2.5, 2.5, "FD");
       this.doc.setFontSize(8);
@@ -682,26 +707,43 @@ this.y += height + 6;
   }
 
   /** Installer checklist: drawn checkboxes plus wrapped text, one item per row. */
-  checklist(title: string, items: string[]) {
+  checklist(title: string, groups: Array<{ title: string; items: string[] }>) {
     this.sectionTitle(title);
     const width = PAGE.width - PAGE.margin * 2;
-    const boxSize = 3.6;
-    const textX = PAGE.margin + boxSize + 4;
-    const textWidth = width - boxSize - 6;
+    const boxSize = 4;
+    const textX = PAGE.margin + boxSize + 5;
+    const textWidth = width - boxSize - 7;
+    groups.forEach((group) => {
+      if (group.title.trim()) {
+        this.ensureSpace(22);
+        this.y += 2;
+        this.doc.setFillColor(...ACCENT);
+        this.doc.roundedRect(PAGE.margin, this.y - 4.4, width, 7, 1.2, 1.2, "F");
+        this.useFont("bold");
+        this.doc.setFontSize(9.5);
+        this.doc.setTextColor(...INK);
+        this.doc.text(group.title, PAGE.margin + 3, this.y + 0.4);
+        this.y += 9;
+      }
+      this.checklistItems(group.items, boxSize, textX, textWidth);
+      this.y += 4;
+    });
+  }
+
+  private checklistItems(items: string[], boxSize: number, textX: number, textWidth: number) {
     items.forEach((item) => {
       this.useFont("normal");
       this.doc.setFontSize(9);
       const lines = this.doc.splitTextToSize(item, textWidth) as string[];
-      const height = lines.length * 4.6 + 4;
+      const height = lines.length * 4.6 + 4.5;
       this.ensureSpace(height + 2);
-      this.doc.setDrawColor(...ACCENT_DEEP);
+      this.doc.setDrawColor(...PRIMARY);
       this.doc.setLineWidth(0.35);
-      this.doc.rect(PAGE.margin + 1, this.y - 3.2, boxSize, boxSize, "D");
+      this.doc.roundedRect(PAGE.margin + 1, this.y - 3.3, boxSize, boxSize, 0.7, 0.7, "D");
       this.doc.setTextColor(...INK);
       this.doc.text(lines, textX, this.y);
       this.y += height;
     });
-    this.y += 2;
   }
 
   /** FAQ page: question in bold primary, answer in muted, on cream blocks. */
@@ -1046,9 +1088,17 @@ export function generateReportBlob(options: ReportOptions): Blob {
 
   // Executive summary: the four figures a homeowner actually decides on.
   report.sectionTitle(labels.summary);
+  if (labels.extras && !economicsIncomplete) {
+    report.lead(
+      labels.extras.conclusion
+        .replace("{{kwp}}", `${formatDecimal(result.installedKwp, locale)} kWp`)
+        .replace("{{amount}}", money(result.investment.maxInvestmentRounded))
+        .replace("{{years}}", formatNumber(result.investment.acceptedPaybackYears, locale)),
+    );
+  }
   report.highlights([
     {
-      label: f["panelPower"] ?? f.installedDc,
+      label: f.installedDc,
       value: `${formatDecimal(result.installedKwp, locale)} kWp (${result.panelCount} ${f["panelsUnit"]})`,
     },
     {
@@ -1106,7 +1156,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
       label: f["balanceRatio"] ?? "",
       value: `${formatNumber(ratioPercent, locale)} %`,
     },
-  ]);
+  ], "light");
   report.paragraph(
     (f["balanceNote"] ?? "").replace("{{percent}}", formatNumber(ratioPercent, locale)),
   );
@@ -1122,7 +1172,9 @@ export function generateReportBlob(options: ReportOptions): Blob {
           scenario.selected ? ` \u00b7 ${f["paybackScenarioSelected"] ?? ""}` : ""
         }`,
         value: money(scenario.maxInvestmentRounded),
+        accent: scenario.selected,
       })),
+      "light",
     );
     report.paragraph(f["paybackScenariosHelp"] ?? "");
   }
@@ -1150,9 +1202,27 @@ export function generateReportBlob(options: ReportOptions): Blob {
     [
       {
         label: f.installedDc,
-        value: `${formatDecimal(result.installedKwp, locale)} kWp (${result.panelCount} ${f["panelsUnit"]})`,
+        value: `${formatDecimal(result.installedKwp, locale)} kWp`,
         origin: "calculated",
       },
+      ...(labels.solarPanelCountLabel
+        ? [
+            {
+              label: labels.solarPanelCountLabel,
+              value: formatNumber(result.panelCount, locale),
+              origin: "calculated" as ValueOrigin,
+            },
+          ]
+        : []),
+      ...(f["panelPower"]
+        ? [
+            {
+              label: f["panelPower"],
+              value: `${formatNumber(result.panelPowerKwp * 1000, locale)} Wp`,
+              origin: "assumed" as ValueOrigin,
+            },
+          ]
+        : []),
       {
         label: f.inverter,
         value: formatInverterPower(result, locale),
@@ -1261,8 +1331,8 @@ export function generateReportBlob(options: ReportOptions): Blob {
     for (const line of labels.panelAssumptionLines) report.paragraph(line);
   }
 
-  // Page 3 starts with production.
-  report.pageBreak();
+  // Production continues on the sizing page; the rows and the chart fit below.
+  report.softBreak(110);
 
   report.sectionTitle(labels.production);
   report.rows(
@@ -1290,7 +1360,9 @@ export function generateReportBlob(options: ReportOptions): Blob {
     { production: labels.chartProduction, consumption: labels.chartConsumption },
   );
 
-  report.sectionTitle(labels.consumption);
+  // Page 3: how the electricity is used, what it is worth and on which
+  // assumptions — one continuous story before the long-term pages.
+  report.pageBreak();
   const consumptionRows: Row[] = [
     {
       label: f.annualConsumption,
@@ -1305,7 +1377,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
       origin: "user",
     });
   }
-  report.rows(consumptionRows);
 
   // "Your solar electricity": self-consumption rate vs self-sufficiency rate.
   // Both come straight from the calculation result and are never mixed up.
@@ -1318,6 +1389,8 @@ export function generateReportBlob(options: ReportOptions): Blob {
   report.sectionTitle(f["solarShareTitle"] ?? f.selfConsumption);
   report.rows(
     [
+      // The household's own use opens the section it is compared against.
+      ...consumptionRows,
       {
         label: f["selfConsumptionRate"] ?? f.selfConsumption,
         value: `${formatNumber(result.presentation.selfConsumptionPercent, locale)} %`,
@@ -1345,6 +1418,142 @@ export function generateReportBlob(options: ReportOptions): Blob {
   );
   report.paragraph(
     `${f["selfConsumptionRateNote"] ?? ""} ${f["selfSufficiencyRateNote"] ?? ""}`,
+  );
+
+
+
+  report.softBreak(80);
+  report.sectionTitle(labels.economics);
+  report.rows(
+    [
+      {
+        label: f["selfConsumptionValue"] ?? f.selfConsumption,
+        value: money(result.presentation.selfConsumptionValue),
+        origin: "calculated",
+      },
+      {
+        label: f["exportValue"] ?? f.exported,
+        value: money(result.presentation.exportValue),
+        origin: "calculated",
+      },
+      {
+        label: f["totalAnnualBenefit"] ?? f.economicValue,
+        value: money(result.presentation.annualSavings),
+        origin: "calculated",
+      },
+    ],
+  );
+
+  report.rows(
+    [
+      {
+        label: f["acceptedPayback"] ?? "",
+        value: `${formatNumber(result.investment.acceptedPaybackYears, locale)} ${f["yearsUnit"] ?? ""}`,
+        origin: "user",
+      },
+      {
+        label: f["maxInvestment"] ?? "",
+        value: money(result.investment.maxInvestmentRounded),
+        origin: "calculated",
+      },
+    ],
+  );
+  if (result.investment.quotePrice != null) {
+    report.rows(
+      [
+        {
+          label: f["quotePrice"] ?? "",
+          value: formatCurrency(result.investment.quotePrice, locale, currency),
+          origin: "user",
+        },
+        {
+          label: f["quotePayback"] ?? "",
+          value:
+            result.investment.quotePaybackYears != null
+              ? `${formatDecimal(result.investment.quotePaybackYears, locale, 1)} ${f["yearsUnit"] ?? ""}`
+              : "-",
+          origin: "calculated",
+        },
+      ],
+    );
+  }
+  // Payback scenarios are presented as cards on page 1, not repeated here.
+
+
+  report.paragraph(f["investmentNote"] ?? "");
+  if (result.investment.quotePrice != null) report.paragraph(labels.quoteNote);
+  report.softBreak(60);
+  report.sectionTitle(f["keyAssumptions"] ?? labels.assumptions);
+  if (gridUnverified) {
+    report.paragraph(`${labels.gridUnverifiedTitle}: ${labels.gridUnverifiedWarning}`);
+  }
+  const selfConsumptionSourceLabel =
+    f[`selfConsumptionSource_${result.selfConsumptionSource}`] ?? "";
+
+  report.subheading(f["assumptionsProduction"] ?? "");
+  report.rows(
+    [
+      {
+        label: f["degradation"] ?? "",
+        value: `${formatDecimal(result.lifetime.annualDegradationRate * 100, locale, 1)} % ${f["perYearShort"] ?? ""}`,
+        origin: "assumed",
+      },
+      {
+        label: f["calculationPeriod"] ?? "",
+        value: `${result.lifetime.periodYears} ${f["yearsUnit"] ?? ""}`,
+        origin: "assumed",
+      },
+    ],
+    labels.origin,
+  );
+
+  report.subheading(f["assumptionsEconomy"] ?? "");
+  report.rows(
+    [
+      {
+        label: f["selfConsumptionShare"] ?? f.selfConsumption,
+        value: `${formatNumber(result.presentation.selfConsumptionPercent, locale)} % – ${selfConsumptionSourceLabel}`,
+        origin: selfConsumptionOrigin,
+      },
+      {
+        label: f["selfConsumedValueRate"] ?? f.assumedPrice,
+        value: rate(
+          result.economics.selfConsumedValuePerKwh,
+          result.economics.availability.selfConsumedValue,
+          result.economics.selfConsumedValueSource,
+        ),
+        origin: result.economics.selfConsumedValueSource === "user-override" ? "user" : "assumed",
+      },
+      {
+        label: f["exportValueRate"] ?? f.assumedPrice,
+        value: rate(
+          result.economics.exportValuePerKwh,
+          result.economics.availability.exportValue,
+          result.economics.exportValueSource,
+        ),
+        origin: result.economics.exportValueSource === "user-override" ? "user" : "assumed",
+      },
+      {
+        label: f["priceChange"] ?? "",
+        value: `${formatDecimal(priceChangePercent, locale, 1)} % ${f["perYearShort"] ?? ""}`,
+        origin: "assumed",
+      },
+    ],
+    labels.origin,
+  );
+  if (labels.selfConsumptionMode?.note) report.paragraph(labels.selfConsumptionMode.note);
+  if (labels.selfConsumptionCappedNote) {
+    report.paragraph(labels.selfConsumptionCappedNote);
+  }
+
+  report.paragraph(
+    (priceChangeIsFlat
+      ? (f["priceChangeNoteFlat"] ?? "")
+      : (f["priceChangeNoteTrend"] ?? "")
+    ).replaceAll(
+      "{{priceChange}}",
+      `${priceChangePercent > 0 ? "+" : ""}${formatDecimal(priceChangePercent, locale, 1)}`,
+    ),
   );
 
 
@@ -1522,152 +1731,12 @@ export function generateReportBlob(options: ReportOptions): Blob {
     );
   }
 
-  report.pageBreak();
-  report.sectionTitle(labels.economics);
-  report.rows(
-    [
-      {
-        label: f["selfConsumptionValue"] ?? f.selfConsumption,
-        value: money(result.presentation.selfConsumptionValue),
-        origin: "calculated",
-      },
-      {
-        label: f["exportValue"] ?? f.exported,
-        value: money(result.presentation.exportValue),
-        origin: "calculated",
-      },
-      {
-        label: f["totalAnnualBenefit"] ?? f.economicValue,
-        value: money(result.presentation.annualSavings),
-        origin: "calculated",
-      },
-    ],
-  );
-
-  report.rows(
-    [
-      {
-        label: f["acceptedPayback"] ?? "",
-        value: `${formatNumber(result.investment.acceptedPaybackYears, locale)} ${f["yearsUnit"] ?? ""}`,
-        origin: "user",
-      },
-      {
-        label: f["maxInvestment"] ?? "",
-        value: money(result.investment.maxInvestmentRounded),
-        origin: "calculated",
-      },
-    ],
-  );
-  if (result.investment.quotePrice != null) {
-    report.rows(
-      [
-        {
-          label: f["quotePrice"] ?? "",
-          value: formatCurrency(result.investment.quotePrice, locale, currency),
-          origin: "user",
-        },
-        {
-          label: f["quotePayback"] ?? "",
-          value:
-            result.investment.quotePaybackYears != null
-              ? `${formatDecimal(result.investment.quotePaybackYears, locale, 1)} ${f["yearsUnit"] ?? ""}`
-              : "-",
-          origin: "calculated",
-        },
-      ],
-    );
-  }
-  // Payback scenarios are presented as cards on page 1, not repeated here.
-
-
-  report.paragraph(f["investmentNote"] ?? "");
-  if (result.investment.quotePrice != null) report.paragraph(labels.quoteNote);
-  report.softBreak(60);
-  report.sectionTitle(f["keyAssumptions"] ?? labels.assumptions);
-  if (gridUnverified) {
-    report.paragraph(`${labels.gridUnverifiedTitle}: ${labels.gridUnverifiedWarning}`);
-  }
-  const selfConsumptionSourceLabel =
-    f[`selfConsumptionSource_${result.selfConsumptionSource}`] ?? "";
-
-  report.subheading(f["assumptionsProduction"] ?? "");
-  report.rows(
-    [
-      {
-        label: f["degradation"] ?? "",
-        value: `${formatDecimal(result.lifetime.annualDegradationRate * 100, locale, 1)} % ${f["perYearShort"] ?? ""}`,
-        origin: "assumed",
-      },
-      {
-        label: f["calculationPeriod"] ?? "",
-        value: `${result.lifetime.periodYears} ${f["yearsUnit"] ?? ""}`,
-        origin: "assumed",
-      },
-    ],
-    labels.origin,
-  );
-
-  report.subheading(f["assumptionsEconomy"] ?? "");
-  report.rows(
-    [
-      {
-        label: f["selfConsumptionShare"] ?? f.selfConsumption,
-        value: `${formatNumber(result.presentation.selfConsumptionPercent, locale)} % – ${selfConsumptionSourceLabel}`,
-        origin: selfConsumptionOrigin,
-      },
-      {
-        label: f["selfConsumedValueRate"] ?? f.assumedPrice,
-        value: rate(
-          result.economics.selfConsumedValuePerKwh,
-          result.economics.availability.selfConsumedValue,
-          result.economics.selfConsumedValueSource,
-        ),
-        origin: result.economics.selfConsumedValueSource === "user-override" ? "user" : "assumed",
-      },
-      {
-        label: f["exportValueRate"] ?? f.assumedPrice,
-        value: rate(
-          result.economics.exportValuePerKwh,
-          result.economics.availability.exportValue,
-          result.economics.exportValueSource,
-        ),
-        origin: result.economics.exportValueSource === "user-override" ? "user" : "assumed",
-      },
-      {
-        label: f["priceChange"] ?? "",
-        value: `${formatDecimal(priceChangePercent, locale, 1)} % ${f["perYearShort"] ?? ""}`,
-        origin: "assumed",
-      },
-    ],
-    labels.origin,
-  );
-  if (labels.selfConsumptionMode?.note) report.paragraph(labels.selfConsumptionMode.note);
-  if (labels.selfConsumptionCappedNote) {
-    report.paragraph(labels.selfConsumptionCappedNote);
-  }
-
-  report.paragraph(
-    (priceChangeIsFlat
-      ? (f["priceChangeNoteFlat"] ?? "")
-      : (f["priceChangeNoteTrend"] ?? "")
-    ).replaceAll(
-      "{{priceChange}}",
-      `${priceChangePercent > 0 ? "+" : ""}${formatDecimal(priceChangePercent, locale, 1)}`,
-    ),
-  );
-
-  report.noteBox(
-    f["uncertaintyTitle"] ?? "",
-    `${f["uncertaintyText"] ?? ""} ${labels.disclaimer}`,
-  );
 
   // Installer checklist gets its own page: it is the last hands-on takeaway
   // before the explanatory FAQ page.
   if (labels.installerChecklistItems.length > 0) {
     report.pageBreak();
-    report.checklist(
-      labels.installerChecklistTitle,
-      labels.installerChecklistItems.map((item) =>
+    const checklistItems = labels.installerChecklistItems.map((item) =>
         item
           .replaceAll("{{acPower}}", `${formatInverterPower(result, locale)} AC`)
           .replaceAll(
@@ -1676,13 +1745,30 @@ export function generateReportBlob(options: ReportOptions): Blob {
           )
           .replaceAll("{{kwp}}", `${formatDecimal(result.installedKwp, locale)} kWp`)
           .replaceAll("{{investment}}", money(result.investment.maxInvestmentRounded)),
-      ),
-    );
+      );
+    // Fixed order of the translated list: roof, electrical, quote.
+    const pick = (indexes: number[]) =>
+      indexes.map((index) => checklistItems[index]).filter((item): item is string => !!item);
+    const grouped = [
+      { title: labels.extras?.groupRoof ?? "", items: pick([0, 1, 8]) },
+      { title: labels.extras?.groupElectrical ?? "", items: pick([2, 3, 5, 6]) },
+      { title: labels.extras?.groupQuote ?? "", items: pick([4, 7, 9, 10, 11]) },
+    ];
+    const rest = checklistItems.slice(12);
+    report.checklist(labels.installerChecklistTitle, [
+      ...(labels.extras ? grouped : [{ title: "", items: checklistItems.slice(0, 12) }]),
+      ...(rest.length > 0 ? [{ title: "", items: rest }] : []),
+    ]);
   }
 
   // FAQ closes the report; the metadata is a discreet closing line, not a page.
   report.pageBreak();
   report.faq(labels.faqTitle, labels.faqItems);
+  // Closes the explanations: what can make the real outcome differ.
+  report.noteBox(
+    f["uncertaintyTitle"] ?? "",
+    `${f["uncertaintyText"] ?? ""} ${labels.disclaimer}`,
+  );
 
   const reportId = buildReportId(result);
   report.paragraph(
