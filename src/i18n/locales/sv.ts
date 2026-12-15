@@ -458,7 +458,7 @@ export const sv = {
       "very-high-solar-season": "Mycket hög under solrika månader",
     },
     targetDcAcRange: "Målintervall DC/AC",
-    pvLimitLabel: "Tillåten solcellseffekt (AC)",
+    pvLimitLabel: "Beräknad effektgräns för solceller (AC)",
     bindingLimitLabel: "Begränsas av",
     bindingConnectionCapacity: "Anslutningens kapacitet",
     bindingPvRule: "Nationell solcellsregel",

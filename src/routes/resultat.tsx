@@ -767,7 +767,9 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   }),
                 ],
                 [t("result.gridProfileStatusLabel"), gridStatusLabel],
-                [t("result.fuseLimit"), `${formatDecimal(p.maxAcPowerKw, locale)} kW`],
+                ...(formatDecimal(p.maxAcPowerKw, locale) !== formatDecimal(result.pvPowerLimitKw, locale)
+                  ? [[t("result.fuseLimit"), `${formatDecimal(p.maxAcPowerKw, locale)} kW`]]
+                  : []),
                 [
                   t("result.pvLimitLabel"),
                   `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
