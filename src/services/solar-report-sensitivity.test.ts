@@ -60,6 +60,7 @@ function labelsFor(language: string): ReportLabels {
     shadingNote: null,
     clippingNote: null,
     sensitivity: t("sensitivity", { returnObjects: true }),
+    extras: t("reportExtras", { returnObjects: true }),
   };
   // Remaining labels are plain strings; their wording is irrelevant here.
   return new Proxy(known, {
