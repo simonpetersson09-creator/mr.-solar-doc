@@ -7,14 +7,14 @@
  */
 
 export const BRAND_HEX = {
-  yellow: "#FFDC38",
+  yellow: "#F6DE7A",
   /** Slightly deeper yellow reserved for primary CTAs. */
-  yellowCta: "#F3CB0C",
-  yellowHover: "#F5CD18",
-  yellowPressed: "#EFC200",
-  yellowLight: "#FFE879",
+  yellowCta: "#EFD15F",
+  yellowHover: "#F1D468",
+  yellowPressed: "#E3C552",
+  yellowLight: "#F9E79A",
   /** Soft yellow for secondary information areas (cards, tints). */
-  yellowSoft: "#FFF0AE",
+  yellowSoft: "#FBF1C4",
   /** Muted yellows for the printed PDF report only; the app keeps the brand yellow. */
   reportYellow: "#F6DE7A",
   reportYellowDeep: "#E3C552",

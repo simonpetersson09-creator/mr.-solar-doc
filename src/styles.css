@@ -6,8 +6,8 @@
 
 /*
  * Mr. Solar Doc design system.
- * Brand yellow #FFDC38 + ink #323232 on light neutral surfaces.
- * Primary CTAs use a slightly deeper yellow (#F3CB0C) so they read as more
+ * Brand yellow #F6DE7A + ink #323232 on light neutral surfaces.
+ * Primary CTAs use a slightly deeper yellow (#EFD15F) so they read as more
  * clickable than a plain yellow card. All colors are tokens — never hardcode
  * colors in components.
  */
@@ -84,13 +84,13 @@
   --safe-top-min: 1rem;
 
   /* --- Brand constants -------------------------------------------------- */
-  --brand-yellow: oklch(0.8982 0.171 96.2);          /* #FFDC38 */
-  --brand-yellow-soft: oklch(0.9235 0.1349 97.2);    /* soft input-card yellow */
-  --brand-yellow-selected: oklch(0.8516 0.1732 94.4);/* #F3CB0C selected state */
-  --brand-yellow-cta: oklch(0.8516 0.1732 94.4);     /* #F3CB0C */
-  --brand-yellow-hover: oklch(0.8577 0.1723 94.3);   /* #F5CD18 */
-  --brand-yellow-pressed: oklch(0.8296 0.1697 91.8); /* #EFC200 */
-  --brand-yellow-light: oklch(0.9277 0.1337 97.8);   /* #FFE879 */
+  --brand-yellow: oklch(0.9000 0.1234 96.2);          /* #F6DE7A */
+  --brand-yellow-soft: oklch(0.9335 0.0923 97.1);    /* soft input-card yellow */
+  --brand-yellow-selected: oklch(0.8644 0.1366 94.6);/* #EFD15F selected state */
+  --brand-yellow-cta: oklch(0.8644 0.1366 94.6);     /* #EFD15F */
+  --brand-yellow-hover: oklch(0.8733 0.1314 94.5);   /* #F1D468 */
+  --brand-yellow-pressed: oklch(0.8278 0.1366 94.6); /* #E3C552 */
+  --brand-yellow-light: oklch(0.9253 0.0983 96.6);   /* #F9E79A */
   --brand-black: oklch(0.3172 0 0);                   /* #323232 */
   --brand-black-soft: oklch(0.2678 0.0097 355.6);    /* #2A2426 */
   /* Warm off-white used for unselected controls, inputs and badges. */
@@ -145,9 +145,9 @@
   --sidebar-border: oklch(0.912 0.008 95);
   --sidebar-ring: var(--brand-yellow-cta);
 
-  /* Extremely subtle natural-light sheen layered over the flat #FFDC38 card
+  /* Extremely subtle natural-light sheen layered over the flat #F6DE7A card
      base. One area reads ~2-3% lighter, another ~1-2% darker; transitions are
-     so large and soft the surface still reads as a single #FFDC38 plane —
+     so large and soft the surface still reads as a single #F6DE7A plane —
      felt as gentle light, not a visible gradient. */
   --yellow-sheen:
     radial-gradient(120% 90% at 28% 18%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 52%),
@@ -155,16 +155,16 @@
 }
 
 .dark {
-  --brand-yellow: oklch(0.8982 0.171 96.2);
-  --brand-yellow-soft: oklch(0.9235 0.1349 97.2);
-  --brand-yellow-selected: oklch(0.8516 0.1732 94.4);
+  --brand-yellow: oklch(0.9000 0.1234 96.2);
+  --brand-yellow-soft: oklch(0.9335 0.0923 97.1);
+  --brand-yellow-selected: oklch(0.8644 0.1366 94.6);
   --surface-cream: oklch(0.988 0.012 96);
   --surface-cream-strong: oklch(0.995 0.008 96);
 
-  --brand-yellow-cta: oklch(0.8516 0.1732 94.4);
-  --brand-yellow-hover: oklch(0.8577 0.1723 94.3);
-  --brand-yellow-pressed: oklch(0.8296 0.1697 91.8);
-  --brand-yellow-light: oklch(0.9277 0.1337 97.8);
+  --brand-yellow-cta: oklch(0.8644 0.1366 94.6);
+  --brand-yellow-hover: oklch(0.8733 0.1314 94.5);
+  --brand-yellow-pressed: oklch(0.8278 0.1366 94.6);
+  --brand-yellow-light: oklch(0.9253 0.0983 96.6);
   --brand-black: oklch(0.3172 0 0);
   --brand-black-soft: oklch(0.2678 0.0097 355.6);
 
@@ -215,10 +215,10 @@ html[data-native="true"] {
     background-color: var(--color-background);
     background-image: radial-gradient(
         120% 90% at 85% -10%,
-        oklch(0.8982 0.171 96.2 / 0.28) 0%,
+        oklch(0.9000 0.1234 96.2 / 0.28) 0%,
         transparent 60%
       ),
-      radial-gradient(90% 70% at 0% 0%, oklch(0.8982 0.171 96.2 / 0.14) 0%, transparent 55%);
+      radial-gradient(90% 70% at 0% 0%, oklch(0.9000 0.1234 96.2 / 0.14) 0%, transparent 55%);
     background-attachment: fixed;
     background-repeat: no-repeat;
     /* Lock the root: only inner regions scroll, so iOS never rubber-bands the
@@ -283,11 +283,11 @@ html[data-native="true"] {
   box-shadow: var(--shadow-card);
 }
 
-/* Saturated brand-yellow result surface: #FFDC38 with a barely-there sheen. */
+/* Saturated brand-yellow result surface: #F6DE7A with a barely-there sheen. */
 @utility hero-metric {
   position: relative;
   overflow: hidden;
-  background-color: #ffdc38;
+  background-color: #f6de7a;
   background-image: var(--yellow-sheen);
   color: var(--brand-black);
   border: 1px solid oklch(0.3172 0 0 / 0.22);
@@ -312,14 +312,14 @@ html[data-native="true"] {
 }
 
 /* Input card: a softer, lighter yellow so it sits one level below the
-   saturated #FFDC38 result cards. The gradient stays within yellow. */
+   saturated #F6DE7A result cards. The gradient stays within yellow. */
 @utility glass-primary {
   background-image: linear-gradient(
     180deg,
-    #ffdc38 0%,
-    #ffdc38 65%,
-    #ffd934 82%,
-    #ffd32a 100%
+    #f6de7a 0%,
+    #f6de7a 65%,
+    #f4da72 82%,
+    #f1d568 100%
   );
   color: var(--brand-black);
   border: 1px solid oklch(0.3172 0 0 / 0.22);
@@ -328,9 +328,9 @@ html[data-native="true"] {
     0 5px 12px oklch(0.3172 0 0 / 0.12);
 }
 
-/* Promotes an input-level surface to a saturated #FFDC38 result surface. */
+/* Promotes an input-level surface to a saturated #F6DE7A result surface. */
 @utility surface-strong {
-  background-color: #ffdc38;
+  background-color: #f6de7a;
   background-image: var(--yellow-sheen);
   border-color: oklch(0.3172 0 0 / 0.22);
 }
@@ -339,7 +339,7 @@ html[data-native="true"] {
    boxes. Reads as one clean yellow plane; the sheen is felt, not seen. */
 @utility card-yellow {
   position: relative;
-  background-color: #ffdc38;
+  background-color: #f6de7a;
   background-image: var(--yellow-sheen);
   color: var(--brand-black);
   border: 1px solid oklch(0.3172 0 0 / 0.22);
@@ -348,7 +348,7 @@ html[data-native="true"] {
     0 5px 12px oklch(0.3172 0 0 / 0.12);
 }
 
-/* Unified button system — only two surfaces: brand yellow (#FFDC38) for
+/* Unified button system — only two surfaces: brand yellow (#F6DE7A) for
    selected options and action buttons, cream/off-white for unselected and
    inactive/confirmed status. Button type is told apart by border weight,
    font weight and shadow — never by a second color. All button text is ink. */
@@ -393,12 +393,12 @@ html[data-native="true"] {
 
 /* Warm glow under the primary CTA. */
 @utility shadow-cta {
-  box-shadow: 0 20px 40px -12px oklch(0.8296 0.1697 91.8 / 0.5);
+  box-shadow: 0 20px 40px -12px oklch(0.8278 0.1366 94.6 / 0.5);
 }
 
 /* Primary CTA: brand yellow surface, set apart from a plain selected chip by a
    subtle top highlight, ink border and a stronger downward shadow. No second
-   yellow shade — the same #FFDC38 as the cards. */
+   yellow shade — the same #F6DE7A as the cards. */
 @utility cta-primary {
   background-color: var(--brand-yellow);
   background-image: linear-gradient(
@@ -441,7 +441,7 @@ html[data-native="true"] {
   position: absolute;
   pointer-events: none;
   border-radius: 9999px;
-  background-color: oklch(0.8982 0.171 96.2 / 0.22);
+  background-color: oklch(0.9000 0.1234 96.2 / 0.22);
   filter: blur(56px);
 }
 
@@ -746,7 +746,7 @@ html[data-native="true"] {
 @media (min-width: 1024px) {
   html[data-web] body {
     background:
-      radial-gradient(60rem 40rem at 15% 10%, color-mix(in oklab, #FFDC38 35%, transparent), transparent 70%),
+      radial-gradient(60rem 40rem at 15% 10%, color-mix(in oklab, #F6DE7A 35%, transparent), transparent 70%),
       #f6f1e6;
   }
   html[data-web] .web-desktop-stage {
