@@ -9,14 +9,14 @@ import type { CalculationInput } from "@/lib/calc/types";
 
 /** Standard values ("schablonvärden"), currency, per active market. */
 const EXPECTED: Record<string, { currency: string; self: number; export: number }> = {
-  SE: { currency: "SEK", self: 1.44, export: 0.6 },
-  FI: { currency: "EUR", self: 0.18, export: 0.05 },
-  DK: { currency: "DKK", self: 2.8, export: 0.35 },
+  SE: { currency: "SEK", self: 1.44, export: 0.4 },
+  FI: { currency: "EUR", self: 0.22, export: 0.05 },
+  DK: { currency: "DKK", self: 1.8, export: 0.35 },
   DE: { currency: "EUR", self: 0.35, export: 0.08 },
   AT: { currency: "EUR", self: 0.35, export: 0.06 },
-  CZ: { currency: "CZK", self: 7.5, export: 1.3 },
-  PL: { currency: "PLN", self: 0.95, export: 0.25 },
-  SK: { currency: "EUR", self: 0.2, export: 0.05 },
+  CZ: { currency: "CZK", self: 7.5, export: 0.8 },
+  PL: { currency: "PLN", self: 1.2, export: 0.25 },
+  SK: { currency: "EUR", self: 0.2, export: 0.02 },
   SI: { currency: "EUR", self: 0.2, export: 0.05 },
   EE: { currency: "EUR", self: 0.23, export: 0.05 },
   LV: { currency: "EUR", self: 0.24, export: 0.05 },
@@ -64,7 +64,7 @@ describe("electricity price standard values", () => {
   });
 
   it("has a versioned defaults identifier", () => {
-    expect(ELECTRICITY_PRICE_DEFAULTS_VERSION).toBe("2026-09");
+    expect(ELECTRICITY_PRICE_DEFAULTS_VERSION).toBe("2026-12");
   });
 
   it("has the exact standard values and currency in every active market", () => {
