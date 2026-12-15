@@ -718,6 +718,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               {[
                 [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
                 [t("resultDetails.solarPanelCount"), formatNumber(result.panelCount, locale)],
+                [t("report.fields.panelPower"), `${formatNumber(result.panelPowerKwp * 1000, locale)} Wp`],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
