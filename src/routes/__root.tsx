@@ -1,9 +1,6 @@
 import { isNativePlatform } from "@/services/native-service";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/config/store-links";
-import appStoreSv from "@/assets/app-store-sv.svg.asset.json";
-import appStoreEn from "@/assets/app-store-en.svg.asset.json";
-import googlePlaySv from "@/assets/google-play-sv.png.asset.json";
-import googlePlayEn from "@/assets/google-play-en.png.asset.json";
+import { storeBadgeUrl } from "@/config/store-badges";
 import { useAppOpenAd } from "@/hooks/use-app-open-ad";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -221,8 +218,6 @@ function useWebDesktopFrame() {
 
 function WebDesktopAside() {
   const { t, i18n: active } = useTranslation();
-  // Official store badges exist per language; Swedish and English are bundled.
-  const swedish = active.language?.startsWith("sv") ?? false;
   return (
     <aside className="web-desktop-aside">
       <div className="web-desktop-intro" aria-hidden="true">
@@ -232,10 +227,10 @@ function WebDesktopAside() {
       </div>
       <div className="web-desktop-stores">
         <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="web-desktop-store">
-          <img src={swedish ? appStoreSv.url : appStoreEn.url} alt={swedish ? "Hämta i App Store" : "Download on the App Store"} width={120} height={40} />
+          <img src={storeBadgeUrl("app-store", active.language)} alt="App Store" height={40} />
         </a>
         <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className="web-desktop-store">
-          <img src={swedish ? googlePlaySv.url : googlePlayEn.url} alt={swedish ? "Ladda ned på Google Play" : "Get it on Google Play"} width={135} height={40} />
+          <img src={storeBadgeUrl("google-play", active.language)} alt="Google Play" height={40} />
         </a>
       </div>
     </aside>

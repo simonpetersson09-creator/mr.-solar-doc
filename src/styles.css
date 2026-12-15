@@ -762,7 +762,7 @@ html[data-native="true"] {
   html[data-web] .web-desktop-store { display: block; border-radius: 0.6rem; transition: transform 0.15s ease; }
   html[data-web] .web-desktop-store:hover { transform: translateY(-1px); }
   html[data-web] .web-desktop-store:focus-visible { outline: 3px solid #E3C552; outline-offset: 3px; }
-  html[data-web] .web-desktop-store img { display: block; height: 3rem; width: auto; }
+  html[data-web] .web-desktop-store img { display: block; height: 2.6rem; width: auto; }
   html[data-web] .web-desktop-logo { width: 4rem; height: 4rem; border-radius: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
   html[data-web] .web-desktop-title { font-size: 1rem; font-weight: 600; color: #323232; opacity: 0.7; }
   html[data-web] .web-desktop-sub { font-size: 2.5rem; line-height: 1.1; font-weight: 800; color: #323232; letter-spacing: -0.02em; }

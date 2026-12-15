@@ -37,9 +37,10 @@ const PREVIEW_BARS = [
  * and a dark ink primary CTA. Layout uses logical directions for RTL support.
  */
 export function WelcomePage({ onStart }: WelcomePageProps) {
-  const { t } = useTranslation();
+  const { t, i18n: active } = useTranslation();
   const store = useStorePrices();
-  const DEV = import.meta.env.DEV;
+  // Example prices are Swedish kronor, so the dev preview shows them in Swedish only.
+  const DEV = import.meta.env.DEV && (active.language?.startsWith("sv") ?? false);
   const unlockPrice = store.unlock ?? (DEV ? "49 kr" : null);
   const premiumPrice = store.premium ?? (DEV ? "199 kr" : null);
   const priceParts = [
