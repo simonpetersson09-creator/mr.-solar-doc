@@ -367,7 +367,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   value={result.installedKwp}
                   format={(v) => formatDecimal(v, locale)}
                 />{" "}
-                <span className="text-base font-medium text-muted-foreground">kW</span>
+                <span className="text-base font-medium text-muted-foreground">{t("common.kwp")}</span>
               </p>
 
 
