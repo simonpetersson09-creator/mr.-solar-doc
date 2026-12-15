@@ -322,7 +322,7 @@ export function AssumptionsStep({
           onClick={() => setPricesOpen((open) => !open)}
           className="h-auto w-full justify-start gap-3 whitespace-normal p-0 text-start hover:bg-transparent"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">
             <Coins className="size-4" />
           </span>
           <span className="min-w-0 flex-1">
@@ -463,7 +463,7 @@ export function AssumptionsStep({
           onClick={() => setFineTuneOpen((open) => !open)}
           className="h-auto w-full justify-start gap-3 whitespace-normal p-0 text-start hover:bg-transparent"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">
             <SlidersHorizontal className="size-4" />
           </span>
           <span className="min-w-0 flex-1">
@@ -568,7 +568,7 @@ export function AssumptionsStep({
           onClick={() => setScenarioOpen((open) => !open)}
           className="h-auto w-full justify-start gap-3 whitespace-normal p-0 text-start hover:bg-transparent"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">
             <TrendingUp className="size-4" />
           </span>
           <span className="min-w-0 flex-1">
