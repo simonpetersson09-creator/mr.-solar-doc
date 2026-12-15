@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { panelAssumptionLines } from "@/lib/panel-assumption";
+import { defaultCompassAzimuthForLatitude } from "@/lib/geo/hemisphere";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ChevronDown, CircleAlert, Download, Info, Loader2, Sun, Zap } from "lucide-react";
@@ -109,6 +110,11 @@ const [showInvestmentInfo, setShowInvestmentInfo] = useState(false);
 
   const rationale = t(REASON_KEY[result.recommendationReason] ?? "result.reason.profileNormal");
   const capNoteKey = selfConsumptionCapNoteKey(result.presentation);
+  const roofDirectionDegrees = result.resource.orientationAssumed
+    ? defaultCompassAzimuthForLatitude(result.location.latitude)
+    : result.resource.azimuthDegrees ?? ({
+        south: 180, southeast: 135, southwest: 225, east: 90, west: 270, unknown: null,
+      }[result.resource.orientation]);
 
   const handleExport = async () => {
     setExporting(true);
@@ -682,7 +688,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               {[
                 {
                   label: t("report.fields.orientation"),
-                  value: `${t(`report.fields.orientation_${result.resource.orientation}`)}${result.resource.azimuthDegrees != null ? ` · ${formatNumber(result.resource.azimuthDegrees, locale)}°` : ""}`,
+                  value: roofDirectionDegrees != null ? `${formatNumber(roofDirectionDegrees, locale)}°` : "–",
                   assumed: result.resource.orientationAssumed,
                 },
                 {
@@ -709,10 +715,6 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
-                [
-                  t("result.profileLabel"),
-                  t(`result.profileCategory.${result.consumptionProfile.category}`),
-                ],
                 ...(result.consumptionProfile.hasMonthlyData
                   ? [
                       [
