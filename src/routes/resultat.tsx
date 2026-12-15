@@ -3,7 +3,7 @@ import { panelAssumptionLines } from "@/lib/panel-assumption";
 import { defaultCompassAzimuthForLatitude } from "@/lib/geo/hemisphere";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ChevronDown, CircleAlert, Download, Info, Loader2, Sun, Zap } from "lucide-react";
+import { ArrowLeft, ChevronDown, CircleAlert, Download, Loader2, Sun, Zap } from "lucide-react";
 import i18nInstance from "@/i18n";
 import { Button } from "@/components/ui/button";
 
@@ -209,7 +209,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         economicsRequiresPriceShort: rt("result.economicsRequiresPriceShort"),
         gridUnverifiedTitle: rt("result.gridUnverifiedTitle"),
         gridUnverifiedWarning: rt("result.gridUnverifiedWarning"),
-        pvLimitLabel: rt("result.pvLimitLabel"),
+        pvLimitLabel: rt("resultDetails.pvLimit"),
         bindingLimitLabel: rt("result.bindingLimitLabel"),
         bindingLimitValue: reportBindingLimitLabel,
         limitReason: result.notes.includes("limited-by-pv-rule")
@@ -727,7 +727,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
                 [t("resultDetails.solarPanelCount"), formatNumber(result.panelCount, locale)],
                 [t("report.fields.panelPower"), `${formatNumber(result.panelPowerKwp * 1000, locale)} Wp`],
-                [t("result.inverterPower"), formatInverterPower(result, locale)],
+                [t("resultDetails.inverterPower"), formatInverterPower(result, locale)],
                 [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
                 [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
                 ] },
@@ -739,8 +739,8 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                 ...(result.consumption.shape
                   ? [
                       [
-                        t("result.consumptionShapeLabel"),
-                        t(`result.consumptionShape.${result.consumption.shape}`),
+                        t("resultDetails.annualDistribution"),
+                        t(result.consumption.shape === "default" ? "resultDetails.locationEstimate" : `result.consumptionShape.${result.consumption.shape}`),
                       ] as [string, string],
                     ]
                   : []),
@@ -771,7 +771,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   ? [[t("result.fuseLimit"), `${formatDecimal(p.maxAcPowerKw, locale)} kW`]]
                   : []),
                 [
-                  t("result.pvLimitLabel"),
+                  t("resultDetails.pvLimit"),
                   `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
                 ],
                 [t("result.bindingLimitLabel"), bindingLimitLabel],
@@ -794,11 +794,12 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   `${result.lifetime.annualPriceChangeRate >= 0 ? "+" : ""}${formatDecimal(result.lifetime.annualPriceChangeRate * 100, locale, 1)} %${t("common.perYear")}`,
                 ],
                 [
-                  t("result.degradationAssumption"),
-                  `−${formatDecimal(result.lifetime.annualDegradationRate * 100, locale, 1)} %${t("common.perYear")} · ${t("units.years", { count: result.lifetime.periodYears })}`,
+                  t("resultDetails.annualDegradation"),
+                  `−${formatDecimal(result.lifetime.annualDegradationRate * 100, locale, 1)} %${t("common.perYear")}`,
                 ],
                 ] },
                 { title: t("report.assumptions"), rows: [
+                [t("resultDetails.calculationPeriod"), t("units.years", { count: result.lifetime.periodYears })],
                 [t("result.dataSource"), result.resource.dataSource],
                 [t("result.calculatedAt"), formatDate(result.calculatedAt, locale)],
                 [t("result.currency"), `${currency} · ${market.countryCode}`],
@@ -814,24 +815,15 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                       </div>
                     ))}
                   </dl>
+                  {(title === t("result.groupSystem") ? ["result.inverterSizingNote"]
+                    : title === t("steps.consumption") ? ["result.selfConsumptionInfo"]
+                    : title === t("fuse.grid.section") ? ["result.fuseLimitInfo"]
+                    : title === t("result.groupEconomy") ? ["result.priceExplainer", "result.paybackInfo"]
+                    : []).map((key) => (
+                      <p key={key} className="px-3.5 py-2.5 text-[11px] text-muted-foreground">{t(key)}</p>
+                    ))}
                 </section>
               ))}
-              <div className="flex items-start gap-2 px-3.5 py-2.5 text-xs text-muted-foreground">
-                <Info className="mt-0.5 size-3.5 shrink-0" />
-                <span>{t("result.fuseLimitInfo")}</span>
-              </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
-                {t("result.selfConsumptionInfo")}
-              </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
-                {t("result.priceExplainer")}
-              </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
-                {t("result.paybackInfo")}
-              </div>
-              <div className="px-3.5 py-2.5 text-[11px] text-muted-foreground">
-                {t("result.inverterSizingNote")}
-              </div>
             </div>
           ) : null}
         </div>
