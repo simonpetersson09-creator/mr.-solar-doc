@@ -1164,7 +1164,13 @@ export function generateReportBlob(options: ReportOptions): Blob {
   // Payback scenarios as cards, directly under the annual balance: the reader
   // sees the investment ceiling for each payback time before any technical
   // detail. Same engine values as the results page.
-  if (!economicsIncomplete && result.investmentScenarios.length > 1) {
+  // Reports with a sensitivity page show them there, next to the other
+  // "what if" tables; older reports keep them on the first page.
+  const hasSensitivityPage = !!(result.sensitivity && labels.sensitivity && !economicsIncomplete);
+  const renderPaybackScenarios = () => {
+    if (economicsIncomplete || result.investmentScenarios.length <= 1) return;
+    // Title, one row of cards and a short help text.
+    report.softBreak(52);
     report.sectionTitle(f["paybackScenariosTitle"] ?? "");
     report.highlights(
       result.investmentScenarios.map((scenario) => ({
@@ -1177,7 +1183,8 @@ export function generateReportBlob(options: ReportOptions): Blob {
       "light",
     );
     report.paragraph(f["paybackScenariosHelp"] ?? "");
-  }
+  };
+  if (!hasSensitivityPage) renderPaybackScenarios();
 
   // Method line: mirrors the assumptions actually used, so the summary can never
   // claim "unchanged values" while the projection applies a yearly change.
@@ -1197,7 +1204,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
   if (gridUnverified) {
     report.paragraph(`${labels.gridUnverifiedTitle}: ${labels.gridUnverifiedWarning}`);
   }
-  report.sectionTitle(labels.sizing);
+  report.sectionTitle(labels.extras?.sectionSystem ?? labels.sizing);
   report.rows(
     [
       {
@@ -1244,6 +1251,27 @@ export function generateReportBlob(options: ReportOptions): Blob {
         );
         return text ? [{ label: f["inverterChoice"] ?? "", value: text, origin: "calculated" }] : [];
       })(),
+    ],
+  );
+  if (labels.extras) report.sectionTitle(labels.extras.sectionRoofGrid);
+  report.rows(
+    [
+      {
+        label: f.orientation,
+        value:
+          roofDirectionDegrees != null
+            ? `${formatNumber(roofDirectionDegrees, locale)}°${labels.azimuthHint ? ` – ${labels.azimuthHint}` : ""}`
+            : (f[`orientation_${result.resource.orientation}`] ?? result.resource.orientation),
+        origin: result.resource.orientationAssumed ? "assumed" : "user",
+      },
+      {
+        label: f.tilt,
+        value:
+          result.resource.tiltDegrees !== null
+            ? `${formatNumber(result.resource.tiltDegrees, locale)}°`
+            : "-",
+        origin: result.resource.tiltAssumed ? "assumed" : "user",
+      },
       {
         label:
           result.connection?.type === "contracted-kva"
@@ -1282,22 +1310,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
               : []),
           ]
         : []),
-      {
-        label: f.orientation,
-        value:
-          roofDirectionDegrees != null
-            ? `${formatNumber(roofDirectionDegrees, locale)}°${labels.azimuthHint ? ` – ${labels.azimuthHint}` : ""}`
-            : (f[`orientation_${result.resource.orientation}`] ?? result.resource.orientation),
-        origin: result.resource.orientationAssumed ? "assumed" : "user",
-      },
-      {
-        label: f.tilt,
-        value:
-          result.resource.tiltDegrees !== null
-            ? `${formatNumber(result.resource.tiltDegrees, locale)}°`
-            : "-",
-        origin: result.resource.tiltAssumed ? "assumed" : "user",
-      },
     ],
   );
 
@@ -1423,7 +1435,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
 
 
   report.softBreak(80);
-  report.sectionTitle(labels.economics);
+  report.sectionTitle(labels.extras?.sectionSolarValue ?? labels.economics);
   report.rows(
     [
       {
@@ -1483,7 +1495,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
   report.paragraph(f["investmentNote"] ?? "");
   if (result.investment.quotePrice != null) report.paragraph(labels.quoteNote);
   report.softBreak(60);
-  report.sectionTitle(f["keyAssumptions"] ?? labels.assumptions);
+  report.sectionTitle(labels.extras?.sectionAssumptions ?? f["keyAssumptions"] ?? labels.assumptions);
   if (gridUnverified) {
     report.paragraph(`${labels.gridUnverifiedTitle}: ${labels.gridUnverifiedWarning}`);
   }
@@ -1729,6 +1741,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
       }),
       sc.growthNote,
     );
+    renderPaybackScenarios();
   }
 
 
