@@ -386,7 +386,7 @@ export const sv = {
     installedDc: "Installerad DC-effekt",
     panelsUnit: "paneler",
     panelCount: "ca {{count}} paneler",
-    inverterPower: "Växelriktareffekt",
+    inverterPower: "Växelriktareffekt (AC-effekt)",
     inverterSizingNote: "Vi väljer storlek på växelriktaren utifrån hur din förbrukning ligger i förhållande till solen.",
     dcAcRatio: "DC/AC-ratio",
     oversizing: "Överdimensionering",
