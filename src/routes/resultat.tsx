@@ -205,13 +205,19 @@ const [showInvestmentInfo, setShowInvestmentInfo] = useState(false);
         chartProduction: rt("report.chartProduction"),
         chartConsumption: rt("report.chartConsumption"),
 origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
-        fields: rt("report.fields", { returnObjects: true }) as ReportLabels["fields"],
+        fields: {
+          ...(rt("report.fields", { returnObjects: true }) as ReportLabels["fields"]),
+          installedDc: rt("result.recommendedArray"),
+          panelPower: rt("resultDetails.powerPerPanel"),
+          inverter: rt("resultDetails.inverterPower"),
+          oversizing: rt("resultDetails.panelsVsInverter"),
+        },
         economicsRequiresPrice: rt("result.economicsRequiresPrice"),
         economicsRequiresPriceShort: rt("result.economicsRequiresPriceShort"),
         gridUnverifiedTitle: rt("result.gridUnverifiedTitle"),
         gridUnverifiedWarning: rt("result.gridUnverifiedWarning"),
         pvLimitLabel: rt("resultDetails.pvLimit"),
-        bindingLimitLabel: rt("result.bindingLimitLabel"),
+        bindingLimitLabel: rt("resultDetails.limitSetBy"),
         bindingLimitValue: reportBindingLimitLabel,
         limitReason: result.notes.includes("limited-by-pv-rule")
           ? result.pvLimitBinding === "busbar-rule"
@@ -734,12 +740,11 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
               </dl>
               {[
                 { title: t("result.groupSystem"), rows: [
-                [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
+                [t("result.recommendedArray"), `${formatDecimal(result.installedKwp, locale)} kWp`],
                 [t("resultDetails.solarPanelCount"), formatNumber(result.panelCount, locale)],
-                [t("report.fields.panelPower"), `${formatNumber(result.panelPowerKwp * 1000, locale)} Wp`],
+                [t("resultDetails.powerPerPanel"), `${formatNumber(result.panelPowerKwp * 1000, locale)} Wp`],
                 [t("resultDetails.inverterPower"), formatInverterPower(result, locale)],
-                [t("result.dcAcRatio"), formatDecimal(result.dcAcRatio, locale, 2)],
-                [t("result.oversizing"), `${formatDecimal(result.oversizingPercent, locale)} %`],
+                [t("resultDetails.panelsVsInverter"), `${result.oversizingPercent > 0 ? "+" : ""}${formatDecimal(result.oversizingPercent, locale)} %`],
                 ] },
                 { title: t("steps.consumption"), rows: [
                 [
@@ -784,7 +789,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
                   t("resultDetails.pvLimit"),
                   `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
                 ],
-                [t("result.bindingLimitLabel"), bindingLimitLabel],
+                [t("resultDetails.limitSetBy"), bindingLimitLabel],
                 ] },
                 { title: t("result.groupEconomy"), rows: [
                 [

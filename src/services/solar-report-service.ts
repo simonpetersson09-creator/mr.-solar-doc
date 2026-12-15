@@ -1238,13 +1238,8 @@ export function generateReportBlob(options: ReportOptions): Blob {
         origin: "calculated",
       },
       {
-        label: f.dcAcRatio,
-        value: formatDecimal(result.dcAcRatio, locale, 2),
-        origin: "calculated",
-      },
-      {
         label: f.oversizing,
-        value: `${formatDecimal(result.oversizingPercent, locale)} %`,
+        value: `${result.oversizingPercent > 0 ? "+" : ""}${formatDecimal(result.oversizingPercent, locale)} %`,
         origin: "calculated",
       },
       ...(labels.pvLimitLabel
