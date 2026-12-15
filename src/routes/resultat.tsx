@@ -680,6 +680,30 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
           {showDetails ? (
             <dl className="divide-y divide-border border-t border-border text-sm">
               {[
+                {
+                  label: t("report.fields.orientation"),
+                  value: `${t(`report.fields.orientation_${result.resource.orientation}`)}${result.resource.azimuthDegrees != null ? ` · ${formatNumber(result.resource.azimuthDegrees, locale)}°` : ""}`,
+                  assumed: result.resource.orientationAssumed,
+                },
+                {
+                  label: t("report.fields.tilt"),
+                  value: result.resource.tiltDegrees != null
+                    ? `${formatNumber(result.resource.tiltDegrees, locale)}°`
+                    : "–",
+                  assumed: result.resource.tiltAssumed,
+                },
+              ].map(({ label, value, assumed }) => (
+                <div key={label} className="flex justify-between gap-4 px-3.5 py-2.5">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="text-right font-medium text-foreground">
+                    {value}
+                    <span className="block text-[10px] font-normal text-muted-foreground">
+                      {t(assumed ? "report.origin.assumed" : "report.origin.user")}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+              {[
                 [t("result.installedDc"), `${formatDecimal(result.installedKwp, locale)} kWp`],
                 [t("result.panelsUnit"), formatNumber(result.panelCount, locale)],
                 [t("result.inverterPower"), formatInverterPower(result, locale)],
