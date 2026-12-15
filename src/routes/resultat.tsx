@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { chartConsumptionIsEstimated, chartMonthlyConsumption } from "@/lib/chart-consumption";
 import { panelAssumptionLines } from "@/lib/panel-assumption";
 import { defaultCompassAzimuthForLatitude } from "@/lib/geo/hemisphere";
 import { useState } from "react";
@@ -234,6 +235,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         >,
         azimuthHint: rt("resultDetails.azimuth"),
         solarPanelCountLabel: rt("resultDetails.solarPanelCount"),
+        estimatedBadge: rt("result.estimatedBadge"),
         extras: rt("reportExtras", { returnObjects: true }) as NonNullable<
           ReportLabels["extras"]
         >,
@@ -444,7 +446,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
           <h2 className="mb-3 text-center text-sm font-semibold text-foreground">
             {t("result.sectionProduction")}
           </h2>
-          {result.consumption.isEstimated ? (
+          {chartConsumptionIsEstimated(result) ? (
             <p className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
               <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-normal text-foreground/80">
                 {t("result.estimatedBadge")}
@@ -456,7 +458,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
             values={result.monthlyProductionKwh}
             labels={shortMonths}
             locale={locale}
-            comparison={result.consumption.monthlyKwh}
+            comparison={chartMonthlyConsumption(result)}
             productionLabel={t("result.chartProduction")}
             comparisonLabel={t("result.chartConsumption")}
           />

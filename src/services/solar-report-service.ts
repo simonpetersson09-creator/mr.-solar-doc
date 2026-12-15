@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import { inverterChoiceText } from "@/i18n/inverter-choice";
 import type { SensitivityCopy } from "@/i18n/sensitivity";
+import { chartConsumptionIsEstimated, chartMonthlyConsumption } from "@/lib/chart-consumption";
 import type { ReportExtrasCopy } from "@/i18n/report-extras";
 import type { SensitivityRow } from "@/lib/calc/sensitivity";
 import type { CalculationResult, ValueOrigin } from "@/lib/calc/types";
@@ -128,6 +129,8 @@ origin: Record<ValueOrigin, string>;
   /** US/CA: heading and sentences for the electrical-panel assumption. */
   panelAssumptionTitle?: string | null;
   panelAssumptionLines?: string[];
+  /** Marks the chart's consumption bars when they are an estimate. */
+  estimatedBadge?: string;
   /** Copy for the sensitivity analysis page (paid report only). */
   sensitivity?: SensitivityCopy;
   /** Front-page conclusion and checklist group headings. */
@@ -1368,8 +1371,15 @@ export function generateReportBlob(options: ReportOptions): Blob {
     result.monthlyProductionKwh,
     labels.months,
     locale,
-    result.consumption.monthlyKwh,
-    { production: labels.chartProduction, consumption: labels.chartConsumption },
+    chartMonthlyConsumption(result),
+    {
+      production: labels.chartProduction,
+      // Estimated bars are labelled as such, like on the result page.
+      consumption:
+        chartConsumptionIsEstimated(result) && labels.estimatedBadge
+          ? `${labels.chartConsumption} (${labels.estimatedBadge})`
+          : labels.chartConsumption,
+    },
   );
 
   // Page 3: how the electricity is used, what it is worth and on which
