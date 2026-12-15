@@ -26,7 +26,7 @@ import { drainPurchaseTransactions } from "@/services/purchase-recovery";
 import { isDevUnlock } from "@/lib/dev-unlock";
 import i18nInstance from "@/i18n";
 import { reportLanguage } from "@/services/solar-report-service";
-import { trackEvent } from "@/services/stats";
+import { trackDetail, trackEvent } from "@/services/stats";
 import { createVerificationLock } from "@/lib/verification-lock";
 import { useCalculationStore } from "@/state/calculation-store";
 import { useAppLocale } from "@/hooks/use-app-locale";
@@ -110,6 +110,15 @@ function PaywallPage() {
   useEffect(() => {
     if (pending) trackEvent("paywall_view");
   }, [pending]);
+
+  // Anonymous funnel stat: how a started purchase ended. Observes only; the
+  // purchase and verification flow above/below is unchanged.
+  useEffect(() => {
+    if (!choice) return;
+    if (phase === "cancelled") trackDetail("purchase_result", `${choice}_cancelled`);
+    else if (phase === "failed") trackDetail("purchase_result", `${choice}_failed`);
+    else if (phase === "retry") trackDetail("purchase_result", `${choice}_unverified`);
+  }, [phase, choice]);
 
   // Development: skip the paywall entirely so the result and PDF can be tested.
   useEffect(() => {
@@ -209,6 +218,7 @@ function PaywallPage() {
         resumeRef.current = null;
         rememberToken(pending);
         void haptic("success");
+        trackDetail("purchase_result", "unlock_success");
         void navigate({ to: "/resultat" });
         return;
       }
@@ -288,6 +298,7 @@ function PaywallPage() {
         }).catch(() => undefined);
         rememberToken(pending);
         void haptic("success");
+        trackDetail("purchase_result", "premium_success");
         void navigate({ to: "/resultat" });
         return;
       }

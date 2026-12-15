@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 
 import { useAddressSearch } from "@/hooks/use-address-search";
 import { useAppLocale } from "@/hooks/use-app-locale";
+import { trackDetail, trackStepChoice } from "@/services/stats";
 import { resolvePosition } from "@/services/geocoding-service";
 import { useWizardStore } from "@/state/wizard-store";
 import { getCurrencyCode, NEUTRAL_CURRENCY_CODE } from "@/config/countries";
@@ -58,6 +59,12 @@ const [map, setMap] = useState<L.Map | null>(null);
   useEffect(() => {
     if (nativeDiagnostic) console.error(`[Native geocoding] ${nativeDiagnostic}`);
   }, [nativeDiagnostic]);
+
+  // Anonymous statistics: which kind of problem was shown, never the search text.
+  const noResults = showResults && !isFetching && debounced.length >= 3 && suggestions?.length === 0;
+  useEffect(() => { if (isError) trackDetail("error_shown", "address_search_failed", 1); }, [isError]);
+  useEffect(() => { if (noResults) trackDetail("error_shown", "address_no_results", 1); }, [noResults]);
+  useEffect(() => { if (positionError) trackDetail("error_shown", "position_unresolved", 1); }, [positionError]);
 
   const handlePositionChange = async (latitude: number, longitude: number) => {
     const request = ++positionRequest.current;
@@ -121,7 +128,10 @@ return (
                 hideZoomControl
                 onMapReady={setMap}
                 onInteractingChange={setMapBusy}
-                onPositionChange={(lat, lon) => void handlePositionChange(lat, lon)}
+                onPositionChange={(lat, lon) => {
+                  trackStepChoice(1, "address_map");
+                  void handlePositionChange(lat, lon);
+                }}
               />
             </Suspense>
           </ClientOnly>
@@ -226,6 +236,7 @@ return (
                           setResolvingPosition(false);
                           setPositionError(false);
                           void haptic("light");
+                          trackStepChoice(1, "address_search");
                           setLocation({
                             address: suggestion.label,
                             latitude: suggestion.latitude,
@@ -252,6 +263,7 @@ return (
                 <p>{t("address.positionError")}</p>
                 <Button variant="secondary" size="sm" className="mt-2" onClick={() => {
                   const position = retryPosition.current;
+                  trackStepChoice(1, "address_gps");
                   if (position) void handlePositionChange(position.latitude, position.longitude);
                 }}>{t("common.retry")}</Button>
               </div>

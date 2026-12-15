@@ -6,6 +6,7 @@ import { useWizardStore } from "@/state/wizard-store";
 import { initialWizardState, WIZARD_STORAGE_VERSION } from "@/state/wizard-initial-state";
 import { migrateWizardState } from "@/state/wizard-migrations";
 import { isEstimatedConsumption } from "@/lib/consumption-provenance";
+vi.mock("@/services/stats", () => ({ trackEvent: vi.fn(), trackDetail: vi.fn(), trackStepChoice: vi.fn(), resetStepChoices: vi.fn() }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: "sv", t: () => Array.from({length:12}, (_,i) => String(i)) } }) }));
 vi.mock("@/hooks/use-app-locale", () => ({ useAppLocale: () => ({ locale: "sv-SE" }) }));
 vi.mock("@/services/native-service", () => ({ haptic: vi.fn() }));

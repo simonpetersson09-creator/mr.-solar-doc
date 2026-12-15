@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           country: string | null
           created_at: string
+          detail: string | null
           device_id: string
           event: string
           id: string
@@ -29,6 +30,7 @@ export type Database = {
         Insert: {
           country?: string | null
           created_at?: string
+          detail?: string | null
           device_id: string
           event: string
           id?: string
@@ -39,6 +41,7 @@ export type Database = {
         Update: {
           country?: string | null
           created_at?: string
+          detail?: string | null
           device_id?: string
           event?: string
           id?: string

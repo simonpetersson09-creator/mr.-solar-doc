@@ -6,6 +6,7 @@ import { useWizardStore } from "@/state/wizard-store";
 import { initialWizardState } from "@/state/wizard-initial-state";
 
 const mocks = vi.hoisted(() => ({ resolve: vi.fn(), suggestions: [] as Array<{ id: string; label: string; latitude: number; longitude: number; countryCode: string; region: string }> }));
+vi.mock("@/services/stats", () => ({ trackEvent: vi.fn(), trackDetail: vi.fn(), trackStepChoice: vi.fn(), resetStepChoices: vi.fn() }));
 vi.mock("@tanstack/react-router", () => ({ ClientOnly: ({ children }: { children: React.ReactNode }) => children, useNavigate: () => vi.fn() }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("@/components/LanguageSwitcher", () => ({ LanguageSwitcher: () => null }));

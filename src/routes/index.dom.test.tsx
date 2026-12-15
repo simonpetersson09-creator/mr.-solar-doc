@@ -10,7 +10,7 @@ import { OperationTimeoutError } from "@/lib/operation-deadline";
 const mocks = vi.hoisted(() => ({ create: vi.fn(), navigate: vi.fn() }));
 vi.mock("@tanstack/react-router", () => ({ createFileRoute: () => (options: unknown) => ({ options }), useNavigate: () => mocks.navigate }));
 vi.mock("@/i18n", () => ({ default: { t: (key: string) => key } }));
-vi.mock("@/services/stats", () => ({ trackEvent: vi.fn() }));
+vi.mock("@/services/stats", () => ({ trackEvent: vi.fn(), trackDetail: vi.fn(), trackStepChoice: vi.fn(), resetStepChoices: vi.fn() }));
 vi.mock("@/hooks/use-create-pending-calculation", () => ({ useCreatePendingCalculation: () => mocks.create }));
 vi.mock("@/services/purchase-service", () => ({ unlockCalculationWithPremium: vi.fn() }));
 vi.mock("@/lib/dev-unlock", () => ({ isDevUnlock: () => false }));

@@ -170,3 +170,7 @@
 
 ## Dämpad gul i PDF-rapporten
 - [x] Byt rapportens gula till Mjuk solgul (#F6DE7A) utan att ändra appens färger; kontrollera en nedladdad PDF.
+
+## Utökad anonym loggning
+- [x] Steg klart/tillbaka/lämnat med tidsintervall, något ifyllt, valt sätt, visade fel, köputfall, rapport/historik öppnad, språkbyte och Återställ köp; endast förbestämda koder.
+- [ ] Lägg samma rad om statistik på den separata juridikwebbplatsen (solar-doc-terms) – görs där, inte i det här projektet.

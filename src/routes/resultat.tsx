@@ -2,7 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { chartConsumptionIsEstimated, chartMonthlyConsumption } from "@/lib/chart-consumption";
 import { panelAssumptionLines } from "@/lib/panel-assumption";
 import { defaultCompassAzimuthForLatitude } from "@/lib/geo/hemisphere";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackDetail, trackEvent } from "@/services/stats";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ChevronDown, CircleAlert, Download, FileText, Loader2, Sun, Zap } from "lucide-react";
 import i18nInstance from "@/i18n";
@@ -77,6 +78,9 @@ const [exportError, setExportError] = useState(false);
   // Sandboxed preview: downloads and popups are dropped, so the finished report
   // is rendered in-app instead of silently disappearing.
   const [reportUrl, setReportUrl] = useState<string | null>(null);
+  // Anonymous funnel stat: a paid result was actually shown.
+  const resultShown = Boolean(unlocked && result);
+  useEffect(() => { if (resultShown) trackEvent("result_view"); }, [resultShown]);
 const [showInvestmentInfo, setShowInvestmentInfo] = useState(false);
   const [showSystemSizeInfo, setShowSystemSizeInfo] = useState(false);
   
@@ -253,9 +257,11 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         faqItems: rt("report.faqItems", { returnObjects: true }) as ReportLabels["faqItems"],
       };
       const outcome = await exportReport({ result, labels, locale: reportLoc });
+      trackEvent("report_open");
       if (outcome.status === "blocked") setReportUrl(outcome.url);
       void haptic("success");
     } catch {
+      trackDetail("error_shown", "report_export_failed");
       setExportError(true);
       void haptic("error");
     } finally {

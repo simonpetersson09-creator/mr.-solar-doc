@@ -13,6 +13,7 @@ import { haptic } from "@/services/native-service";
 import { describePvgisError } from "@/lib/pvgis-error";
 import type { Orientation } from "@/lib/calc/types";
 import { useEffect } from "react";
+import { trackDetail } from "@/services/stats";
 
 /** Compass azimuth (0=N, clockwise) for each preset orientation. */
 const ORIENTATION_COMPASS: Record<Exclude<Orientation, "unknown">, number> = {
@@ -78,7 +79,15 @@ export function RoofStep({ totalSteps, onBack, onNext }: RoofStepProps) {
 
   
 
-const handleDialChange = (degrees: number) => {
+// Anonymous statistics: which kind of solar-data problem was shown.
+  const solarErrorShown = query.isError;
+  useEffect(() => {
+    if (!solarErrorShown) return;
+    trackDetail("error_shown", pvgisError.kind === "over-sea" ? "solar_over_sea"
+      : pvgisError.kind === "outside-coverage" ? "solar_outside_coverage" : "solar_data_failed", 2);
+  }, [solarErrorShown, pvgisError.kind]);
+
+  const handleDialChange = (degrees: number) => {
     setRoof(nearestOrientation(degrees), tiltDegrees, degrees);
   };
 

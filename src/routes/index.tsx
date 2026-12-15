@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { trackEvent } from "@/services/stats";
+import { trackDetail, trackEvent } from "@/services/stats";
+import { useStepTelemetry } from "@/hooks/use-step-telemetry";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import i18n from "@/i18n";
 import { toast } from "sonner";
@@ -68,16 +69,14 @@ function WizardPage() {
           : 5;
   const step = Math.min(persistedStep, maxReachableStep);
 
-  const lastTracked = useRef<number | null>(null);
-  useEffect(() => {
-    if (!hasStarted || lastTracked.current === step) return;
-    lastTracked.current = step;
-    trackEvent("step_view", step);
-  }, [hasStarted, step]);
+  const leaveStep = useStepTelemetry(step, hasStarted);
+  const goNext = (to: number) => { leaveStep("done"); setStep(to); };
+  const goBack = (to: number) => { leaveStep("back"); setStep(to); };
 
   const handleCalculate = async () => {
     if (preparing.current) return;
     preparing.current = true;
+    leaveStep("done");
     trackEvent("calculate", 5);
     setPreparationError(null);
     setSimulating(true);
@@ -98,6 +97,7 @@ function WizardPage() {
         setSimulating(false);
         setSimDone(false);
         preparing.current = false;
+        trackDetail("error_shown", "calculation_unavailable", 5);
         setPreparationError(i18n.t("result.calculationUnavailable"));
         return;
       }
@@ -123,8 +123,9 @@ function WizardPage() {
       setSimulating(false);
       setSimDone(false);
       preparing.current = false;
-      setPreparationError(i18n.t(error instanceof OperationTimeoutError
-        ? "address.preparationTimeout" : "address.preparationError"));
+      const timedOut = error instanceof OperationTimeoutError;
+      trackDetail("error_shown", timedOut ? "preparation_timeout" : "preparation_failed", 5);
+      setPreparationError(i18n.t(timedOut ? "address.preparationTimeout" : "address.preparationError"));
     }
   };
 
@@ -140,19 +141,19 @@ function WizardPage() {
   }
 
   if (step === 1) {
-    return <AddressStep totalSteps={TOTAL_STEPS} onNext={() => setStep(2)} />;
+    return <AddressStep totalSteps={TOTAL_STEPS} onNext={() => goNext(2)} />;
   }
   if (step === 2) {
     return (
-      <RoofStep totalSteps={TOTAL_STEPS} onBack={() => setStep(1)} onNext={() => setStep(3)} />
+      <RoofStep totalSteps={TOTAL_STEPS} onBack={() => goBack(1)} onNext={() => goNext(3)} />
     );
   }
   if (step === 3) {
     return (
       <ConsumptionStep
         totalSteps={TOTAL_STEPS}
-        onBack={() => setStep(2)}
-        onNext={() => setStep(4)}
+        onBack={() => goBack(2)}
+        onNext={() => goNext(4)}
       />
     );
   }
@@ -160,8 +161,8 @@ function WizardPage() {
     return (
       <FuseStep
         totalSteps={TOTAL_STEPS}
-        onBack={() => setStep(3)}
-        onSubmit={() => setStep(5)}
+        onBack={() => goBack(3)}
+        onSubmit={() => goNext(5)}
       />
     );
   }
@@ -171,7 +172,7 @@ function WizardPage() {
       <AssumptionsStep
         totalSteps={TOTAL_STEPS}
         preparationError={preparationError}
-        onBack={() => setStep(4)}
+        onBack={() => goBack(4)}
         onSubmit={() => void handleCalculate()}
       />
     </>

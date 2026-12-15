@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ChevronRight, History, Loader2, Trash2 } from "lucide-react";
 import { haptic } from "@/services/native-service";
+import { trackEvent } from "@/services/stats";
 import { usePurchaseStore } from "@/state/purchase-store";
 import { useCalculationStore } from "@/state/calculation-store";
 import {
@@ -40,6 +41,7 @@ function HistoryPage() {
   const premium = usePremium();
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const backfilled = useRef(false);
+  useEffect(() => { trackEvent("history_open"); }, []);
 
   // The server only knows which purchases are verified. Everything shown here
   // (address, size, production) is read from the local snapshot on this device.

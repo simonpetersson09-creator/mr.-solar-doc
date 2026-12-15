@@ -1,0 +1,2 @@
+ALTER TABLE public.app_events ADD COLUMN IF NOT EXISTS detail text;
+COMMENT ON COLUMN public.app_events.detail IS 'Allowlisted short code describing the event (time bucket, chosen method, error kind, purchase outcome). Never free text or entered values.';

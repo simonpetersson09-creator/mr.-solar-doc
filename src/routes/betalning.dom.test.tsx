@@ -10,7 +10,7 @@ vi.mock("@tanstack/react-query", () => ({ useQueryClient: () => ({ invalidateQue
 vi.mock("@/hooks/use-premium", () => ({ PREMIUM_QUERY_KEY: ["premium"], usePremium: () => ({ active: false }) }));
 vi.mock("@/hooks/use-app-locale", () => ({ useAppLocale: () => ({ locale: "sv-SE" }) }));
 vi.mock("@/lib/dev-unlock", () => ({ isDevUnlock: () => false }));
-vi.mock("@/services/stats", () => ({ trackEvent: vi.fn() }));
+vi.mock("@/services/stats", () => ({ trackEvent: vi.fn(), trackDetail: vi.fn(), trackStepChoice: vi.fn(), resetStepChoices: vi.fn() }));
 vi.mock("@/services/native-service", () => ({ haptic: vi.fn(), isAndroidApp: () => false }));
 vi.mock("@/services/purchase-recovery", () => ({ drainPurchaseTransactions: vi.fn() }));
 vi.mock("@/services/solar-report-service", () => ({ reportLanguage: () => "sv" }));

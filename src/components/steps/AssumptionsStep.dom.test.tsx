@@ -5,6 +5,7 @@ import { AssumptionsStep } from "./AssumptionsStep";
 import { useWizardStore } from "@/state/wizard-store";
 import { initialWizardState } from "@/state/wizard-initial-state";
 
+vi.mock("@/services/stats", () => ({ trackEvent: vi.fn(), trackDetail: vi.fn(), trackStepChoice: vi.fn(), resetStepChoices: vi.fn() }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("@/hooks/use-app-locale", () => ({ useAppLocale: () => ({ locale: "sv-SE" }) }));
 vi.mock("@/hooks/use-calculation", () => ({

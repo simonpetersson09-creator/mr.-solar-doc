@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { trackDetail, trackStepChoice } from "@/services/stats";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CalendarRange, CheckCircle2, ChevronDown, ChevronRight, FileUp, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -78,6 +79,10 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
    * user denied camera access and the web view reports an error), it must never
    * take the app down — show the retry state instead.
    */
+  // Anonymous statistics: the bill could not be read. Never the file or its content.
+  const billUnreadable = parseStatus === "error" || parseStatus === "ambiguous";
+  useEffect(() => { if (billUnreadable) trackDetail("error_shown", "bill_unreadable", 3); }, [billUnreadable]);
+
   const openFilePicker = () => {
     try {
       fileInputRef.current?.click();
@@ -116,6 +121,7 @@ export function ConsumptionStep({ totalSteps, onBack, onNext }: ConsumptionStepP
   };
 
   const handleFile = async (file: File) => {
+    trackStepChoice(3, "consumption_bill");
     setParsing(true);
     setParseStatus(null);
     setFileName(file.name);
@@ -248,6 +254,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
           aria-selected={entryMode === "annual"}
           onClick={() => {
             void haptic("light");
+            trackStepChoice(3, "consumption_annual");
             setEntryMode("annual");
             setUseMonthly(false);
           }}
@@ -266,6 +273,7 @@ className="font-display h-12 w-full rounded-full bg-primary text-[15px] font-bol
           aria-selected={entryMode === "monthly"}
           onClick={() => {
             void haptic("light");
+            trackStepChoice(3, "consumption_monthly");
             setEntryMode("monthly");
             setUseMonthly(true);
           }}

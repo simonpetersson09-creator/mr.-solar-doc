@@ -46,6 +46,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useWizardStore } from "@/state/wizard-store";
+import { trackDetail } from "@/services/stats";
 import { drainPurchaseTransactions } from "@/services/purchase-recovery";
 import { PREMIUM_QUERY_KEY, usePremium } from "@/hooks/use-premium";
 import { CALCULATION_VERSION } from "@/config/constants";
@@ -191,10 +192,12 @@ function SettingsPage() {
           }),
       });
       await queryClient.invalidateQueries({ queryKey: ["purchase-status"] });
+      trackDetail("settings_restore", status.active ? "restored" : "nothing");
       if (status.active) toast.success(t("premium.restoredPremium"));
       else toast.info(t("premium.nothingToRestore"));
     } catch (error) {
       console.warn("[iap] restore failed", describePurchaseError(error));
+      trackDetail("settings_restore", "failed");
       toast.error(t("premium.restoreFailed"));
     } finally {
       setRestoring(false);

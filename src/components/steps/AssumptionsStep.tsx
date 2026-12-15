@@ -27,6 +27,7 @@ import {
   type PriceScenarioId,
 } from "@/config/constants";
 import { haptic } from "@/services/native-service";
+import { trackStepChoice } from "@/services/stats";
 import type { LoadProfileClass } from "@/lib/calc/self-consumption";
 import { selfConsumptionCapNoteKey } from "@/lib/self-consumption-cap-note";
 import { DAILY_WEIGHTS, type HourlyProfile } from "@/lib/calc/hourly-comparison";
@@ -319,7 +320,7 @@ export function AssumptionsStep({
           variant="ghost"
           aria-expanded={pricesOpen}
           aria-controls="step5-prices"
-          onClick={() => setPricesOpen((open) => !open)}
+          onClick={() => { trackStepChoice(5, "prices_open"); setPricesOpen((open) => !open); }}
           className="h-auto w-full justify-start gap-3 whitespace-normal p-0 text-start hover:bg-transparent"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">
@@ -376,7 +377,7 @@ export function AssumptionsStep({
                   type="button"
                   variant="secondary"
                   className="h-auto min-h-10 w-full whitespace-normal rounded-full text-xs"
-                  onClick={() => setEditingPrices(true)}
+                  onClick={() => { trackStepChoice(5, "prices_edit"); setEditingPrices(true); }}
                 >
                   {t("step5.edit")}
                 </Button>
@@ -460,7 +461,7 @@ export function AssumptionsStep({
           variant="ghost"
           aria-expanded={fineTuneOpen}
           aria-controls="step5-fine-tune"
-          onClick={() => setFineTuneOpen((open) => !open)}
+          onClick={() => { trackStepChoice(5, "finetune_open"); setFineTuneOpen((open) => !open); }}
           className="h-auto w-full justify-start gap-3 whitespace-normal p-0 text-start hover:bg-transparent"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">
@@ -565,7 +566,7 @@ export function AssumptionsStep({
           variant="ghost"
           aria-expanded={scenarioOpen}
           aria-controls="step5-scenario"
-          onClick={() => setScenarioOpen((open) => !open)}
+          onClick={() => { trackStepChoice(5, "scenario_open"); setScenarioOpen((open) => !open); }}
           className="h-auto w-full justify-start gap-3 whitespace-normal p-0 text-start hover:bg-transparent"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-yellow text-foreground">

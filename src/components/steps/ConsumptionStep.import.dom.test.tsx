@@ -6,6 +6,7 @@ import { useWizardStore } from "@/state/wizard-store";
 import { initialWizardState } from "@/state/wizard-initial-state";
 import { parseConsumptionText } from "@/lib/parse-consumption-document";
 
+vi.mock("@/services/stats", () => ({ trackEvent: vi.fn(), trackDetail: vi.fn(), trackStepChoice: vi.fn(), resetStepChoices: vi.fn() }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string) => key,

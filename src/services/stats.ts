@@ -7,15 +7,8 @@ import { getPlatform } from "@/services/native-service";
 import { usePurchaseStore } from "@/state/purchase-store";
 import { useWizardStore } from "@/state/wizard-store";
 import type { AdLaunchEvent } from "@/lib/ad-launch-events";
+import type { DetailUsageEvent, PlainUsageEvent, UsageDetail } from "@/lib/stat-events";
 
-type StatEvent =
-  | "app_open"
-  | "wizard_start"
-  | "step_view"
-  | "calculate"
-  | "paywall_view"
-  | "purchase_tap_unlock"
-  | "purchase_tap_premium";
 
 /** Ad telemetry uses existing anonymous app IDs, never web or consent values. */
 export function trackAdLaunchEvent(event: AdLaunchEvent): void {
@@ -25,7 +18,29 @@ export function trackAdLaunchEvent(event: AdLaunchEvent): void {
   } catch { /* Do not interfere with ads. */ }
 }
 
-export function trackEvent(event: StatEvent | AdLaunchEvent, step?: number): void {
+/** Events with a detail code: the code must come from the shared catalogue. */
+export function trackDetail<E extends DetailUsageEvent>(event: E, detail: UsageDetail<E>, step?: number): void {
+  send(event, step, detail);
+}
+
+const choicesSent = new Set<string>();
+/** A chosen input method, reported at most once per step visit. */
+export function trackStepChoice(step: number, detail: UsageDetail<"step_choice">): void {
+  const key = `${step}:${detail}`;
+  if (choicesSent.has(key)) return;
+  choicesSent.add(key);
+  send("step_choice", step, detail);
+}
+/** Called when a step is (re)entered so its choices can be reported again. */
+export function resetStepChoices(): void {
+  choicesSent.clear();
+}
+
+export function trackEvent(event: PlainUsageEvent | AdLaunchEvent, step?: number): void {
+  send(event, step);
+}
+
+function send(event: string, step?: number, detail?: string): void {
   if (typeof window === "undefined") return;
   try {
     const platform = getPlatform();
@@ -35,6 +50,7 @@ export function trackEvent(event: StatEvent | AdLaunchEvent, step?: number): voi
       deviceId: usePurchaseStore.getState().ensureDeviceId(),
       event,
       step,
+      detail,
       country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
       platform,
       language: i18n.language?.slice(0, 20),

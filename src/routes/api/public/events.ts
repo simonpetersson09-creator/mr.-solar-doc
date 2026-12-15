@@ -41,6 +41,7 @@ export const Route = createFileRoute("/api/public/events")({
           device_id: e.deviceId,
           event: e.event,
           step: e.step ?? null,
+          detail: e.detail ?? null,
           country: e.country ?? null,
           platform: e.platform,
           language: e.language ?? null,

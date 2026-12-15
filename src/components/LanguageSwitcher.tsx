@@ -12,6 +12,7 @@ import {
   SUPPORTED_LANGUAGES,
   normaliseLanguage,
 } from "@/i18n/languages";
+import { trackEvent } from "@/services/stats";
 import { updateSettings } from "@/services/settings-service";
 import { useAppLocale } from "@/hooks/use-app-locale";
 import { getMarketConfig } from "@/config/markets";
@@ -40,7 +41,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       onValueChange={(value) => {
         const next = normaliseLanguage(value);
         updateSettings({ language: next, languageChosenManually: true });
-        void i18n.changeLanguage(next);
+        void i18n.changeLanguage(next).then(() => trackEvent("settings_language"));
       }}
     >
       <SelectTrigger
