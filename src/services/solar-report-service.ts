@@ -18,6 +18,7 @@ import {
 } from "@/lib/connection-display";
 
 import { BRAND_RGB } from "@/config/brand";
+import { defaultCompassAzimuthForLatitude } from "@/lib/geo/hemisphere";
 
 import { shareFile, type ShareOutcome } from "./native-service";
 import {
@@ -128,6 +129,8 @@ origin: Record<ValueOrigin, string>;
   panelAssumptionLines?: string[];
   /** Copy for the sensitivity analysis page (paid report only). */
   sensitivity?: SensitivityCopy;
+  /** Explains the compass value, e.g. "Azimuth (180° = south)". */
+  azimuthHint?: string;
   /** Heading for the installer checklist page. */
   installerChecklistTitle: string;
   /** Checklist lines; may contain {{acPower}}, {{production}}, {{kwp}}, {{investment}}. */
@@ -1018,6 +1021,28 @@ export function generateReportBlob(options: ReportOptions): Blob {
     result.investment.quotePaybackYears ?? result.investment.acceptedPaybackYears;
   const priceChangePercent = result.lifetime.annualPriceChangeRate * 100;
   const priceChangeIsFlat = Math.abs(priceChangePercent) < 0.05;
+  // Same compass value as the result page's details.
+  const roofDirectionDegrees = result.resource.orientationAssumed
+    ? defaultCompassAzimuthForLatitude(result.location.latitude)
+    : (result.resource.azimuthDegrees ??
+      { south: 180, southeast: 135, southwest: 225, east: 90, west: 270, unknown: null }[
+        result.resource.orientation
+      ]);
+  const coordinate = (value: number) =>
+    formatNumber(Math.abs(value), locale, { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+  // The fuse's theoretical limit is only its own row when it differs from the
+  // PV limit the calculation uses — otherwise it repeats the same figure.
+  const fuseLimitRows: Row[] =
+    formatDecimal(result.presentation.maxAcPowerKw, locale, 1) ===
+    formatDecimal(result.pvPowerLimitKw, locale, 1)
+      ? []
+      : [
+          {
+            label: f.maxAc,
+            value: `${formatDecimal(result.presentation.maxAcPowerKw, locale, 1)} kW`,
+            origin: "calculated",
+          },
+        ];
 
   // Executive summary: the four figures a homeowner actually decides on.
   report.sectionTitle(labels.summary);
@@ -1044,7 +1069,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
       label: f["acceptedPayback"] ?? f["paybackTime"] ?? "",
       value: economicsIncomplete
         ? labels.economicsRequiresPriceShort
-        : `${formatDecimal(paybackValue, locale, 1)} ${f["yearsUnit"] ?? ""}`,
+        : `${Number.isInteger(Math.round(paybackValue * 10) / 10) ? formatNumber(Math.round(paybackValue), locale) : formatDecimal(paybackValue, locale, 1)} ${f["yearsUnit"] ?? ""}`,
     },
     {
       label: (f["savings30"] ?? f.savings).replace(
@@ -1168,25 +1193,24 @@ export function generateReportBlob(options: ReportOptions): Blob {
           .replace("{{phases}}", String(result.grid.phases)),
         origin: "assumed",
       },
-      {
-        label: f.maxAc,
-        value: `${formatDecimal(result.presentation.maxAcPowerKw, locale, 1)} kW`,
-        origin: "calculated",
-      },
-      {
-        label: f.orientation,
-        value: f[`orientation_${result.resource.orientation}`] ?? result.resource.orientation,
-        origin: result.resource.orientationAssumed ? "assumed" : "user",
-      },
-      ...(result.resource.azimuthDegrees != null
+      ...fuseLimitRows,
+      ...(labels.pvLimitLabel
         ? [
             {
-              label: f.exactOrientation,
-              value: `${formatNumber(result.resource.azimuthDegrees, locale)}°`,
-              origin: "user" as ValueOrigin,
+              label: labels.pvLimitLabel,
+              value: `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
+              origin: "calculated" as ValueOrigin,
             },
           ]
         : []),
+      {
+        label: f.orientation,
+        value:
+          roofDirectionDegrees != null
+            ? `${formatNumber(roofDirectionDegrees, locale)}°${labels.azimuthHint ? ` – ${labels.azimuthHint}` : ""}`
+            : (f[`orientation_${result.resource.orientation}`] ?? result.resource.orientation),
+        origin: result.resource.orientationAssumed ? "assumed" : "user",
+      },
       {
         label: f.tilt,
         value:
@@ -1197,7 +1221,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
       },
       {
         label: f.coordinates,
-        value: `${result.location.latitude.toFixed(5)}, ${result.location.longitude.toFixed(5)}`,
+        value: `${coordinate(result.location.latitude)}° ${result.location.latitude < 0 ? "S" : "N"}, ${coordinate(result.location.longitude)}° ${result.location.longitude < 0 ? "W" : "E"}`,
         origin: "user",
       },
     ],
@@ -1242,13 +1266,8 @@ export function generateReportBlob(options: ReportOptions): Blob {
       origin: "user",
     },
   ];
-  consumptionRows.splice(1, 0, {
-    label: f["consumptionSource"] ?? f.dataSource,
-    value: labels.consumptionSource,
-    origin: result.consumption.isEstimated ? "assumed" : "user",
-  });
   if (labels.consumptionShape) {
-    consumptionRows.splice(2, 0, {
+    consumptionRows.splice(1, 0, {
       label: f["consumptionShape"] ?? f.dataSource,
       value: labels.consumptionShape,
       origin: "user",
@@ -1551,12 +1570,12 @@ export function generateReportBlob(options: ReportOptions): Blob {
         {
           label: labels.pvLimitLabel,
           value: `${formatDecimal(result.pvPowerLimitKw, locale)} kW`,
-          origin: "external" as const,
+          origin: "calculated" as const,
         },
         {
           label: labels.bindingLimitLabel,
           value: labels.bindingLimitValue ?? "",
-          origin: "external" as const,
+          origin: "calculated" as const,
         },
       ],
       labels.origin,
@@ -1599,27 +1618,6 @@ export function generateReportBlob(options: ReportOptions): Blob {
         value: `${formatNumber(result.presentation.selfConsumptionPercent, locale)} % – ${selfConsumptionSourceLabel}`,
         origin: selfConsumptionOrigin,
       },
-      ...(labels.selfConsumptionMode
-        ? [
-            {
-              label: labels.selfConsumptionMode.label,
-              value: labels.selfConsumptionMode.value,
-              origin:
-                result.selfConsumptionSource === "user-override"
-                  ? ("user" as const)
-                  : ("assumed" as const),
-            },
-          ]
-        : []),
-      ...(labels.loadProfile && result.selfConsumptionSource !== "user-override"
-        ? [
-            {
-              label: labels.loadProfile.label,
-              value: labels.loadProfile.value,
-              origin: "assumed" as const,
-            },
-          ]
-        : []),
       {
         label: f["selfConsumedValueRate"] ?? f.assumedPrice,
         value: rate(
@@ -1646,15 +1644,10 @@ export function generateReportBlob(options: ReportOptions): Blob {
     ],
     labels.origin,
   );
-  if (labels.loadProfile && result.selfConsumptionSource !== "user-override") {
-    report.paragraph(labels.loadProfile.note);
-  }
   if (labels.selfConsumptionMode?.note) report.paragraph(labels.selfConsumptionMode.note);
   if (labels.selfConsumptionCappedNote) {
     report.paragraph(labels.selfConsumptionCappedNote);
   }
-  if (labels.clippingNote) report.paragraph(labels.clippingNote);
-  if (labels.shadingNote) report.paragraph(labels.shadingNote);
   report.paragraph(f["priceMethodNote"] ?? "");
 
   report.paragraph(
@@ -1677,11 +1670,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
           .replace("{{phases}}", String(result.grid.phases)),
         origin: "assumed",
       },
-      {
-        label: f.maxAc,
-        value: `${formatDecimal(result.presentation.maxAcPowerKw, locale, 1)} kW`,
-        origin: "calculated",
-      },
+      ...fuseLimitRows,
     ],
     labels.origin,
   );
@@ -1720,7 +1709,7 @@ export function generateReportBlob(options: ReportOptions): Blob {
       labels.installerChecklistTitle,
       labels.installerChecklistItems.map((item) =>
         item
-          .replaceAll("{{acPower}}", `${formatDecimal(result.presentation.maxAcPowerKw, locale, 1)} kW AC`)
+          .replaceAll("{{acPower}}", `${formatInverterPower(result, locale)} AC`)
           .replaceAll(
             "{{production}}",
             `${formatNumber(result.presentation.annualProductionKwh, locale)} kWh ${f["perYearShort"] ?? ""}`.trim(),

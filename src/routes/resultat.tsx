@@ -143,7 +143,7 @@ const [showInvestmentInfo, setShowInvestmentInfo] = useState(false);
           : result.pvLimitBinding === "capacity-share"
             ? "result.bindingCapacityShare"
             : result.pvLimitBinding === "connection-capacity"
-              ? "result.bindingConnectionCapacity"
+              ? connectionLabelKey(result.connection)
               : "result.bindingPvRule",
       );
       const labels: ReportLabels = {
@@ -232,6 +232,7 @@ origin: rt("report.origin", { returnObjects: true }) as ReportLabels["origin"],
         sensitivity: rt("sensitivity", { returnObjects: true }) as NonNullable<
           ReportLabels["sensitivity"]
         >,
+        azimuthHint: rt("resultDetails.azimuth"),
         faqTitle: rt("report.faqTitle"),
         faqItems: rt("report.faqItems", { returnObjects: true }) as ReportLabels["faqItems"],
       };

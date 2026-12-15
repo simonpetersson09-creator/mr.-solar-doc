@@ -837,7 +837,7 @@ export const sv = {
       specificYieldNote:
         "Produktionspotentialen är platsens beräknade produktion per installerad kWp, för ditt taks riktning och lutning. Det är inte anläggningens totala årsproduktion.",
       investmentNote:
-        "Maxinvesteringen visar ungefär hur mycket anläggningen får kosta för att motsvara den valda återbetalningstiden utifrån det ackumulerade ekonomiska värde kalkylen räknar fram fram till det året. Beräkningen påverkas bland annat av antagen förändring av elvärden och av produktionsdegradering. Beloppet är inte ett uppskattat marknadspris eller en offert.",
+        "Maxinvesteringen visar ungefär hur mycket anläggningen får kosta för att motsvara den valda återbetalningstiden utifrån det ackumulerade ekonomiska värde kalkylen räknar fram till det året. Beräkningen påverkas bland annat av antagen förändring av elvärden och av produktionsdegradering. Beloppet är inte ett uppskattat marknadspris eller en offert.",
       assumptionsProduction: "Produktion",
       assumptionsEconomy: "Ekonomi",
       assumptionsTechnical: "Teknik",
