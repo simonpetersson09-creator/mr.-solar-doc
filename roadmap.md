@@ -1,5 +1,9 @@
 # Roadmap
 
+## Stöd för 500 kW växelriktare
+- [x] Höj fri anslutningsinmatning till 800 A respektive 500 kW/kVA; behåll katalogtaket 500 kW AC, paneltaket 675 kWp och befintliga fas-/PV-regler.
+- [x] 104 riktade tester godkända: 500 kW AC via A/kW/kVA, högst 675 kWp/35 % och högst 1 % kapning med timdata. Körande app: 800 A godkänns och bevaras efter omladdning, 801 A stoppas. Typkontroll godkänd; inget publicerat eller provat på fysisk telefon.
+
 ## Växelriktare efter kapningsförlust
 - [x] Med timdata: samma paneler, minsta växelriktare med högst 35 % överdimensionering (tidigare 30 %) och högst 1 % kapning, en enhet före flera; färre paneler bara när anslutningen kräver det. Utan timdata gäller tidigare regel.
 - [x] Visa valet i beräkningsdetaljer och PDF på 29 språk; regeltester tillagda.

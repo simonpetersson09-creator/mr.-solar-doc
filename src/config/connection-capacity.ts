@@ -166,14 +166,18 @@ export function connectionCapacityUnit(type: ConnectionCapacityInputType): strin
   return type === "amperage" ? "A" : type === "contracted-kva" ? "kVA" : "kW";
 }
 
-/** Plausibility bounds per input type for free-form entry. */
+/** Free-form connection bounds covering systems up to 500 kW AC.
+ * 800 A carries about 554 kW at three-phase 400 V; the inverter catalogue
+ * still caps supported three-phase inverter power at 500 kW.
+ * These are input bounds, never permission to exceed service/PV limits.
+ */
 export const CAPACITY_BOUNDS: Record<
   ConnectionCapacityInputType,
   { min: number; max: number }
 > = {
-  amperage: { min: 6, max: 400 },
-  "contracted-kva": { min: 1, max: 250 },
-  "contracted-kw": { min: 1, max: 250 },
+  amperage: { min: 6, max: 800 },
+  "contracted-kva": { min: 1, max: 500 },
+  "contracted-kw": { min: 1, max: 500 },
 };
 
 export function isValidConnectionCapacity(capacity: ConnectionCapacity | null): boolean {

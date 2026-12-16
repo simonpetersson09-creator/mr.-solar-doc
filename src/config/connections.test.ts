@@ -7,6 +7,7 @@ import {
 import {
   connectionCapacityAmount,
   connectionCapacityToMaxAcPowerKw,
+  isValidConnectionCapacity,
   type ConnectionCapacity,
 } from "./connection-capacity";
 
@@ -17,6 +18,31 @@ const amountsOf = (countryCode: string) =>
   getConnectionConfig(countryCode).connectionOptions.map((o) =>
     connectionCapacityAmount(o.capacity),
   );
+
+describe("large connection input bounds", () => {
+  it("accepts up to 800 A and rejects larger or non-finite values", () => {
+    const capacity = (amperageA: number): ConnectionCapacity => ({
+      type: "amperage", amperageA, serviceType: "three-phase", voltageV: 400, frequencyHz: 50,
+    });
+    expect(isValidConnectionCapacity(capacity(800))).toBe(true);
+    expect(isValidConnectionCapacity(capacity(801))).toBe(false);
+    expect(isValidConnectionCapacity(capacity(5))).toBe(false);
+    expect(isValidConnectionCapacity(capacity(Infinity))).toBe(false);
+    expect(connectionCapacityToMaxAcPowerKw(capacity(800))).toBeCloseTo(554.256258, 6);
+  });
+
+  it("accepts contracted power up to 500 kW", () => {
+    expect(isValidConnectionCapacity({ type: "contracted-kw", kw: 500 })).toBe(true);
+    expect(isValidConnectionCapacity({ type: "contracted-kw", kw: 501 })).toBe(false);
+    expect(isValidConnectionCapacity({ type: "contracted-kw", kw: 0 })).toBe(false);
+  });
+
+  it("accepts contracted apparent power up to 500 kVA", () => {
+    expect(isValidConnectionCapacity({ type: "contracted-kva", kva: 500 })).toBe(true);
+    expect(isValidConnectionCapacity({ type: "contracted-kva", kva: 501 })).toBe(false);
+    expect(isValidConnectionCapacity({ type: "contracted-kva", kva: 0 })).toBe(false);
+  });
+});
 
 describe("country connection config", () => {
   it("a Swedish address gets the Swedish ampere options", () => {

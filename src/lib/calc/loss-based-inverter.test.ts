@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { selectLossBasedSystem, type HourlySeries } from "./loss-based-inverter";
 import type { InverterOption } from "@/config/inverter-catalog";
+import { buildInverterOptions, inverterCatalogFor } from "@/config/inverter-catalog";
 
 /** One year, every day: 8 h at `peak` W per kWp and 8 h at half of it. */
 function series(peakW: number): HourlySeries {
@@ -19,6 +20,21 @@ const single = (kw: number): InverterOption => ({ unitKw: kw, unitCount: 1, tota
 const panel = 0.43;
 
 describe("loss-based inverter rule", () => {
+  it("supports a near-675 kWp array on 500 kW AC with at most 1 % clipping", () => {
+    const r = selectLossBasedSystem({
+      targetPanelCount: Math.floor(675 / panel), minPanelCount: 1,
+      panelPowerKwp: panel,
+      inverters: buildInverterOptions(inverterCatalogFor({ serviceType: "three-phase" }), 554.256258),
+      series: series(700),
+    })!;
+    expect(r.option.totalAcKw).toBe(500);
+    expect(r.option.unitCount).toBe(1);
+    expect(r.panelCount).toBe(Math.floor(675 / panel));
+    expect(r.panelCount * panel).toBeLessThanOrEqual(675);
+    expect((r.panelCount * panel) / r.option.totalAcKw).toBeLessThanOrEqual(1.35);
+    expect(r.clipping.annualLossShare).toBeLessThanOrEqual(0.01);
+  });
+
   it("picks the smallest inverter within 35 % when clipping is negligible", () => {
     const r = selectLossBasedSystem({ targetPanelCount: 25, minPanelCount: 1, panelPowerKwp: panel, inverters: [7, 8, 9, 10, 12].map(single), series: series(700) })!;
     expect(r.option.totalAcKw).toBe(8);

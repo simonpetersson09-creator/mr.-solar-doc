@@ -6,7 +6,7 @@ import {
 } from "@/config/inverter-catalog";
 import { getPvConnectionRules, resolvePvPowerLimit } from "@/config/pv-connection-rules";
 import { getConnectionConfig } from "@/config/connections";
-import { connectionCapacityAmount } from "@/config/connection-capacity";
+import { connectionCapacityAmount, connectionCapacityToMaxAcPowerKw } from "@/config/connection-capacity";
 import { calculateSolarSystem } from "./engine";
 import type { CalculationInput } from "./types";
 import type { ServiceType } from "@/config/grid";
@@ -155,6 +155,37 @@ describe("PV rules see the electrical service", () => {
 });
 
 describe("engine picks products that exist for the service", () => {
+  it.each(["amperage", "contracted-kw", "contracted-kva"] as const)(
+    "reaches 500 kW AC through %s without exceeding the panel ceiling",
+    (type) => {
+      const profile = { serviceType: "three-phase" as const, voltageV: 400, frequencyHz: 50 };
+      const capacity = type === "amperage"
+        ? { type, amperageA: 800, ...profile }
+        : type === "contracted-kw"
+          ? { type, kw: 500, ...profile }
+          : { type, kva: 500, ...profile };
+      const maxAcPowerKw = connectionCapacityToMaxAcPowerKw(capacity);
+      const pvLimit = resolvePvPowerLimit({
+        connectionCapacityKw: maxAcPowerKw,
+        rules: getPvConnectionRules("SE"),
+        ...profile,
+      });
+      const fixture = input({
+        maxAcPowerKw, pvPowerLimitKw: pvLimit.maxPvAcKw,
+        serviceType: "three-phase", gridVoltageV: 400,
+      });
+      fixture.consumption = { annualKwh: 1_000_000, monthlyKwh: null };
+      const result = calculateSolarSystem(fixture);
+      expect(result.inverterKw).toBe(500);
+      expect(result.inverterUnitCount).toBe(1);
+      // The profile rule may recommend less than the absolute panel ceiling;
+      // 35 % is a maximum, not a sizing target.
+      expect(result.installedKwp).toBeLessThanOrEqual(675);
+      expect(result.dcAcRatio).toBeLessThanOrEqual(1.35);
+      expect(result.inverterKw).toBeLessThanOrEqual(pvLimit.maxPvAcKw);
+    },
+  );
+
   it("never recommends a three-phase product on a single-phase supply", () => {
     const result = calculateSolarSystem(
       input({ maxAcPowerKw: 18.4, serviceType: "single-phase", gridVoltageV: 230 }, "PL"),
