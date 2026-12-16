@@ -78,10 +78,11 @@ describe("calculateSolarSystem – rounding consistency", () => {
         result.lifetime.years[0]!.economicValue,
         6,
       );
-      expect(result.investment.annualEconomicValue).toBeCloseTo(
-        result.presentation.annualSavings,
-        0,
-      );
+      // The presented total is the sum of two rounded parts, so it may differ
+      // from the unrounded value by up to one unit.
+      expect(
+        Math.abs(result.investment.annualEconomicValue - result.presentation.annualSavings),
+      ).toBeLessThanOrEqual(1);
       // Accumulated value over the accepted payback time (degradation +
       // electricity price scenario), unrounded.
       const years = result.investment.acceptedPaybackYears;

@@ -9,7 +9,9 @@
  * Fewer units win over a smaller total when no prices are known. When the
  * connection allows no passing inverter for the target array, panels are
  * removed one at a time until a pair passes (panels and inverter are chosen
- * together). Without hourly data the caller keeps the profile-based selector.
+ * together). Without hourly data `selectRatioBasedSystem` aims at the same
+ * array size but can only check DC/AC, so clipping stays reported as not
+ * modelled.
  */
 
 import { ABSOLUTE_MAX_DC_AC_RATIO } from "@/config/constants";
@@ -113,6 +115,48 @@ export function selectLossBasedSystem(params: {
       }
     }
     return { panelCount: count, option: chosen.option, clipping: chosen.model, smallerAlternative };
+  }
+  return null;
+}
+
+export interface RatioBasedSelection {
+  panelCount: number;
+  option: InverterOption;
+}
+
+/**
+ * Reserve rule without hourly data: the same array target as the loss rule,
+ * checked against DC/AC only. An inverter inside the profile's preferred
+ * DC/AC ceiling wins over one that needs the absolute ceiling; then fewer
+ * units, then the smaller total. Clipping is NOT verified here.
+ */
+export function selectRatioBasedSystem(params: {
+  targetPanelCount: number;
+  /** Lowest count worth returning (exclusive of the profile selection). */
+  minPanelCount: number;
+  panelPowerKwp: number;
+  /** Already limited to the connection's AC ceiling. */
+  inverters: InverterOption[];
+  preferredMaxDcAcRatio: number;
+}): RatioBasedSelection | null {
+  const panel = params.panelPowerKwp;
+  const options = params.inverters.filter((o) => o.totalAcKw > 0);
+  if (options.length === 0 || panel <= 0) return null;
+  const preferredMax = Math.min(params.preferredMaxDcAcRatio, ABSOLUTE_MAX_DC_AC_RATIO);
+
+  for (let count = params.targetPanelCount; count >= params.minPanelCount; count -= 1) {
+    const kwp = count * panel;
+    const passing = options
+      .map((option) => ({ option, ratio: kwp / option.totalAcKw }))
+      .filter((c) => c.ratio <= ABSOLUTE_MAX_DC_AC_RATIO + EPS);
+    if (passing.length === 0) continue;
+    const preferred = passing.filter((c) => c.ratio <= preferredMax + EPS);
+    const pool = preferred.length > 0 ? preferred : passing;
+    pool.sort(
+      (a, b) =>
+        a.option.unitCount - b.option.unitCount || a.option.totalAcKw - b.option.totalAcKw,
+    );
+    return { panelCount: count, option: pool[0]!.option };
   }
   return null;
 }

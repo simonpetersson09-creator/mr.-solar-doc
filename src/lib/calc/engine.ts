@@ -25,7 +25,7 @@ import { buildLifetimeProjection } from "./degradation";
 import { dcAcRatio, oversizingPercent } from "./inverter-sizing";
 import { applyClippingLoss, clippingModelMatchesRatio, type ClippingLossModel } from "./clipping";
 import { evaluateSystemCandidate } from "./candidate-selection";
-import { selectLossBasedSystem } from "./loss-based-inverter";
+import { selectLossBasedSystem, selectRatioBasedSystem } from "./loss-based-inverter";
 import {
   DEFAULT_GRID_FREQUENCY_HZ,
   SERVICE_TYPE_FOR_PHASE_COUNT,
@@ -214,54 +214,76 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
   let best = selection.best;
   let lossClipping: ClippingLossModel | null = null;
   let inverterChoice: CalculationResult["inverterChoice"] = { rule: "profile", smallerAlternative: null };
+  const minCount = Math.max(1, Math.ceil((MIN_RECOMMENDED_KWP - 1e-9) / panelPowerKwp));
+  const maxCount = Math.max(minCount, Math.floor((MAX_RECOMMENDED_KWP + 1e-9) / panelPowerKwp));
+  // The array aims at the motivated size (consumption parity, capped by the
+  // connection at the absolute DC/AC ceiling) instead of the profile
+  // selector's narrow DC/AC window, and never below the profile selection.
+  // With hourly data the loss rule removes panels until DC/AC and clipping
+  // both pass; without it the reserve rule checks DC/AC only.
+  const motivatedKwp = Math.min(sizing.referenceKwp, acCeilingKw * ABSOLUTE_MAX_DC_AC_RATIO);
+  const motivatedCount = Math.round(motivatedKwp / panelPowerKwp + 1e-9);
+  const targetCount = Math.min(
+    maxCount,
+    Math.max(minCount, selection.best.panelCount, motivatedCount),
+  );
+  const connectionInverters = inverterOptions.filter((o) => o.totalAcKw <= acCeilingKw + 1e-9);
+  const candidateFor = (count: number, option: (typeof inverterOptions)[number]) =>
+    evaluateSystemCandidate({
+      panelCount: count,
+      panelPowerKwp,
+      inverterKw: option.totalAcKw,
+      unitKw: option.unitKw,
+      unitCount: option.unitCount,
+      targetKwp: sizing.recommendedKwp,
+      targetRange: targetDcAcRange,
+      monthlyKwhPerKwp: input.resource.monthlyKwhPerKwp,
+      annualConsumptionKwh: input.consumption.annualKwh,
+      monthlyConsumptionKwh: input.consumption.monthlyKwh,
+      solarSeasonProductionShare,
+    });
+  let reserveSized = false;
   if (input.hourlySeries && input.hourlySeries.hourly.length > 0) {
-    const minCount = Math.max(1, Math.ceil((MIN_RECOMMENDED_KWP - 1e-9) / panelPowerKwp));
-    const maxCount = Math.max(minCount, Math.floor((MAX_RECOMMENDED_KWP + 1e-9) / panelPowerKwp));
-    // The array aims at the motivated size (consumption parity, capped by the
-    // connection at the absolute DC/AC ceiling) instead of the profile
-    // selector's narrow DC/AC window, and never below the profile selection.
-    // The loss rule below removes panels until DC/AC and clipping both pass.
-    const motivatedKwp = Math.min(
-      sizing.referenceKwp,
-      acCeilingKw * ABSOLUTE_MAX_DC_AC_RATIO,
-    );
-    const motivatedCount = Math.round(motivatedKwp / panelPowerKwp + 1e-9);
-    const targetCount = Math.min(
-      maxCount,
-      Math.max(minCount, selection.best.panelCount, motivatedCount),
-    );
     const lossBased = selectLossBasedSystem({
       targetPanelCount: targetCount,
       minPanelCount: minCount,
       panelPowerKwp,
-      inverters: inverterOptions.filter((o) => o.totalAcKw <= acCeilingKw + 1e-9),
+      inverters: connectionInverters,
       series: input.hourlySeries,
     });
-    const candidate = lossBased
-      ? evaluateSystemCandidate({
-          panelCount: lossBased.panelCount,
-          panelPowerKwp,
-          inverterKw: lossBased.option.totalAcKw,
-          unitKw: lossBased.option.unitKw,
-          unitCount: lossBased.option.unitCount,
-          targetKwp: sizing.recommendedKwp,
-          targetRange: targetDcAcRange,
-          monthlyKwhPerKwp: input.resource.monthlyKwhPerKwp,
-          annualConsumptionKwh: input.consumption.annualKwh,
-          monthlyConsumptionKwh: input.consumption.monthlyKwh,
-          solarSeasonProductionShare,
-        })
-      : null;
+    const candidate = lossBased ? candidateFor(lossBased.panelCount, lossBased.option) : null;
     if (lossBased && candidate) {
       best = candidate;
       lossClipping = lossBased.clipping;
       inverterChoice = { rule: "loss", smallerAlternative: lossBased.smallerAlternative };
     }
+  } else if (targetCount > selection.best.panelCount) {
+    // No hourly data: same array target, DC/AC checked only. The rule stays
+    // "profile" so no clipping claim is shown for an unmodelled system.
+    const reserve = selectRatioBasedSystem({
+      targetPanelCount: targetCount,
+      minPanelCount: selection.best.panelCount + 1,
+      panelPowerKwp,
+      inverters: connectionInverters,
+      preferredMaxDcAcRatio: targetDcAcRange.max,
+    });
+    const candidate = reserve ? candidateFor(reserve.panelCount, reserve.option) : null;
+    if (candidate) {
+      best = candidate;
+      reserveSized = true;
+    }
   }
-  if (inverterChoice.rule === "profile" && !selection.withinTargetRange) {
-    notes.push(
-      selection.targetRangeMiss === "below" ? "dc-ac-below-target" : "dc-ac-above-target",
-    );
+  if (inverterChoice.rule === "profile") {
+    const miss = reserveSized
+      ? best.dcAcRatio < targetDcAcRange.min - 1e-9
+        ? "below"
+        : best.dcAcRatio > targetDcAcRange.max + 1e-9
+          ? "above"
+          : null
+      : selection.withinTargetRange
+        ? null
+        : selection.targetRangeMiss;
+    if (miss) notes.push(miss === "below" ? "dc-ac-below-target" : "dc-ac-above-target");
   }
 
   const inverterKw = best.inverterKw;

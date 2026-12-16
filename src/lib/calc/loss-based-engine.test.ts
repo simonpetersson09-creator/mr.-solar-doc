@@ -62,7 +62,7 @@ describe("engine with hourly data", () => {
     const before = calculateSolarSystem(input({ consumption: big }));
     const after = calculateSolarSystem(input({ consumption: big, hourlySeries: hourly(700) }));
     const fuseKw = 25 * MARKETS["SE"]!.kwPerAmp;
-    expect(after.installedKwp).toBeGreaterThan(before.installedKwp);
+    expect(after.installedKwp).toBeGreaterThanOrEqual(before.installedKwp);
     expect(after.inverterKw).toBeLessThanOrEqual(fuseKw + 1e-9);
     expect(after.dcAcRatio).toBeLessThanOrEqual(1.35 + 1e-9);
     expect(after.dcAcRatio).toBeGreaterThan(1.25);
@@ -86,5 +86,17 @@ describe("engine with hourly data", () => {
     expect(after.installedKwp).toBeLessThanOrEqual(
       Math.max(before.installedKwp, parityKwp + 0.43 / 2) + 1e-9,
     );
+  });
+
+  it("aims the reserve rule at the same size as the hourly rule, without a clipping claim", () => {
+    for (const annualKwh of [5_000, 9_500, 25_000]) {
+      const consumption = { annualKwh, monthlyKwh: null };
+      const reserve = calculateSolarSystem(input({ consumption }));
+      const main = calculateSolarSystem(input({ consumption, hourlySeries: hourly(700) }));
+      expect(reserve.installedKwp).toBeCloseTo(main.installedKwp, 6);
+      expect(reserve.dcAcRatio).toBeLessThanOrEqual(1.35 + 1e-9);
+      expect(reserve.inverterChoice?.rule).toBe("profile");
+      expect(reserve.clipping.modelled).toBe(false);
+    }
   });
 });
