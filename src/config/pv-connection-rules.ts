@@ -16,7 +16,7 @@
  * engine must never contain country-specific numbers.
  */
 
-import type { ServiceType } from "./grid";
+import { SERVICE_TYPE_AC_FACTOR, type ServiceType } from "./grid";
 
 /** How well the PV rules for a country are known. Never hidden from the UI. */
 export type PvRulesStatus = "verified" | "generic";
@@ -267,10 +267,16 @@ export function resolvePvPowerLimit(params: {
   let busbarBasis: BusbarBasis | null = null;
   let busbarLimitKw: number | null = null;
   const serviceA = params.serviceAmperageA;
-  if (rules.busbarBackfeedRule && serviceA && params.voltageV) {
-    const largeService = serviceA > LARGEST_SINGLE_PANEL_SERVICE_A;
-    const knownMain = params.panelMainBreakerA && params.panelMainBreakerA > 0 ? params.panelMainBreakerA : null;
-    const knownBus = params.busbarRatingA && params.busbarRatingA > 0 ? params.busbarRatingA : null;
+  const largeService = serviceA != null && serviceA > LARGEST_SINGLE_PANEL_SERVICE_A;
+  const knownMain = params.panelMainBreakerA && params.panelMainBreakerA > 0 ? params.panelMainBreakerA : null;
+  const knownBus = params.busbarRatingA && params.busbarRatingA > 0 ? params.busbarRatingA : null;
+  // A large three-phase service is a commercial installation: PV is connected
+  // to switchgear sized for it (or on the supply side), so the residential
+  // "200 A sub-panel" assumption is NOT applied. The rule still applies as
+  // soon as the user states the panel the PV connects to.
+  const noPanelAssumption =
+    serviceType === "three-phase" && largeService && knownMain == null && knownBus == null;
+  if (rules.busbarBackfeedRule && serviceA && params.voltageV && !noPanelAssumption) {
     const panelMainBreakerA =
       knownMain ?? (largeService ? SPLIT_SERVICE_ASSUMED_PANEL_A : serviceA);
     const busbarRatingA = knownBus ?? panelMainBreakerA;
@@ -278,8 +284,10 @@ export function resolvePvPowerLimit(params: {
       0,
       rules.busbarBackfeedRule.busbarFactor * busbarRatingA - panelMainBreakerA,
     );
+    // sqrt(3) only for a genuine three-phase panel; split/single-phase use 1.
+    const phaseFactor = serviceType === "three-phase" ? SERVICE_TYPE_AC_FACTOR["three-phase"] : 1;
     busbarLimitKw =
-      (maxBackfeedBreakerA * params.voltageV) /
+      (phaseFactor * maxBackfeedBreakerA * params.voltageV) /
       (rules.busbarBackfeedRule.outputCurrentFactor ?? 1) /
       1000;
     busbarBasis = {

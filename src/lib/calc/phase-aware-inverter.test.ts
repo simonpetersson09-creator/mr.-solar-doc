@@ -6,7 +6,7 @@ import {
 } from "@/config/inverter-catalog";
 import { getPvConnectionRules, resolvePvPowerLimit } from "@/config/pv-connection-rules";
 import { getConnectionConfig } from "@/config/connections";
-import { connectionCapacityAmount, connectionCapacityToMaxAcPowerKw } from "@/config/connection-capacity";
+import { connectionCapacityAmount, connectionCapacityToMaxAcPowerKw, isValidConnectionCapacity } from "@/config/connection-capacity";
 import { calculateSolarSystem } from "./engine";
 import type { CalculationInput } from "./types";
 import type { ServiceType } from "@/config/grid";
@@ -185,6 +185,32 @@ describe("engine picks products that exist for the service", () => {
       expect(result.inverterKw).toBeLessThanOrEqual(pvLimit.maxPvAcKw);
     },
   );
+
+  it.each([
+    ["US", 208, 60], ["US", 480, 60], ["CA", 208, 60], ["CA", 600, 60],
+    ["JP", 200, 50], ["NO", 230, 50], ["BE", 230, 50], ["MX", 220, 60],
+  ] as const)("%s three-phase %s V reaches a 500 kW inverter", (country, voltageV, frequencyHz) => {
+    const profile = { serviceType: "three-phase" as const, voltageV, frequencyHz };
+    const capacity = { type: "amperage" as const, amperageA: 1500, ...profile };
+    expect(isValidConnectionCapacity(capacity)).toBe(true);
+    const maxAcPowerKw = connectionCapacityToMaxAcPowerKw(capacity);
+    const pvLimit = resolvePvPowerLimit({
+      connectionCapacityKw: maxAcPowerKw,
+      rules: getPvConnectionRules(country),
+      serviceType: "three-phase",
+      serviceAmperageA: 1500,
+      voltageV,
+    });
+    const fixture = input(
+      { maxAcPowerKw, pvPowerLimitKw: pvLimit.maxPvAcKw, serviceType: "three-phase", gridVoltageV: voltageV },
+      country,
+    );
+    fixture.consumption = { annualKwh: 1_000_000, monthlyKwh: null };
+    const result = calculateSolarSystem(fixture);
+    expect(result.inverterKw).toBe(500);
+    expect(result.installedKwp).toBeLessThanOrEqual(675);
+    expect(result.dcAcRatio).toBeLessThanOrEqual(1.35);
+  });
 
   it("never recommends a three-phase product on a single-phase supply", () => {
     const result = calculateSolarSystem(

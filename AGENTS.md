@@ -18,7 +18,7 @@
 - The native app talks to the paywall through the stable REST route `/api/public/purchase`, not server-function RPC ids, because RPC ids drift between bundled builds and the published backend.
 - The Android `store`/token columns must keep their unique index on `premium_subscriptions.google_purchase_token` — the Premium upsert depends on it.
 
-- US/CA busbar limit is computed in `resolvePvPowerLimit` from the panel the PV connects to (main breaker + busbar, optional user input), not the total service; unknown values are assumed and returned in `busbarBasis` so the result page and PDF show the same assumption via `src/lib/panel-assumption.ts`. Why: service size and PV panel differ, and assumptions must be visible.
+- US/CA busbar limit is computed in `resolvePvPowerLimit` from the panel the PV connects to (main breaker + busbar, optional user input), not the total service; unknown values are assumed (never for large three-phase services) and returned in `busbarBasis` so the result page and PDF show the same assumption via `src/lib/panel-assumption.ts`. Why: service and PV panel differ; assumptions must be visible.
 - With real hourly data the inverter follows `loss-based-inverter.ts` (same panels as the profile selector; smallest config with DC/AC <= 1.35 and <= 1 % modelled annual clipping; fewer units first; panels reduced only when the connection forces it); without hourly data the profile selector stays unchanged. Why: no hardware prices exist, so the choice is technical and must be explainable on screen and in the PDF.
 - Keep process/classification thresholds separate from enforced AC limits in PV country rules; preserve connection and service constraints. Why: administrative categories must not silently shrink recommendations.
 

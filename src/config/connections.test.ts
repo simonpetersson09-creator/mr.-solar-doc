@@ -20,15 +20,28 @@ const amountsOf = (countryCode: string) =>
   );
 
 describe("large connection input bounds", () => {
-  it("accepts up to 800 A and rejects larger or non-finite values", () => {
+  it("accepts up to 1500 A and rejects larger or non-finite values", () => {
     const capacity = (amperageA: number): ConnectionCapacity => ({
       type: "amperage", amperageA, serviceType: "three-phase", voltageV: 400, frequencyHz: 50,
     });
-    expect(isValidConnectionCapacity(capacity(800))).toBe(true);
-    expect(isValidConnectionCapacity(capacity(801))).toBe(false);
+    expect(isValidConnectionCapacity(capacity(1500))).toBe(true);
+    expect(isValidConnectionCapacity(capacity(1501))).toBe(false);
     expect(isValidConnectionCapacity(capacity(5))).toBe(false);
     expect(isValidConnectionCapacity(capacity(Infinity))).toBe(false);
     expect(connectionCapacityToMaxAcPowerKw(capacity(800))).toBeCloseTo(554.256258, 6);
+  });
+
+  it.each([
+    ["NO/BE three-phase 230 V", 230],
+    ["MX three-phase 220 V", 220],
+    ["US/CA three-phase 208 V", 208],
+    ["JP three-phase 200 V", 200],
+  ])("%s can state a connection carrying 500 kW", (_label, voltageV) => {
+    const capacity: ConnectionCapacity = {
+      type: "amperage", amperageA: 1500, serviceType: "three-phase", voltageV, frequencyHz: 50,
+    };
+    expect(isValidConnectionCapacity(capacity)).toBe(true);
+    expect(connectionCapacityToMaxAcPowerKw(capacity)).toBeGreaterThanOrEqual(500);
   });
 
   it("accepts contracted power up to 500 kW", () => {

@@ -89,3 +89,33 @@ describe("markets without a busbar rule ignore panel details", () => {
     expect(r.busbarLimitKw).toBeNull();
   });
 });
+
+describe("large three-phase (commercial) service", () => {
+  const threePhase = (main: number | null, busbar: number | null, serviceA = 800, voltageV = 480) =>
+    resolvePvPowerLimit({
+      connectionCapacityKw: (Math.sqrt(3) * voltageV * serviceA) / 1000,
+      rules: getPvConnectionRules("US"),
+      serviceType: "three-phase",
+      serviceAmperageA: serviceA,
+      voltageV,
+      panelMainBreakerA: main,
+      busbarRatingA: busbar,
+    });
+
+  it("unknown panel: no residential sub-panel assumption, the connection decides", () => {
+    const r = threePhase(null, null);
+    expect(r.busbarBasis).toBeNull();
+    expect(r.binding).toBe("connection-capacity");
+    expect(r.maxPvAcKw).toBeGreaterThanOrEqual(500);
+  });
+  it("stated panel: the rule applies with the three-phase power formula", () => {
+    const r = threePhase(800, 800);
+    expect(r.binding).toBe("busbar-rule");
+    expect(r.busbarLimitKw).toBeCloseTo((Math.sqrt(3) * 160 * 480) / 1.25 / 1000, 9);
+  });
+  it("small three-phase service keeps the assumed panel", () => {
+    const r = threePhase(null, null, 200, 208);
+    expect(r.busbarBasis).toMatchObject({ panelMainBreakerA: 200, mainAssumed: true });
+    expect(r.busbarLimitKw).toBeCloseTo((Math.sqrt(3) * 40 * 208) / 1.25 / 1000, 9);
+  });
+});

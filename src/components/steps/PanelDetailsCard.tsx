@@ -10,7 +10,7 @@ import { sanitizeNumericInput } from "@/lib/numeric-input";
 import { cn } from "@/lib/utils";
 
 const MIN_A = 30;
-const MAX_A = 1000;
+const MAX_A = 2000;
 
 function chip(active: boolean) {
   return cn(
