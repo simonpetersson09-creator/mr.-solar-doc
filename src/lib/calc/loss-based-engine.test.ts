@@ -47,14 +47,44 @@ describe("engine with hourly data", () => {
     expect(calculateSolarSystem(input()).inverterChoice?.rule).toBe("profile");
   });
 
-  it("uses the loss rule: same array, inverter within 30 % and <= 1 % modelled clipping", () => {
+  it("uses the loss rule: inverter within 35 % and <= 1 % modelled clipping, never fewer panels", () => {
     const before = calculateSolarSystem(input());
     const after = calculateSolarSystem(input({ hourlySeries: hourly(800) }));
     expect(after.inverterChoice?.rule).toBe("loss");
-    expect(after.dcAcRatio).toBeLessThanOrEqual(1.3 + 1e-9);
+    expect(after.dcAcRatio).toBeLessThanOrEqual(1.35 + 1e-9);
     expect(after.clipping.modelled || !after.clipping.applicable).toBe(true);
     expect(after.clipping.lossShare).toBeLessThanOrEqual(0.01 + 1e-9);
-    expect(after.inverterKw).toBeLessThanOrEqual(before.inverterKw);
-    expect(after.panelCount).toBe(before.panelCount);
+    expect(after.panelCount).toBeGreaterThanOrEqual(before.panelCount);
+  });
+
+  it("uses the room on a limiting main fuse up to 35 % and 1 % clipping", () => {
+    const big = { annualKwh: 25_000, monthlyKwh: null };
+    const before = calculateSolarSystem(input({ consumption: big }));
+    const after = calculateSolarSystem(input({ consumption: big, hourlySeries: hourly(700) }));
+    const fuseKw = 25 * MARKETS["SE"]!.kwPerAmp;
+    expect(after.installedKwp).toBeGreaterThan(before.installedKwp);
+    expect(after.inverterKw).toBeLessThanOrEqual(fuseKw + 1e-9);
+    expect(after.dcAcRatio).toBeLessThanOrEqual(1.35 + 1e-9);
+    expect(after.dcAcRatio).toBeGreaterThan(1.25);
+    expect(after.clipping.lossShare).toBeLessThanOrEqual(0.01 + 1e-9);
+  });
+
+  it("sizes a small household to its consumption instead of the DC/AC window", () => {
+    const small = { annualKwh: 5_000, monthlyKwh: null };
+    const after = calculateSolarSystem(input({ consumption: small, hourlySeries: hourly(700) }));
+    const parityKwp = 5_000 / MONTHLY.reduce((a, b) => a + b, 0);
+    // Within one panel of parity (the profile selection may round up).
+    expect(Math.abs(after.installedKwp - parityKwp)).toBeLessThanOrEqual(0.43 + 1e-9);
+    expect(after.dcAcRatio).toBeLessThanOrEqual(1.35 + 1e-9);
+    expect(after.clipping.lossShare).toBeLessThanOrEqual(0.01 + 1e-9);
+  });
+
+  it("never recommends more panels than consumption motivates", () => {
+    const after = calculateSolarSystem(input({ hourlySeries: hourly(700) }));
+    const before = calculateSolarSystem(input());
+    const parityKwp = 9_500 / MONTHLY.reduce((a, b) => a + b, 0);
+    expect(after.installedKwp).toBeLessThanOrEqual(
+      Math.max(before.installedKwp, parityKwp + 0.43 / 2) + 1e-9,
+    );
   });
 });

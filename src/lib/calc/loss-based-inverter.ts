@@ -1,7 +1,8 @@
 /**
  * Loss-based inverter selection (used only when real hourly data exists).
  *
- * The array size follows the household's motivated target; the inverter is
+ * The array size follows the household's motivated target (consumption parity
+ * capped by the connection, never below the profile selection); the inverter is
  * then the smallest configuration that keeps BOTH
  *   - DC/AC at or below ABSOLUTE_MAX_DC_AC_RATIO, and
  *   - modelled annual clipping at or below MAX_ANNUAL_CLIPPING_SHARE.

@@ -1,5 +1,6 @@
 import { buildSensitivityAnalysis, type LifetimeProjectionParams } from "./sensitivity";
 import {
+  ABSOLUTE_MAX_DC_AC_RATIO,
   CALCULATION_VERSION,
   EU_GRID_PHASES,
   EU_GRID_VOLTAGE_V,
@@ -216,8 +217,19 @@ export function calculateSolarSystem(input: CalculationInput): CalculationResult
   if (input.hourlySeries && input.hourlySeries.hourly.length > 0) {
     const minCount = Math.max(1, Math.ceil((MIN_RECOMMENDED_KWP - 1e-9) / panelPowerKwp));
     const maxCount = Math.max(minCount, Math.floor((MAX_RECOMMENDED_KWP + 1e-9) / panelPowerKwp));
-    // Same array as the established selection; only the inverter changes.
-    const targetCount = Math.min(maxCount, Math.max(minCount, selection.best.panelCount));
+    // The array aims at the motivated size (consumption parity, capped by the
+    // connection at the absolute DC/AC ceiling) instead of the profile
+    // selector's narrow DC/AC window, and never below the profile selection.
+    // The loss rule below removes panels until DC/AC and clipping both pass.
+    const motivatedKwp = Math.min(
+      sizing.referenceKwp,
+      acCeilingKw * ABSOLUTE_MAX_DC_AC_RATIO,
+    );
+    const motivatedCount = Math.round(motivatedKwp / panelPowerKwp + 1e-9);
+    const targetCount = Math.min(
+      maxCount,
+      Math.max(minCount, selection.best.panelCount, motivatedCount),
+    );
     const lossBased = selectLossBasedSystem({
       targetPanelCount: targetCount,
       minPanelCount: minCount,
